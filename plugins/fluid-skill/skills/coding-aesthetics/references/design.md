@@ -89,9 +89,14 @@ read `swift-api.md` in `ios-coding-aesthetics` as well.
 - Typed error enums translate low-level failures into domain cases, keeping an
   underlying error when it helps diagnosis; a wrapper that translates nothing
   does not earn its place.
-- Validate external input; never paper over an impossible internal state with
-  a silent fallback. Assertions expose real lifecycle or threading violations;
-  decorative validation does not fix it.
+- Let types rule out invalid states where possible. Do not add recovery
+  branches or fallbacks for states excluded by a type or an established caller
+  contract. If an internal invariant cannot be enforced by the type and is
+  violated, fail fast with the language's assertion or precondition mechanism;
+  use a check active in production if execution must not continue there.
+- Validate user input and other external data at the boundary. Handle failures
+  that can occur in normal operation, such as network and I/O errors, as errors,
+  not assertions.
 - Do not re-validate in presentation a format the database already guarantees;
   handle states the display can actually see, such as a missing value.
 
