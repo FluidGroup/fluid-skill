@@ -112,10 +112,11 @@ The report is only useful if a pass means something.
   current step or ✓/✗ check), and a timeline whose segments are the cases, coloured
   by result, filling as they play, with ticks for steps. Click or drag to scrub;
   previous/next-case buttons, speed, and Space / ← → on the keyboard.
-- **Results panel**: passed / failed / unverified counts, the `summary` text (or a
-  one-line verdict when there is none),
-  then one card per case with its expectation, checks (✓ / ✗) with metric chips and
-  screenshots, notes, and its steps. Every check and step seeks the video.
+- **Results panel**: the overall result pinned at the top (“1 of 9 cases failed”,
+  coloured by outcome) with passed / failed / unverified counts that jump to the
+  first case of each kind, the `summary` text, then one card per case with its
+  expectation, checks (✓ / ✗) with metric chips and screenshots, notes, and its
+  steps. Failed cases are tinted red. Every check and step seeks the video.
 
 `report/report.json` holds the same data for other tools.
 
