@@ -108,25 +108,29 @@ The report is only useful if a pass means something.
 
 - **Header**: title, app, device and OS, date, and how much of the raw recording
   is shown.
-- **Player**: the condensed recording, a caption strip under it that never covers
-  the video (the case, then the current step or ✓/✗ check), and a timeline whose segments are the cases, coloured
-  by result, filling as they play, with ticks for steps. Click or drag to scrub;
-  previous/next-case buttons, speed, and Space / ← → on the keyboard.
-- **Results panel**: the overall result pinned at the top (“1 of 9 cases failed”,
-  coloured by outcome) with passed / failed / unverified counts that jump to the
-  first case of each kind, the `summary` text, then one card per case with its
-  expectation, checks (✓ / ✗) with metric chips and screenshots, notes, and its
-  steps. Failed cases are tinted red. Every check and step seeks the video.
+- **Player**: the condensed recording with nothing laid over it, a timeline whose
+  segments are the cases, coloured by result, filling as they play, with ticks
+  for steps, and a control bar that names what is happening now (the current
+  step, or the ✓/✕ check). Click or drag to scrub; previous/next-case buttons,
+  speed, and Space / ← → on the keyboard.
+- **Results panel**: passed out of all cases in large type (“8 / 9”), with dot
+  counts that jump to the first case of each kind, the `summary` text, then each
+  case on a ruled row: its number, name, and checks passed. The playing case,
+  and any failed one, opens a tree: each check hangs off a line under the case
+  name, with metric chips and screenshots, followed by the expectation, notes
+  and steps. The current check is highlighted. Every check and step seeks the
+  video.
 
-The page follows shadcn/ui's default neutral theme in dark mode, in plain CSS
-(no React or Tailwind).
+The page is flat and dark, set in a Gothic (sans-serif) face, in plain CSS. The
+highlight's corner radius is concentric with the check icon (icon radius plus
+its inset), so keep the two in step if either changes.
 
 `report/report.json` holds the same data for other tools.
 
 ## Video export
 
 `export` renders the built page itself, frame by frame, into
-`report/report.mp4`: the same layout as `index.html` (header, captions, case
+`report/report.mp4`: the same layout as `index.html` (header, control bar caption, case
 timeline filling as it plays, results panel following the current case), so a
 pull request or chat shows the report without the HTML.
 
