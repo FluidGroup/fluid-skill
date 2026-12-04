@@ -21,6 +21,7 @@ and ffmpeg. Standard library only.
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import shutil
@@ -34,6 +35,25 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE.parent / "assets" / "report.html"
 DATA_MARKER = "/*__REPORT_DATA__*/null"
+FONTS_MARKER = "/*__FONT_FACES__*/"
+FONTS = HERE.parent / "assets" / "fonts"
+
+
+def font_faces() -> str:
+    """Figtree (SIL OFL, assets/fonts/OFL.txt) inlined so the report stays one
+    self-contained page; other scripts fall back to the system font."""
+    rules = []
+    for font in sorted(FONTS.glob("figtree-latin-*-normal.woff2")):
+        weight = font.stem.split("-")[2]
+        data = base64.b64encode(font.read_bytes()).decode()
+        rules.append(
+            "@font-face{font-family:Figtree;font-style:normal;font-display:swap;"
+            f"font-weight:{weight};src:url(data:font/woff2;base64,{data}) format('woff2');"
+            "unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,"
+            "U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,"
+            "U+2212,U+2215,U+FEFF,U+FFFD}"
+        )
+    return "\n".join(rules)
 
 
 # ---------------------------------------------------------------- session io
@@ -386,7 +406,7 @@ def cmd_build(args: argparse.Namespace) -> None:
         "cases": cases,
     }
     (report / "report.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
-    html = TEMPLATE.read_text().replace(
+    html = TEMPLATE.read_text().replace(FONTS_MARKER, font_faces()).replace(
         DATA_MARKER, json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     )
     (report / "index.html").write_text(html)

@@ -113,6 +113,11 @@ The report is only useful if a pass means something.
   then one card per case with its expectation, checks (✓ / ✗) with metric chips and
   screenshots, notes, and its steps. Every check and step seeks the video.
 
+The page follows the Astryx neutral theme's look (colour, radius and shadow
+tokens, Figtree), light or dark with the viewer's setting. `build` inlines the
+Figtree faces from `assets/fonts/` (SIL OFL, `assets/fonts/OFL.txt`), so the page
+stays self-contained and needs no network.
+
 `report/report.json` holds the same data for other tools.
 
 ## Command reference
