@@ -5,125 +5,146 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E2E report</title>
 <style>
-  /* Constraint sheet. Spacing 4 8 12 16 20 24 32; radius 8 12 16 + capsule,
-     nested radius = outer - inset; three text styles: title 20/600, body 14,
-     secondary 12; hit targets 44. Use these tokens, not raw values. */
+  /* Look follows shadcn/ui's default "neutral" theme (ui.shadcn.com): its
+     dark colour tokens, radius scale, card, badge, ghost button and slider
+     shapes. Constraint sheet: spacing 4–32,
+     radius sm 6 / md 8 / lg 10 / xl 14 + full, nested radius = outer - inset,
+     three text styles (title 20/600, body 14, secondary 12), 44 px targets. */
   :root {
-    --bg: #0E100F; --surface: #151716; --raised: #1C1E1D; --line: #fffce114;
-    --text: #FFFCE1; --muted: #A3A291; --dim: #6B6B5E;
-    --pass: #6EE36E; --fail: #FF6B5E; --unverified: #A3A291; --accent: #4FB3E8;
-    --pass-tint: #6EE36E1f; --fail-tint: #FF6B5E1f; --unverified-tint: #A3A2911f; --fill: #fffce10f;
-    --scrim: #0E100Fe0;
+    color-scheme: dark;
+    --background: #0a0a0a;
+    --foreground: #fafafa;
+    --card: #171717;
+    --muted: #262626;
+    --muted-foreground: #a1a1a1;
+    --accent: #262626;
+    --border: #ffffff1a;
+    --ring: #737373;
+    --primary: #e5e5e5;
+    --primary-foreground: #171717;
+    --success: #4ade80;
+    --destructive: #ff6467;
+    --info: #60a5fa;
+    --success-tint: color-mix(in srgb, var(--success) 12%, transparent);
+    --destructive-tint: color-mix(in srgb, var(--destructive) 12%, transparent);
+    --info-tint: color-mix(in srgb, var(--info) 12%, transparent);
+    --shadow-xs: 0 1px 2px 0 #0000004d;
     --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px;
-    --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-cap: 999px;
+    --radius: 10px; --r-sm: 6px; --r-md: 8px; --r-lg: var(--radius); --r-xl: 14px; --r-full: 9999px;
+    --font: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", system-ui, sans-serif;
     --title: 600 20px/28px var(--font); --body: 400 14px/20px var(--font); --secondary: 400 12px/16px var(--font);
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
     --target: 44px; --quick: 150ms ease-out;
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: var(--body); }
+  * { box-sizing: border-box; border-color: var(--border); }
+  html, body { margin: 0; height: 100%; background: var(--background); color: var(--foreground); font: var(--body);
+    -webkit-font-smoothing: antialiased; }
   h1, h2, p { margin: 0; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
-  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+  button:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 50%, transparent); border-radius: var(--r-md); }
   .num { font-variant-numeric: tabular-nums; }
+
+  /* shared shadcn-like primitives */
+  .card-surface { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--shadow-xs); }
+  .badge { display: inline-flex; align-items: center; gap: var(--s1); height: 20px; padding: 0 var(--s2); border-radius: var(--r-full);
+    font: var(--secondary); font-weight: 500; white-space: nowrap; border: 1px solid transparent; background: var(--muted); color: var(--foreground); }
+  .badge.pass { background: var(--success-tint); color: var(--success); }
+  .badge.fail { background: var(--destructive-tint); color: var(--destructive); }
+  .badge.unverified { background: transparent; border-color: var(--border); color: var(--muted-foreground); }
 
   .page { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: 100vh; }
   @media (max-width: 900px) { .page { grid-template-columns: 1fr; height: auto; } }
 
   /* ---- player: the showstopper ---- */
-  .player { display: flex; flex-direction: column; min-height: 0; padding: var(--s6); gap: var(--s4); }
-  .head h1 { font: var(--title); }
-  .head .meta { font: var(--secondary); color: var(--muted); margin-top: var(--s1); }
-  .stage { position: relative; flex: 1; min-height: 360px; background: var(--surface); border-radius: var(--r-lg); overflow: hidden; }
+  .player { display: flex; flex-direction: column; min-height: 0; padding: var(--s6); gap: var(--s3); }
+  .head { padding-bottom: var(--s1); }
+  .head h1 { font: var(--title); letter-spacing: -0.01em; }
+  .head .meta { font: var(--secondary); color: var(--muted-foreground); margin-top: var(--s1); }
+  .stage { position: relative; flex: 1; min-height: 360px; background: var(--muted); border-radius: var(--r-xl); overflow: hidden; }
   video { position: absolute; inset: var(--s3); width: calc(100% - 2 * var(--s3)); height: calc(100% - 2 * var(--s3));
-    object-fit: contain; display: block; border-radius: calc(var(--r-lg) - var(--s3)); }
+    object-fit: contain; display: block; border-radius: max(0px, calc(var(--r-xl) - var(--s3))); }
   /* Cue: what is happening now, in a fixed-height strip under the video so it
      never covers the recording and the video never resizes. One component, three
      kinds: step (the action being taken), pass and fail (a check). */
   .cue { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--s3); align-items: center;
-    height: 96px; padding: var(--s3) var(--s4); background: var(--surface); border-radius: var(--r-lg); }
-  .cue-mark { width: 32px; height: 32px; border-radius: var(--r-cap); display: grid; place-items: center;
-    background: var(--fill); color: var(--dim); font-weight: 600; }
-  .cue-case { display: block; font: var(--secondary); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cue-text { font: var(--title); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: var(--s1); }
-  .cue.step .cue-mark { background: #4FB3E826; color: var(--accent); }
-  .cue.pass .cue-mark { background: var(--pass-tint); color: var(--pass); }
-  .cue.pass .cue-text { color: var(--pass); }
-  .cue.fail .cue-mark { background: var(--fail-tint); color: var(--fail); }
-  .cue.fail .cue-text { color: var(--fail); }
+    height: 96px; padding: var(--s3) var(--s4); }
+  .cue-mark { width: 32px; height: 32px; border-radius: var(--r-full); display: grid; place-items: center;
+    background: var(--muted); color: var(--muted-foreground); font-weight: 600; }
+  .cue-case { display: block; font: var(--secondary); color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cue-text { font: var(--title); letter-spacing: -0.01em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: var(--s1); }
+  .cue.step .cue-mark { background: var(--info-tint); color: var(--info); }
+  .cue.pass .cue-mark { background: var(--success-tint); color: var(--success); }
+  .cue.pass .cue-text { color: var(--success); }
+  .cue.fail .cue-mark { background: var(--destructive-tint); color: var(--destructive); }
+  .cue.fail .cue-text { color: var(--destructive); }
 
   .controls { display: flex; flex-direction: column; }
   .timeline { position: relative; height: var(--target); cursor: pointer; touch-action: none; }
-  .timeline .track { position: absolute; left: 0; right: 0; top: 18px; height: var(--s2); display: flex; gap: var(--s1); }
-  .timeline .seg { height: 100%; border-radius: var(--r-cap); position: relative; overflow: hidden; background: var(--fill); }
+  .timeline .track { position: absolute; left: 0; right: 0; top: 19px; height: 6px; display: flex; gap: var(--s1); }
+  .timeline .seg { height: 100%; border-radius: var(--r-full); position: relative; overflow: hidden; background: var(--muted); }
   .timeline .seg .fill { position: absolute; inset: 0 auto 0 0; width: 0; }
-  .timeline .seg::before { content: ""; position: absolute; inset: 0; opacity: 0.35; transition: opacity var(--quick); }
-  .timeline .seg.pass::before, .timeline .seg.pass .fill { background: var(--pass); }
-  .timeline .seg.fail::before, .timeline .seg.fail .fill { background: var(--fail); }
-  .timeline .seg.unverified::before, .timeline .seg.unverified .fill { background: var(--unverified); }
-  .timeline .seg.active::before, .timeline .seg:hover::before { opacity: 0.55; }
-  .timeline .tick { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--bg); opacity: 0.5; }
+  .timeline .seg::before { content: ""; position: absolute; inset: 0; opacity: 0.3; transition: opacity var(--quick); }
+  .timeline .seg.pass::before, .timeline .seg.pass .fill { background: var(--success); }
+  .timeline .seg.fail::before, .timeline .seg.fail .fill { background: var(--destructive); }
+  .timeline .seg.unverified::before, .timeline .seg.unverified .fill { background: var(--muted-foreground); }
+  .timeline .seg.active::before, .timeline .seg:hover::before { opacity: 0.5; }
+  .timeline .tick { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--background); opacity: 0.6; }
   .timeline .head-line { position: absolute; top: 14px; width: var(--s4); height: var(--s4); margin-left: calc(var(--s4) / -2);
-    background: var(--text); border-radius: var(--r-cap); pointer-events: none; box-shadow: 0 0 0 var(--s1) var(--bg); }
+    background: var(--background); border: 1px solid var(--primary); border-radius: var(--r-full); pointer-events: none;
+    box-shadow: var(--shadow-xs), 0 0 0 4px color-mix(in srgb, var(--ring) 25%, transparent); }
   .bar { display: flex; align-items: center; gap: var(--s1); }
-  .bar button { width: var(--target); height: var(--target); border-radius: var(--r-md); display: grid; place-items: center; flex: none; color: var(--muted);
-    transition: background var(--quick), color var(--quick); }
-  .bar button:hover { background: var(--raised); color: var(--text); }
-  .bar .time { color: var(--text); margin-left: var(--s2); flex: 1; }
-  .bar .time span { color: var(--dim); }
-  .bar .speed { width: auto; padding: 0 var(--s3); }
+  .bar button { width: var(--target); height: var(--target); border-radius: var(--r-md); display: grid; place-items: center; flex: none;
+    color: var(--muted-foreground); transition: background var(--quick), color var(--quick); }
+  .bar button:hover { background: var(--accent); color: var(--foreground); }
+  .bar #play { width: 36px; height: 36px; margin: 0 var(--s1); background: var(--primary); color: var(--primary-foreground); border-radius: var(--r-md); }
+  .bar #play:hover { opacity: 0.9; }
+  .bar .time { color: var(--foreground); margin-left: var(--s2); flex: 1; }
+  .bar .time span { color: var(--muted-foreground); }
+  .bar .speed { width: auto; height: 32px; padding: 0 var(--s3); border: 1px solid var(--border); font-weight: 500; color: var(--foreground); }
 
   /* ---- results: the index into the video ---- */
-  .panel { background: var(--surface); border-left: 1px solid var(--line); overflow-y: auto; }
-  .result { position: sticky; top: 0; z-index: 1; background: var(--surface); padding: var(--s6) var(--s5) var(--s4);
-    border-bottom: 1px solid var(--line); }
-  .result h2 { font: var(--title); }
-  .result h2.fail { color: var(--fail); } .result h2.pass { color: var(--pass); }
+  .panel { background: var(--background); border-left: 1px solid var(--border); overflow-y: auto; }
+  .result { position: sticky; top: 0; z-index: 1; background: var(--background); padding: var(--s6) var(--s5) var(--s4);
+    border-bottom: 1px solid var(--border); }
+  .result h2 { font: var(--title); letter-spacing: -0.01em; }
+  .result h2.fail { color: var(--destructive); } .result h2.pass { color: var(--success); }
   .counts { display: flex; gap: var(--s2); margin-top: var(--s3); }
-  .count { font: var(--secondary); font-weight: 600; min-height: 32px; padding: 0 var(--s3); border-radius: var(--r-cap);
-    display: inline-flex; align-items: center; gap: var(--s1); transition: filter var(--quick); }
-  .count:hover { filter: brightness(1.25); }
-  .count.pass { background: var(--pass-tint); color: var(--pass); }
-  .count.fail { background: var(--fail-tint); color: var(--fail); }
-  .count.unverified { background: var(--unverified-tint); color: var(--unverified); }
-  .count:disabled { background: none; color: var(--dim); cursor: default; filter: none; }
-  .verdict { color: var(--muted); white-space: pre-line; padding: var(--s4) var(--s5) 0; }
+  .count { height: 24px; padding: 0 var(--s3); transition: opacity var(--quick); }
+  .count:hover { opacity: 0.8; }
+  .count:disabled { opacity: 0.5; cursor: default; }
+  .verdict { color: var(--muted-foreground); white-space: pre-line; padding: var(--s4) var(--s5) 0; }
   .verdict:empty { display: none; }
 
-  .cases { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s4) var(--s5) var(--s6); }
-  .card { background: var(--raised); border-radius: var(--r-md); padding: var(--s4); border: 1px solid transparent;
-    transition: border-color var(--quick); }
-  .card.fail { background: linear-gradient(var(--fail-tint), var(--fail-tint)), var(--raised); }
-  .card.active { border-color: #fffce140; }
-  .card.fail.active { border-color: #FF6B5E80; }
+  .cases { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4) var(--s5) var(--s6); }
+  .card { padding: var(--s4); transition: border-color var(--quick), box-shadow var(--quick); }
+  .card.fail { border-color: color-mix(in srgb, var(--destructive) 40%, var(--border));
+    background: linear-gradient(color-mix(in srgb, var(--destructive) 5%, transparent), color-mix(in srgb, var(--destructive) 5%, transparent)), var(--card); }
+  .card.active { box-shadow: var(--shadow-xs), 0 0 0 3px color-mix(in srgb, var(--ring) 40%, transparent); }
+  .card.fail.active { box-shadow: var(--shadow-xs), 0 0 0 3px color-mix(in srgb, var(--destructive) 20%, transparent); }
   .card .row { display: flex; align-items: center; gap: var(--s2); font: var(--secondary); }
-  .badge { font-weight: 600; padding: 0 var(--s2); border-radius: var(--r-cap); line-height: 20px; }
-  .badge.pass { background: var(--pass-tint); color: var(--pass); }
-  .badge.fail { background: var(--fail-tint); color: var(--fail); }
-  .badge.unverified { background: var(--unverified-tint); color: var(--unverified); }
-  .card .when { color: var(--dim); margin-left: auto; }
+  .card .when { color: var(--muted-foreground); margin-left: auto; }
   .card .name { display: block; font-weight: 600; margin-top: var(--s2); }
-  .card .expect { font: var(--secondary); color: var(--muted); margin-top: var(--s1); }
-  .card ul { list-style: none; margin: var(--s3) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--s3); }
+  .card .expect { font: var(--secondary); color: var(--muted-foreground); margin-top: var(--s1); }
+  .card ul { list-style: none; margin: var(--s3) 0 0; padding: var(--s3) 0 0; border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: var(--s3); }
   .card li { display: grid; grid-template-columns: var(--s4) minmax(0, 1fr) auto; column-gap: var(--s2); align-items: start; }
   .card li .mark { font-weight: 600; text-align: center; }
-  .card li.pass .mark { color: var(--pass); } .card li.fail .mark { color: var(--fail); }
-  .card li.note { color: var(--muted); } .card li.note .mark { color: var(--accent); }
-  .card li button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .card li.pass .mark { color: var(--success); } .card li.fail .mark { color: var(--destructive); }
+  .card li.note { color: var(--muted-foreground); } .card li.note .mark { color: var(--info); }
+  .card li button:hover { text-decoration: underline; text-underline-offset: 4px; }
   .metrics { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s2); }
-  .metric { font: var(--secondary); padding: var(--s1) var(--s2); border-radius: var(--r-sm); background: var(--fill); color: var(--muted); }
-  .metric b { color: var(--text); font-weight: 600; }
-  .shot { width: 48px; border-radius: var(--r-sm); border: 1px solid var(--line); cursor: zoom-in; display: block; }
-  .steps { margin-top: var(--s3); font: var(--secondary); color: var(--dim); }
+  .metric { font: var(--secondary); padding: 2px var(--s2); border-radius: var(--r-sm); background: var(--muted); color: var(--muted-foreground); }
+  .metric b { color: var(--foreground); font-weight: 500; }
+  .shot { width: 48px; border-radius: var(--r-md); border: 1px solid var(--border); cursor: zoom-in; display: block; }
+  .steps { margin-top: var(--s3); font: var(--secondary); color: var(--muted-foreground); }
   .steps summary { cursor: pointer; }
-  .steps summary:hover { color: var(--muted); }
+  .steps summary:hover { color: var(--foreground); }
   .steps ol { margin: var(--s2) 0 0; padding-left: var(--s5); display: flex; flex-direction: column; gap: var(--s1); }
-  .steps button { color: var(--muted); }
-  .steps button:hover { color: var(--text); }
+  .steps button { color: var(--muted-foreground); }
+  .steps button:hover { color: var(--foreground); }
 
   dialog { border: 0; padding: 0; background: none; }
   dialog::backdrop { background: #000c; }
-  dialog img { max-height: 90vh; max-width: 90vw; border-radius: var(--r-lg); display: block; }
+  dialog img { max-height: 90vh; max-width: 90vw; border-radius: var(--r-xl); display: block; }
 </style>
 </head>
 <body>
@@ -136,7 +157,7 @@
     <div class="stage">
       <video id="video" playsinline muted preload="auto"></video>
     </div>
-    <div class="cue" id="cue" aria-live="polite">
+    <div class="cue card-surface" id="cue" aria-live="polite">
       <span class="cue-mark" id="cue-mark" aria-hidden="true"></span>
       <div><span class="cue-case" id="cue-case"></span><span class="cue-text" id="cue-text"></span></div>
     </div>
@@ -207,7 +228,7 @@ $("headline").textContent = L.headline(s, cases.length);
 $("headline").className = s.fail ? "fail" : s.unverified ? "" : "pass";
 $("counts").innerHTML = ["pass", "fail", "unverified"].map((k) => {
   const first = cases.find((c) => c.result === k);
-  return `<button class="count num ${k}" ${first ? `data-seek="${first.start}"` : "disabled"}>${L.count(k, s[k])}</button>`;
+  return `<button class="badge count num ${k}" ${first ? `data-seek="${first.start}"` : "disabled"}>${L.count(k, s[k])}</button>`;
 }).join("");
 $("verdict").textContent = REPORT.overview || "";
 /* Keep a card that scrolls into view clear of the pinned result. */
@@ -234,7 +255,7 @@ $("cases").innerHTML = cases.map((c, i) => {
   const notes = c.notes.map((n) => `<li class="note"><span class="mark">i</span><div>${esc(n.text)}</div></li>`).join("");
   const steps = c.steps.length ? `<details class="steps"><summary>${L.step(c.steps.length)}</summary><ol>${
     c.steps.map((st) => `<li><button data-seek="${st.at}">${esc(st.caption)}</button></li>`).join("")}</ol></details>` : "";
-  return `<div class="card ${c.result}" data-i="${i}">
+  return `<div class="card card-surface ${c.result}" data-i="${i}">
     <div class="row"><span class="badge ${c.result}">${LABEL[c.result]}</span><span class="when num">${fmt(c.start)}</span></div>
     <button class="name" data-seek="${c.start}">${esc(c.name)}</button>
     ${c.expect ? `<div class="expect">${L.expected}: ${esc(c.expect)}</div>` : ""}
@@ -296,7 +317,7 @@ function sync() {
   const cue = captionAt(c, t) || { kind: "idle", text: c.expect || "" };
   const key = `${i}|${cue.kind}|${cue.text}`;
   if (key !== lastCue) {
-    $("cue").className = `cue ${cue.kind}`;
+    $("cue").className = `cue card-surface ${cue.kind}`;
     $("cue-mark").textContent = CUE_MARK[cue.kind];
     $("cue-case").textContent = c.name;
     $("cue-text").textContent = cue.text;

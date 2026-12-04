@@ -118,6 +118,9 @@ The report is only useful if a pass means something.
   expectation, checks (✓ / ✗) with metric chips and screenshots, notes, and its
   steps. Failed cases are tinted red. Every check and step seeks the video.
 
+The page follows shadcn/ui's default neutral theme in dark mode, in plain CSS
+(no React or Tailwind).
+
 `report/report.json` holds the same data for other tools.
 
 ## Video export
