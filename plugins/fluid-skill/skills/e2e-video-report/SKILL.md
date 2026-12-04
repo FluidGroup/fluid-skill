@@ -108,8 +108,8 @@ The report is only useful if a pass means something.
 
 - **Header**: title, app, device and OS, date, and how much of the raw recording
   is shown.
-- **Player**: the condensed recording with captions at the top (the case, then the
-  current step or ✓/✗ check), and a timeline whose segments are the cases, coloured
+- **Player**: the condensed recording, a caption strip under it that never covers
+  the video (the case, then the current step or ✓/✗ check), and a timeline whose segments are the cases, coloured
   by result, filling as they play, with ticks for steps. Click or drag to scrub;
   previous/next-case buttons, speed, and Space / ← → on the keyboard.
 - **Results panel**: the overall result pinned at the top (“1 of 9 cases failed”,

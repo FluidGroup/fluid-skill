@@ -37,14 +37,20 @@
   .stage { position: relative; flex: 1; min-height: 360px; background: var(--surface); border-radius: var(--r-lg); overflow: hidden; }
   video { position: absolute; inset: var(--s3); width: calc(100% - 2 * var(--s3)); height: calc(100% - 2 * var(--s3));
     object-fit: contain; display: block; border-radius: calc(var(--r-lg) - var(--s3)); }
-  .caption { position: absolute; left: 50%; top: var(--s6); transform: translateX(-50%); max-width: calc(100% - 2 * var(--s6));
-    display: flex; flex-direction: column; align-items: center; gap: var(--s2); pointer-events: none; text-align: center; }
-  .caption:empty { display: none; }
-  .caption > span { background: var(--scrim); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 4px 24px #0006; }
-  .caption .case { font: var(--secondary); color: var(--muted); padding: var(--s1) var(--s3); border-radius: var(--r-cap); }
-  .caption .text { font: var(--title); padding: var(--s2) var(--s4); border-radius: var(--r-md); }
-  .caption .text.pass { color: var(--pass); }
-  .caption .text.fail { color: var(--fail); }
+  /* Cue: what is happening now, in a fixed-height strip under the video so it
+     never covers the recording and the video never resizes. One component, three
+     kinds: step (the action being taken), pass and fail (a check). */
+  .cue { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--s3); align-items: center;
+    height: 96px; padding: var(--s3) var(--s4); background: var(--surface); border-radius: var(--r-lg); }
+  .cue-mark { width: 32px; height: 32px; border-radius: var(--r-cap); display: grid; place-items: center;
+    background: var(--fill); color: var(--dim); font-weight: 600; }
+  .cue-case { display: block; font: var(--secondary); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cue-text { font: var(--title); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: var(--s1); }
+  .cue.step .cue-mark { background: #4FB3E826; color: var(--accent); }
+  .cue.pass .cue-mark { background: var(--pass-tint); color: var(--pass); }
+  .cue.pass .cue-text { color: var(--pass); }
+  .cue.fail .cue-mark { background: var(--fail-tint); color: var(--fail); }
+  .cue.fail .cue-text { color: var(--fail); }
 
   .controls { display: flex; flex-direction: column; }
   .timeline { position: relative; height: var(--target); cursor: pointer; touch-action: none; }
@@ -129,7 +135,10 @@
     </div>
     <div class="stage">
       <video id="video" playsinline muted preload="auto"></video>
-      <div class="caption" id="caption"></div>
+    </div>
+    <div class="cue" id="cue" aria-live="polite">
+      <span class="cue-mark" id="cue-mark" aria-hidden="true"></span>
+      <div><span class="cue-case" id="cue-case"></span><span class="cue-text" id="cue-text"></span></div>
     </div>
     <div class="controls">
       <div class="timeline" id="timeline">
@@ -255,18 +264,19 @@ timeline.addEventListener("pointerdown", (e) => {
   timeline.addEventListener("pointerup", () => timeline.removeEventListener("pointermove", move), { once: true });
 });
 
-/* playback state → caption, highlight, playhead */
+/* playback state → cue, highlight, playhead */
 const caseAt = (t) => { let i = 0; cases.forEach((c, j) => { if (t >= c.start - 0.001) i = j; }); return i; };
 function captionAt(c, t) {
   const items = [
     ...c.steps.map((st) => ({ at: st.at, text: st.caption, kind: "step" })),
-    ...c.checks.map((ck) => ({ at: ck.at, text: `${ck.result === "pass" ? "✓" : "✗"} ${ck.text}`, kind: ck.result })),
+    ...c.checks.map((ck) => ({ at: ck.at, text: ck.text, kind: ck.result })),
   ].sort((a, b) => a.at - b.at);
   let current = null;
   for (const item of items) if (t >= item.at - 0.05) current = item;
   return current;
 }
-let lastCase = -1, lastCaption = "";
+const CUE_MARK = { step: "▶", pass: "✓", fail: "✗", idle: "·" };
+let lastCase = -1, lastCue = "";
 function sync() {
   const t = video.currentTime, d = total();
   $("playhead").style.left = `${(t / d) * 100}%`;
@@ -283,10 +293,16 @@ function sync() {
     document.querySelector(`.card[data-i="${i}"]`)?.scrollIntoView({ block: "nearest", behavior: EXPORT ? "instant" : "smooth" });
     lastCase = i;
   }
-  const cap = captionAt(c, t);
-  const html = `<span class="case">${esc(c.name)}</span>` +
-    (cap ? `<span class="text ${cap.kind}">${esc(cap.text)}</span>` : "");
-  if (html !== lastCaption) { $("caption").innerHTML = html; lastCaption = html; }
+  const cue = captionAt(c, t) || { kind: "idle", text: c.expect || "" };
+  const key = `${i}|${cue.kind}|${cue.text}`;
+  if (key !== lastCue) {
+    $("cue").className = `cue ${cue.kind}`;
+    $("cue-mark").textContent = CUE_MARK[cue.kind];
+    $("cue-case").textContent = c.name;
+    $("cue-text").textContent = cue.text;
+    $("cue-text").title = cue.text;
+    lastCue = key;
+  }
 }
 function loop() { sync(); requestAnimationFrame(loop); }
 
