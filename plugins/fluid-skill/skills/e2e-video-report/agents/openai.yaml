@@ -1,0 +1,4 @@
+interface:
+  display_name: "FluidSkill: E2E Video Report"
+  short_description: "Record a Simulator run as test cases with captions, pass/fail and metrics"
+  default_prompt: "Use $e2e-video-report to run this app in the Simulator and report what you verified."
