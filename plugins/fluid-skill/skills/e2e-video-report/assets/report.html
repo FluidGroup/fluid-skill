@@ -5,102 +5,146 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E2E report</title>
 <style>
+  /* Look follows shadcn/ui's default "neutral" theme (ui.shadcn.com): its
+     dark colour tokens, radius scale, card, badge, ghost button and slider
+     shapes. Constraint sheet: spacing 4–32,
+     radius sm 6 / md 8 / lg 10 / xl 14 + full, nested radius = outer - inset,
+     three text styles (title 20/600, body 14, secondary 12), 44 px targets. */
   :root {
-    --bg: #0E100F; --surface: #151716; --raised: #1C1E1D;
-    --text: #FFFCE1; --muted: #A3A291; --dim: #6B6B5E; --line: #fffce114;
-    --pass: #6EE36E; --fail: #FF6B5E; --unverified: #A3A291; --accent: #4FB3E8;
+    color-scheme: dark;
+    --background: #0a0a0a;
+    --foreground: #fafafa;
+    --card: #171717;
+    --muted: #262626;
+    --muted-foreground: #a1a1a1;
+    --accent: #262626;
+    --border: #ffffff1a;
+    --ring: #737373;
+    --primary: #e5e5e5;
+    --primary-foreground: #171717;
+    --success: #4ade80;
+    --destructive: #ff6467;
+    --info: #60a5fa;
+    --success-tint: color-mix(in srgb, var(--success) 12%, transparent);
+    --destructive-tint: color-mix(in srgb, var(--destructive) 12%, transparent);
+    --info-tint: color-mix(in srgb, var(--info) 12%, transparent);
+    --shadow-xs: 0 1px 2px 0 #0000004d;
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px;
+    --radius: 10px; --r-sm: 6px; --r-md: 8px; --r-lg: var(--radius); --r-xl: 14px; --r-full: 9999px;
+    --font: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", system-ui, sans-serif;
+    --title: 600 20px/28px var(--font); --body: 400 14px/20px var(--font); --secondary: 400 12px/16px var(--font);
+    --target: 44px; --quick: 150ms ease-out;
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
-    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; border-color: var(--border); }
+  html, body { margin: 0; height: 100%; background: var(--background); color: var(--foreground); font: var(--body);
+    -webkit-font-smoothing: antialiased; }
+  h1, h2, p { margin: 0; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  button:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 50%, transparent); border-radius: var(--r-md); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* shared shadcn-like primitives */
+  .card-surface { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--shadow-xs); }
+  .badge { display: inline-flex; align-items: center; gap: var(--s1); height: 20px; padding: 0 var(--s2); border-radius: var(--r-full);
+    font: var(--secondary); font-weight: 500; white-space: nowrap; border: 1px solid transparent; background: var(--muted); color: var(--foreground); }
+  .badge.pass { background: var(--success-tint); color: var(--success); }
+  .badge.fail { background: var(--destructive-tint); color: var(--destructive); }
+  .badge.unverified { background: transparent; border-color: var(--border); color: var(--muted-foreground); }
 
   .page { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: 100vh; }
   @media (max-width: 900px) { .page { grid-template-columns: 1fr; height: auto; } }
 
-  /* ---- player ---- */
-  .player { display: flex; flex-direction: column; min-height: 0; padding: 20px 24px; gap: 16px; }
-  .head h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-  .head .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
-  .stage { position: relative; flex: 1; min-height: 360px; background: var(--surface);
-    border-radius: 16px; overflow: hidden; }
-  video { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px);
-    object-fit: contain; display: block; }
-  .caption { position: absolute; left: 50%; top: 24px; transform: translateX(-50%);
-    max-width: calc(100% - 40px); display: flex; flex-direction: column; align-items: center; gap: 4px;
-    pointer-events: none; text-align: center; }
-  .caption .case { font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px;
-    background: #0E100Fd9; color: var(--text); box-shadow: 0 4px 24px #0006; }
-  .caption .case::before { content: "▶"; color: var(--accent); font-size: 10px; margin-right: 6px; }
-  .caption .text { font-size: 16px; font-weight: 500; padding: 8px 14px; border-radius: 12px;
-    background: #0E100Fe6; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 4px 24px #0006; }
-  .caption .text.pass { color: var(--pass); }
-  .caption .text.fail { color: var(--fail); }
-  .caption:empty { display: none; }
+  /* ---- player: the showstopper ---- */
+  .player { display: flex; flex-direction: column; min-height: 0; padding: var(--s6); gap: var(--s3); }
+  .head { padding-bottom: var(--s1); }
+  .head h1 { font: var(--title); letter-spacing: -0.01em; }
+  .head .meta { font: var(--secondary); color: var(--muted-foreground); margin-top: var(--s1); }
+  .stage { position: relative; flex: 1; min-height: 360px; background: var(--muted); border-radius: var(--r-xl); overflow: hidden; }
+  video { position: absolute; inset: var(--s3); width: calc(100% - 2 * var(--s3)); height: calc(100% - 2 * var(--s3));
+    object-fit: contain; display: block; border-radius: max(0px, calc(var(--r-xl) - var(--s3))); }
+  /* Cue: what is happening now, in a fixed-height strip under the video so it
+     never covers the recording and the video never resizes. One component, three
+     kinds: step (the action being taken), pass and fail (a check). */
+  .cue { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--s3); align-items: center;
+    height: 96px; padding: var(--s3) var(--s4); }
+  .cue-mark { width: 32px; height: 32px; border-radius: var(--r-full); display: grid; place-items: center;
+    background: var(--muted); color: var(--muted-foreground); font-weight: 600; }
+  .cue-case { display: block; font: var(--secondary); color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cue-text { font: var(--title); letter-spacing: -0.01em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: var(--s1); }
+  .cue.step .cue-mark { background: var(--info-tint); color: var(--info); }
+  .cue.pass .cue-mark { background: var(--success-tint); color: var(--success); }
+  .cue.pass .cue-text { color: var(--success); }
+  .cue.fail .cue-mark { background: var(--destructive-tint); color: var(--destructive); }
+  .cue.fail .cue-text { color: var(--destructive); }
 
-  .controls { display: flex; align-items: center; gap: 12px; }
-  .controls { flex-direction: column; align-items: stretch; gap: 4px; }
-  .bar { display: flex; align-items: center; gap: 8px; }
-  .bar button { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; flex: none; color: var(--muted); }
-  .bar button:hover { background: var(--raised); color: var(--text); }
-  .bar .speed { width: auto; padding: 0 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
-  .bar .time { font-variant-numeric: tabular-nums; color: var(--text); font-size: 13px; flex: none; }
-  .bar .time span { color: var(--dim); }
-  .bar .now { flex: 1; color: var(--text); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .timeline { position: relative; height: 28px; cursor: pointer; }
-  .timeline .track { position: absolute; inset: 11px 0; display: flex; gap: 4px; }
-  .timeline .seg { height: 100%; border-radius: 3px; opacity: 0.4; transition: opacity .15s; position: relative; overflow: hidden; }
-  .timeline .seg .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: #fffce166; }
-  .timeline .seg.pass { background: var(--pass); }
-  .timeline .seg.fail { background: var(--fail); }
-  .timeline .seg.unverified { background: var(--unverified); }
-  .timeline .seg.active, .timeline .seg:hover { opacity: 0.9; }
-  .timeline .tick { position: absolute; top: 0; bottom: 0; width: 2px; background: #0E100F66; }
-  .timeline .head-line { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px;
-    background: var(--text); border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 3px #0E100F; }
+  .controls { display: flex; flex-direction: column; }
+  .timeline { position: relative; height: var(--target); cursor: pointer; touch-action: none; }
+  .timeline .track { position: absolute; left: 0; right: 0; top: 19px; height: 6px; display: flex; gap: var(--s1); }
+  .timeline .seg { height: 100%; border-radius: var(--r-full); position: relative; overflow: hidden; background: var(--muted); }
+  .timeline .seg .fill { position: absolute; inset: 0 auto 0 0; width: 0; }
+  .timeline .seg::before { content: ""; position: absolute; inset: 0; opacity: 0.3; transition: opacity var(--quick); }
+  .timeline .seg.pass::before, .timeline .seg.pass .fill { background: var(--success); }
+  .timeline .seg.fail::before, .timeline .seg.fail .fill { background: var(--destructive); }
+  .timeline .seg.unverified::before, .timeline .seg.unverified .fill { background: var(--muted-foreground); }
+  .timeline .seg.active::before, .timeline .seg:hover::before { opacity: 0.5; }
+  .timeline .tick { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--background); opacity: 0.6; }
+  .timeline .head-line { position: absolute; top: 14px; width: var(--s4); height: var(--s4); margin-left: calc(var(--s4) / -2);
+    background: var(--background); border: 1px solid var(--primary); border-radius: var(--r-full); pointer-events: none;
+    box-shadow: var(--shadow-xs), 0 0 0 4px color-mix(in srgb, var(--ring) 25%, transparent); }
+  .bar { display: flex; align-items: center; gap: var(--s1); }
+  .bar button { width: var(--target); height: var(--target); border-radius: var(--r-md); display: grid; place-items: center; flex: none;
+    color: var(--muted-foreground); transition: background var(--quick), color var(--quick); }
+  .bar button:hover { background: var(--accent); color: var(--foreground); }
+  .bar #play { width: 36px; height: 36px; margin: 0 var(--s1); background: var(--primary); color: var(--primary-foreground); border-radius: var(--r-md); }
+  .bar #play:hover { opacity: 0.9; }
+  .bar .time { color: var(--foreground); margin-left: var(--s2); flex: 1; }
+  .bar .time span { color: var(--muted-foreground); }
+  .bar .speed { width: auto; height: 32px; padding: 0 var(--s3); border: 1px solid var(--border); font-weight: 500; color: var(--foreground); }
 
-  /* ---- results panel ---- */
-  .panel { background: var(--surface); border-left: 1px solid var(--line); overflow-y: auto; padding: 20px; }
-  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-  .stat { background: var(--raised); border-radius: 12px; padding: 12px; }
-  .stat b { display: block; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .stat span { color: var(--muted); font-size: 12px; }
-  .stat.pass b { color: var(--pass); } .stat.fail b { color: var(--fail); } .stat.unverified b { color: var(--unverified); }
-  .verdict { font-size: 14px; line-height: 1.6; color: var(--text); margin: 0 0 20px; white-space: pre-line; }
+  /* ---- results: the index into the video ---- */
+  .panel { background: var(--background); border-left: 1px solid var(--border); overflow-y: auto; }
+  .result { position: sticky; top: 0; z-index: 1; background: var(--background); padding: var(--s6) var(--s5) var(--s4);
+    border-bottom: 1px solid var(--border); }
+  .result h2 { font: var(--title); letter-spacing: -0.01em; }
+  .result h2.fail { color: var(--destructive); } .result h2.pass { color: var(--success); }
+  .counts { display: flex; gap: var(--s2); margin-top: var(--s3); }
+  .count { height: 24px; padding: 0 var(--s3); transition: opacity var(--quick); }
+  .count:hover { opacity: 0.8; }
+  .count:disabled { opacity: 0.5; cursor: default; }
+  .verdict { color: var(--muted-foreground); white-space: pre-line; padding: var(--s4) var(--s5) 0; }
+  .verdict:empty { display: none; }
 
-  .cases { display: flex; flex-direction: column; gap: 8px; }
-  .card { background: var(--raised); border-radius: 12px; padding: 12px; border: 1px solid transparent;
-    text-align: left; width: 100%; }
-  .card.active { border-color: #fffce133; }
-  .card .row { display: flex; align-items: center; gap: 8px; }
-  .badge { flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 2px 8px;
-    border-radius: 999px; text-transform: uppercase; }
-  .badge.pass { background: #6EE36E22; color: var(--pass); }
-  .badge.fail { background: #FF6B5E22; color: var(--fail); }
-  .badge.unverified { background: #A3A29122; color: var(--unverified); }
-  .card .name { font-weight: 600; flex: 1; }
-  .card .when { color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums; }
-  .card .expect { color: var(--muted); font-size: 12px; margin-top: 4px; }
-  .card ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .card li { display: grid; grid-template-columns: 16px 1fr; gap: 6px; font-size: 13px; }
-  .card li .mark { font-weight: 700; }
-  .card li.pass .mark { color: var(--pass); } .card li.fail .mark { color: var(--fail); }
-  .card li.note .mark { color: var(--accent); }
-  .metrics { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-  .metric { font-size: 12px; padding: 2px 8px; border-radius: 8px; background: #fffce10d; color: var(--muted); }
-  .metric b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .shot { margin-top: 6px; width: 72px; border-radius: 8px; border: 1px solid var(--line); cursor: zoom-in; display: block; }
-  .steps { margin-top: 8px; color: var(--dim); font-size: 12px; }
+  .cases { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4) var(--s5) var(--s6); }
+  .card { padding: var(--s4); transition: border-color var(--quick), box-shadow var(--quick); }
+  .card.fail { border-color: color-mix(in srgb, var(--destructive) 40%, var(--border));
+    background: linear-gradient(color-mix(in srgb, var(--destructive) 5%, transparent), color-mix(in srgb, var(--destructive) 5%, transparent)), var(--card); }
+  .card.active { box-shadow: var(--shadow-xs), 0 0 0 3px color-mix(in srgb, var(--ring) 40%, transparent); }
+  .card.fail.active { box-shadow: var(--shadow-xs), 0 0 0 3px color-mix(in srgb, var(--destructive) 20%, transparent); }
+  .card .row { display: flex; align-items: center; gap: var(--s2); font: var(--secondary); }
+  .card .when { color: var(--muted-foreground); margin-left: auto; }
+  .card .name { display: block; font-weight: 600; margin-top: var(--s2); }
+  .card .expect { font: var(--secondary); color: var(--muted-foreground); margin-top: var(--s1); }
+  .card ul { list-style: none; margin: var(--s3) 0 0; padding: var(--s3) 0 0; border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: var(--s3); }
+  .card li { display: grid; grid-template-columns: var(--s4) minmax(0, 1fr) auto; column-gap: var(--s2); align-items: start; }
+  .card li .mark { font-weight: 600; text-align: center; }
+  .card li.pass .mark { color: var(--success); } .card li.fail .mark { color: var(--destructive); }
+  .card li.note { color: var(--muted-foreground); } .card li.note .mark { color: var(--info); }
+  .card li button:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .metrics { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s2); }
+  .metric { font: var(--secondary); padding: 2px var(--s2); border-radius: var(--r-sm); background: var(--muted); color: var(--muted-foreground); }
+  .metric b { color: var(--foreground); font-weight: 500; }
+  .shot { width: 48px; border-radius: var(--r-md); border: 1px solid var(--border); cursor: zoom-in; display: block; }
+  .steps { margin-top: var(--s3); font: var(--secondary); color: var(--muted-foreground); }
   .steps summary { cursor: pointer; }
-  .steps ol { margin: 6px 0 0; padding-left: 18px; }
-  .steps li { display: list-item; grid-template-columns: none; font-size: 12px; color: var(--muted); }
-  .steps button { color: var(--muted); text-align: left; }
-  .steps button:hover { color: var(--text); }
+  .steps summary:hover { color: var(--foreground); }
+  .steps ol { margin: var(--s2) 0 0; padding-left: var(--s5); display: flex; flex-direction: column; gap: var(--s1); }
+  .steps button { color: var(--muted-foreground); }
+  .steps button:hover { color: var(--foreground); }
 
   dialog { border: 0; padding: 0; background: none; }
   dialog::backdrop { background: #000c; }
-  dialog img { max-height: 90vh; max-width: 90vw; border-radius: 16px; display: block; }
+  dialog img { max-height: 90vh; max-width: 90vw; border-radius: var(--r-xl); display: block; }
 </style>
 </head>
 <body>
@@ -112,7 +156,10 @@
     </div>
     <div class="stage">
       <video id="video" playsinline muted preload="auto"></video>
-      <div class="caption" id="caption"></div>
+    </div>
+    <div class="cue card-surface" id="cue" aria-live="polite">
+      <span class="cue-mark" id="cue-mark" aria-hidden="true"></span>
+      <div><span class="cue-case" id="cue-case"></span><span class="cue-text" id="cue-text"></span></div>
     </div>
     <div class="controls">
       <div class="timeline" id="timeline">
@@ -123,14 +170,16 @@
         <button id="prev" aria-label="Previous case"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2.5v11M13 3.2v9.6a.6.6 0 0 1-.9.5L5.5 8.5a.6.6 0 0 1 0-1l6.6-4.8a.6.6 0 0 1 .9.5Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button id="play" aria-label="Play"></button>
         <button id="next" aria-label="Next case"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M13 2.5v11M3 3.2v9.6a.6.6 0 0 0 .9.5l6.6-4.8a.6.6 0 0 0 0-1L3.9 2.7a.6.6 0 0 0-.9.5Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="time" id="time"></div>
-        <div class="now" id="now"></div>
-        <button class="speed" id="speed">1x</button>
+        <div class="time num" id="time"></div>
+        <button class="speed num" id="speed">1x</button>
       </div>
     </div>
   </section>
   <aside class="panel">
-    <div class="summary" id="summary"></div>
+    <header class="result">
+      <h2 id="headline"></h2>
+      <div class="counts" id="counts"></div>
+    </header>
     <p class="verdict" id="verdict"></p>
     <div class="cases" id="cases"></div>
   </aside>
@@ -150,12 +199,14 @@ const total = () => video.duration || REPORT.duration;
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const T = {
-  en: { pass: "Pass", fail: "Fail", unverified: "Unverified", passed: "passed", failed: "failed", notVerified: "unverified",
+  en: { pass: "Pass", fail: "Fail", unverified: "Unverified",
         expected: "Expected", step: (n) => `${n} step${n > 1 ? "s" : ""}`, shown: (a, b) => `${a} shown of ${b} recorded`,
-        verdict: (s, n) => s.fail ? `${s.fail} of ${n} cases failed.` : s.unverified ? `No failures; ${s.unverified} case(s) were not verified.` : `All ${n} cases passed.` },
-  ja: { pass: "成功", fail: "失敗", unverified: "未検証", passed: "成功", failed: "失敗", notVerified: "未検証",
+        count: (k, n) => `${n} ${{ pass: "passed", fail: "failed", unverified: "unverified" }[k]}`,
+        headline: (s, n) => s.fail ? `${s.fail} of ${n} cases failed` : s.unverified ? `No failures, ${s.unverified} unverified` : `All ${n} cases passed` },
+  ja: { pass: "成功", fail: "失敗", unverified: "未検証",
         expected: "期待結果", step: (n) => `${n} ステップ`, shown: (a, b) => `録画 ${b} のうち ${a} を表示`,
-        verdict: (s, n) => s.fail ? `${n} ケース中 ${s.fail} ケースが失敗しました。` : s.unverified ? `失敗はありません。${s.unverified} ケースは未検証です。` : `${n} ケースすべて成功しました。` },
+        count: (k, n) => `${{ pass: "成功", fail: "失敗", unverified: "未検証" }[k]} ${n}`,
+        headline: (s, n) => s.fail ? `${n} ケース中 ${s.fail} ケースが失敗` : s.unverified ? `失敗なし、${s.unverified} ケースは未検証` : `${n} ケースすべて成功` },
 };
 const L = T[REPORT.lang] || T.en;
 document.documentElement.lang = REPORT.lang in T ? REPORT.lang : "en";
@@ -172,9 +223,18 @@ $("meta").textContent = [REPORT.app, REPORT.device, new Date(REPORT.created).toL
   L.shown(fmt(REPORT.duration), fmt(REPORT.rawDuration))].filter(Boolean).join(" · ");
 
 const s = REPORT.summary;
-$("summary").innerHTML = ["pass", "fail", "unverified"].map((k) =>
-  `<div class="stat ${k}"><b>${s[k]}</b><span>${{ pass: L.passed, fail: L.failed, unverified: L.notVerified }[k]}</span></div>`).join("");
-$("verdict").textContent = REPORT.overview || L.verdict(s, cases.length);
+/* The result stays pinned above the cases; each count jumps to its first case. */
+$("headline").textContent = L.headline(s, cases.length);
+$("headline").className = s.fail ? "fail" : s.unverified ? "" : "pass";
+$("counts").innerHTML = ["pass", "fail", "unverified"].map((k) => {
+  const first = cases.find((c) => c.result === k);
+  return `<button class="badge count num ${k}" ${first ? `data-seek="${first.start}"` : "disabled"}>${L.count(k, s[k])}</button>`;
+}).join("");
+$("verdict").textContent = REPORT.overview || "";
+/* Keep a card that scrolls into view clear of the pinned result. */
+const pinPadding = () => { document.querySelector(".panel").style.scrollPaddingTop = `${document.querySelector(".result").offsetHeight + 16}px`; };
+pinPadding();
+addEventListener("resize", pinPadding);
 
 /* timeline segments */
 function layoutTimeline() {
@@ -190,16 +250,14 @@ $("cases").innerHTML = cases.map((c, i) => {
   const checks = c.checks.map((ck) => `
     <li class="${ck.result}"><span class="mark">${ck.result === "pass" ? "✓" : "✗"}</span><div>
       <button data-seek="${ck.at}">${esc(ck.text)}</button>
-      ${Object.keys(ck.metrics || {}).length ? `<div class="metrics">${Object.entries(ck.metrics).map(([k, v]) => `<span class="metric">${esc(k)} <b>${esc(v)}</b></span>`).join("")}</div>` : ""}
-      ${ck.shot ? `<img class="shot" src="${esc(ck.shot)}" alt="Screenshot at this check">` : ""}
-    </div></li>`).join("");
+      ${Object.keys(ck.metrics || {}).length ? `<div class="metrics">${Object.entries(ck.metrics).map(([k, v]) => `<span class="metric">${esc(k)} <b class="num">${esc(v)}</b></span>`).join("")}</div>` : ""}
+    </div>${ck.shot ? `<img class="shot" src="${esc(ck.shot)}" alt="Screenshot at this check">` : ""}</li>`).join("");
   const notes = c.notes.map((n) => `<li class="note"><span class="mark">i</span><div>${esc(n.text)}</div></li>`).join("");
   const steps = c.steps.length ? `<details class="steps"><summary>${L.step(c.steps.length)}</summary><ol>${
     c.steps.map((st) => `<li><button data-seek="${st.at}">${esc(st.caption)}</button></li>`).join("")}</ol></details>` : "";
-  return `<div class="card" data-i="${i}">
-    <div class="row"><span class="badge ${c.result}">${LABEL[c.result]}</span>
-      <button class="name" data-seek="${c.start}">${esc(c.name)}</button>
-      <span class="when">${fmt(c.start)}</span></div>
+  return `<div class="card card-surface ${c.result}" data-i="${i}">
+    <div class="row"><span class="badge ${c.result}">${LABEL[c.result]}</span><span class="when num">${fmt(c.start)}</span></div>
+    <button class="name" data-seek="${c.start}">${esc(c.name)}</button>
     ${c.expect ? `<div class="expect">${L.expected}: ${esc(c.expect)}</div>` : ""}
     ${checks || notes ? `<ul>${checks}${notes}</ul>` : ""}
     ${steps}
@@ -227,18 +285,19 @@ timeline.addEventListener("pointerdown", (e) => {
   timeline.addEventListener("pointerup", () => timeline.removeEventListener("pointermove", move), { once: true });
 });
 
-/* playback state → caption, highlight, playhead */
+/* playback state → cue, highlight, playhead */
 const caseAt = (t) => { let i = 0; cases.forEach((c, j) => { if (t >= c.start - 0.001) i = j; }); return i; };
 function captionAt(c, t) {
   const items = [
     ...c.steps.map((st) => ({ at: st.at, text: st.caption, kind: "step" })),
-    ...c.checks.map((ck) => ({ at: ck.at, text: `${ck.result === "pass" ? "✓" : "✗"} ${ck.text}`, kind: ck.result })),
+    ...c.checks.map((ck) => ({ at: ck.at, text: ck.text, kind: ck.result })),
   ].sort((a, b) => a.at - b.at);
   let current = null;
   for (const item of items) if (t >= item.at - 0.05) current = item;
   return current;
 }
-let lastCase = -1, lastCaption = "";
+const CUE_MARK = { step: "▶", pass: "✓", fail: "✗", idle: "·" };
+let lastCase = -1, lastCue = "";
 function sync() {
   const t = video.currentTime, d = total();
   $("playhead").style.left = `${(t / d) * 100}%`;
@@ -253,13 +312,18 @@ function sync() {
   if (i !== lastCase) {
     document.querySelectorAll(".seg, .card").forEach((el) => el.classList.toggle("active", Number(el.dataset.i) === i));
     document.querySelector(`.card[data-i="${i}"]`)?.scrollIntoView({ block: "nearest", behavior: EXPORT ? "instant" : "smooth" });
-    $("now").textContent = c.name;
     lastCase = i;
   }
-  const cap = captionAt(c, t);
-  const html = `<span class="case">${esc(c.name)}</span>` +
-    (cap ? `<span class="text ${cap.kind}">${esc(cap.text)}</span>` : "");
-  if (html !== lastCaption) { $("caption").innerHTML = html; lastCaption = html; }
+  const cue = captionAt(c, t) || { kind: "idle", text: c.expect || "" };
+  const key = `${i}|${cue.kind}|${cue.text}`;
+  if (key !== lastCue) {
+    $("cue").className = `cue card-surface ${cue.kind}`;
+    $("cue-mark").textContent = CUE_MARK[cue.kind];
+    $("cue-case").textContent = c.name;
+    $("cue-text").textContent = cue.text;
+    $("cue-text").title = cue.text;
+    lastCue = key;
+  }
 }
 function loop() { sync(); requestAnimationFrame(loop); }
 
