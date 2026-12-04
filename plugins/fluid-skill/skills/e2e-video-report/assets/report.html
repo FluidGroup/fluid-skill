@@ -141,6 +141,9 @@
 const REPORT = /*__REPORT_DATA__*/null;
 
 const $ = (id) => document.getElementById(id);
+/* ?export: driven frame by frame by scripts/export_video.mjs, which seeks the
+   paused video; draw it as playing and jump instead of animating. */
+const EXPORT = new URLSearchParams(location.search).has("export");
 const video = $("video");
 const cases = REPORT.cases;
 const total = () => video.duration || REPORT.duration;
@@ -244,12 +247,12 @@ function sync() {
     const c = cases[el.dataset.i];
     el.firstElementChild.style.width = `${Math.min(Math.max((t - c.start) / Math.max(c.end - c.start, 0.01), 0), 1) * 100}%`;
   });
-  $("play").innerHTML = video.paused ? ICON.play : ICON.pause;
+  $("play").innerHTML = video.paused && !EXPORT ? ICON.play : ICON.pause;
   if (!cases.length) return;
   const i = caseAt(t), c = cases[i];
   if (i !== lastCase) {
     document.querySelectorAll(".seg, .card").forEach((el) => el.classList.toggle("active", Number(el.dataset.i) === i));
-    document.querySelector(`.card[data-i="${i}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    document.querySelector(`.card[data-i="${i}"]`)?.scrollIntoView({ block: "nearest", behavior: EXPORT ? "instant" : "smooth" });
     $("now").textContent = c.name;
     lastCase = i;
   }
