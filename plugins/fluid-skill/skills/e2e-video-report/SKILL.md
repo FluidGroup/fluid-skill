@@ -1,0 +1,147 @@
+---
+name: e2e-video-report
+description: >-
+  Drive an iOS app in the Simulator yourself and report what you verified like an
+  E2E test run: one screen recording cut into test cases, captions for every
+  action, pass/fail per case with measured numbers and notes, presented as an HTML
+  player with a green/red case timeline and a results panel. Use whenever the user
+  asks to run, try, smoke-test, QA, verify or demo an iOS app or a change in the
+  Simulator and wants evidence, asks for a "test report", "E2E result video",
+  "recording of what you checked", or a report like Devin's, even if they don't
+  say "E2E".
+metadata:
+  github-path: plugins/fluid-skill/skills/e2e-video-report
+  github-ref: refs/heads/main
+  github-repo: https://github.com/FluidGroup/fluid-skill
+---
+# E2E video report
+
+Turn a hands-on Simulator run into something a reviewer can check in a minute:
+**what was tested, what happened on screen, and what passed or failed, with numbers.**
+The recording is the evidence; the cases, checks and notes are the claims laid
+over it.
+
+`scripts/e2e_report.py` records the Simulator with `simctl`, logs each case,
+action and check against the recording clock, and builds `report/index.html` with
+`report/video.mp4`. The builder cuts the idle time between actions, so a
+ten-minute agent session becomes a short video that only holds the moments that
+matter. Requires Xcode and `ffmpeg`; the script itself is standard-library Python.
+Paths below are relative to this skill's directory.
+
+## Workflow
+
+1. **Write the test plan first.** List the cases you will run: a short name, the
+   expected result, and any number worth measuring (launch time, item count,
+   time until the screen settles). Keep each case to one behaviour. Show the plan
+   to the user when they asked for specific scenarios; otherwise proceed.
+2. **Prepare a known state.** Build and install the app, pick the Simulator, and
+   terminate the app so the first case starts cold. Decide where the session
+   lives: a scratch directory, never the repository.
+3. **Start recording.**
+   ```sh
+   S=<scratch>/e2e-run
+   python3 scripts/e2e_report.py start --out $S --title "Checkout smoke test" \
+     --device "<simulator name or UDID>" --app "MyApp 2.3 (Debug)" --lang ja
+   ```
+   `--lang` sets the report's UI language (`en` or `ja`); match the user's language.
+4. **Run each case.**
+   - `case --out $S "Sign in" --expect "Home tab appears"` opens a case.
+   - `step --out $S "Tap Sign In"` names the next action. Send it **in the same
+     message as that one Simulator action**, so the mark lands just before it, and
+     never put two step/action pairs in one message: calls in a message can run
+     together, and a later mark would land before an earlier action. The builder
+     snaps each step to the first screen change after its mark.
+   - Look at a screenshot after the action. Then record the outcome:
+     `check --out $S pass "Home tab is selected" --metric "settled=1.2 s" --shot`.
+     `--shot` saves a Simulator screenshot beside the check; use it for every
+     failure and for the final state of important cases.
+   - `note --out $S "..."` records an observation that is not a pass/fail claim:
+     a suspicion, a workaround, something to confirm with the user.
+5. **Summarize, stop and build.** Write two to four sentences on what the run
+   found, as Devin-style reports do: the result, what held, and what failed and why.
+   ```sh
+   python3 scripts/e2e_report.py summary --out $S "8 of 9 cases passed. ..."
+   python3 scripts/e2e_report.py stop --out $S
+   python3 scripts/e2e_report.py build --out $S
+   ```
+   `build` prints the summary and the path of `report/index.html`.
+6. **Check the report before delivering.** Open it, scrub to each case and confirm
+   the captions sit on the right moments and the video shows what each check
+   claims. If a step snapped to the wrong change, raise `--hold` or rerun that case.
+7. **Deliver.** Publish the `report/` folder (`index.html`, `video.mp4`, `shots/`)
+   as an artifact when artifact tools are available, otherwise attach or link the
+   folder. `index.html` also works opened straight from disk. In the reply, lead
+   with the result (“3 passed, 1 failed”), then one line per failure with what
+   happened and what you think the cause is.
+
+## Honest results
+
+The report is only useful if a pass means something.
+
+- **Pass** only after you looked at the screen after the action and it matched
+  the expectation. A tool call that returned without error is not a pass.
+- **Fail** when the expectation was not met, even if the app behaved sensibly.
+  Put the possible explanation in a `note` and let the user decide whether the
+  expectation was wrong.
+- A case with no check is reported as **Unverified**. Use that instead of
+  guessing when you could not observe the result (offline backend, missing
+  account, hardware feature).
+- Metrics are measured values with units, from what you observed: the settle time
+  the Simulator tool reports, counts you read off the screen, timings from logs.
+  Never estimate a number to fill the panel.
+
+## Writing captions and checks
+
+- Step captions are short imperative actions in the app's own words:
+  “Tap Sign In”, “Type "Circle"”, “Swipe the first row left”.
+- Check text states the observed fact, not the expectation: “Home tab is
+  selected”, “Opened on the Circle detail screen, not the root list”.
+- Case names describe the behaviour under test, not the screen: “Search filters
+  results”, not “Search screen”.
+- Write in the user's language and keep one language per report.
+
+## The report
+
+- **Header**: title, app, device and OS, date, and how much of the raw recording
+  is shown.
+- **Player**: the condensed recording with captions at the top (the case, then the
+  current step or ✓/✗ check), and a timeline whose segments are the cases, coloured
+  by result, filling as they play, with ticks for steps. Click or drag to scrub;
+  previous/next-case buttons, speed, and Space / ← → on the keyboard.
+- **Results panel**: passed / failed / unverified counts, the `summary` text (or a
+  one-line verdict when there is none),
+  then one card per case with its expectation, checks (✓ / ✗) with metric chips and
+  screenshots, notes, and its steps. Every check and step seeks the video.
+
+`report/report.json` holds the same data for other tools.
+
+## Command reference
+
+| Command | Arguments |
+| --- | --- |
+| `start` | `--title`, `--device` (name or UDID; required when several Simulators are booted), `--app`, `--lang` (`en`/`ja`), `--force` |
+| `case` | name, `--expect` |
+| `step` | caption |
+| `check` | `pass` or `fail`, observed text, `--metric "Name=value"` (repeatable), `--shot` |
+| `note` | text |
+| `summary` | two to four sentences on the whole run |
+| `stop` | — |
+| `build` | `--hold` seconds kept after a step with no visible change (2.5), `--pad` seconds kept before each action (0.4), `--height` max video height (1280) |
+
+Every command takes `--out <session directory>`.
+
+## Limits
+
+- Records the iOS Simulator only (`simctl io recordVideo`). A physical device or a
+  macOS app needs another recorder; the event log and report format would stay the
+  same.
+- The Simulator writes frames only when the screen changes. `build` remuxes the
+  raw file before cutting because the ffmpeg CLI misreads its timestamps after a
+  long idle gap; keep that step if you change the pipeline.
+- Use a Simulator no other session is driving; boot a separate one if needed.
+- A non-English software keyboard can rewrite typed text (a Japanese kana keyboard
+  drops spaces and leaves marked text until committed). Check typed values before
+  the check, or switch the keyboard first.
+- The hardware keyboard is usually connected, so typed text appears without the
+  on-screen keyboard. Toggle it in the Simulator if the keyboard is part of the
+  behaviour under test.

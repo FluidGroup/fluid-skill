@@ -2,7 +2,7 @@
 
 One plugin brings together coding style, Apple UI design, long-term
 maintainability, animated sequence visualizations and FluidGroup and VergeGroup
-package recommendations. Each of the seven skills activates when the task needs it.
+package recommendations and E2E-style video reports. Each of the eight skills activates when the task needs it.
 
 ## Skills
 
@@ -15,6 +15,7 @@ package recommendations. Each of the seven skills activates when the task needs 
 | `long-term-maintainability` | Design, implementation, and review: balance present complexity against the cost of changing decisions later |
 | `sequence-visualization` | Step-by-step GSAP + SVG animations of events and state moving between components, with a tuning panel and MP4 export |
 | `fluid-libraries` | App features: when to adopt an existing FluidGroup or VergeGroup package instead of building from scratch |
+| `e2e-video-report` | Simulator runs: record, caption and judge test cases, and present them as a video player with a pass/fail timeline and results panel |
 
 The domain skills build on `coding-aesthetics` and tell the agent to apply it
 with them. The nine failures are structure before need, a wider surface than
@@ -95,3 +96,8 @@ frame-by-frame MP4 renderer (with optional motion blur) in `scripts/render.mjs`.
 `references/`: `components.md`, `interaction.md`, `swiftui-utilities.md`,
 `state-and-data.md`, `foundation.md` and `uikit-legacy.md`. The catalog is a
 snapshot; the package's own README and manifest are the authority.
+
+`e2e-video-report` holds the workflow, honesty rules for pass/fail/unverified and
+the command reference in `SKILL.md`; the recorder and report builder in
+`scripts/e2e_report.py` (standard-library Python over `simctl` and `ffmpeg`); and
+the player page template in `assets/report.html`.
