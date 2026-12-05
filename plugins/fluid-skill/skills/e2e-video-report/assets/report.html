@@ -5,132 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E2E report</title>
 <style>
+  /* Flat dark report: no cards, rules between cases, checks hung off their
+     case as a tree. Constraint sheet: spacing 4–32, radius 14 (tree bend) /
+     23 (highlight, concentric with the 22 px check icon at 12 px inset) /
+     24 (stage) + full, Gothic type, 44 px targets. */
   :root {
-    --bg: #0E100F; --surface: #151716; --raised: #1C1E1D;
-    --text: #FFFCE1; --muted: #A3A291; --dim: #6B6B5E; --line: #fffce114;
-    --pass: #6EE36E; --fail: #FF6B5E; --unverified: #A3A291; --accent: #4FB3E8;
+    color-scheme: dark;
+    --background: #1c1c1c;
+    --foreground: #ededed;
+    --soft: #cfcfcf;
+    --muted: #8f8f8f;
+    --line: #ffffff1f;
+    --hover: #ffffff0f;
+    --pass: #4ade80;
+    --fail: #f87171;
+    --step: #8f8f8f;
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s7: 28px; --s8: 32px;
+    --icon: 22px; --hl-inset: 12px; --r-hl: calc(var(--icon) / 2 + var(--hl-inset)); --r-bend: 14px; --r-stage: 24px; --r-full: 9999px;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --target: 44px; --quick: 150ms ease-out;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
-    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif; }
+  html, body { margin: 0; height: 100%; background: var(--background); color: var(--foreground);
+    font: 400 15px/24px var(--font); -webkit-font-smoothing: antialiased; }
+  h1, h2, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  button:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; border-radius: 6px; }
+  .num { font-variant-numeric: tabular-nums; }
 
-  .page { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: 100vh; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) clamp(400px, 36vw, 520px); height: 100vh; }
   @media (max-width: 900px) { .page { grid-template-columns: 1fr; height: auto; } }
 
   /* ---- player ---- */
-  .player { display: flex; flex-direction: column; min-height: 0; padding: 20px 24px; gap: 16px; }
-  .head h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-  .head .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
-  .stage { position: relative; flex: 1; min-height: 360px; background: var(--surface);
-    border-radius: 16px; overflow: hidden; }
-  video { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px);
-    object-fit: contain; display: block; }
-  .caption { position: absolute; left: 50%; top: 24px; transform: translateX(-50%);
-    max-width: calc(100% - 40px); display: flex; flex-direction: column; align-items: center; gap: 4px;
-    pointer-events: none; text-align: center; }
-  .caption .case { font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px;
-    background: #0E100Fd9; color: var(--text); box-shadow: 0 4px 24px #0006; }
-  .caption .case::before { content: "▶"; color: var(--accent); font-size: 10px; margin-right: 6px; }
-  .caption .text { font-size: 16px; font-weight: 500; padding: 8px 14px; border-radius: 12px;
-    background: #0E100Fe6; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 4px 24px #0006; }
-  .caption .text.pass { color: var(--pass); }
-  .caption .text.fail { color: var(--fail); }
-  .caption:empty { display: none; }
+  .player { display: flex; flex-direction: column; min-height: 0; padding: var(--s7) var(--s7) var(--s4); gap: var(--s4); }
+  .eyebrow { font-size: 12px; line-height: 16px; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .head h1 { font-size: 26px; line-height: 34px; font-weight: 700; margin-top: 6px; }
+  .stage { position: relative; flex: 1; min-height: 360px; background: #000; border-radius: var(--r-stage); overflow: hidden; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 
-  .controls { display: flex; align-items: center; gap: 12px; }
-  .controls { flex-direction: column; align-items: stretch; gap: 4px; }
-  .bar { display: flex; align-items: center; gap: 8px; }
-  .bar button { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; flex: none; color: var(--muted); }
-  .bar button:hover { background: var(--raised); color: var(--text); }
-  .bar .speed { width: auto; padding: 0 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
-  .bar .time { font-variant-numeric: tabular-nums; color: var(--text); font-size: 13px; flex: none; }
-  .bar .time span { color: var(--dim); }
-  .bar .now { flex: 1; color: var(--text); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .timeline { position: relative; height: 28px; cursor: pointer; }
-  .timeline .track { position: absolute; inset: 11px 0; display: flex; gap: 4px; }
-  .timeline .seg { height: 100%; border-radius: 3px; opacity: 0.4; transition: opacity .15s; position: relative; overflow: hidden; }
-  .timeline .seg .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: #fffce166; }
-  .timeline .seg.pass { background: var(--pass); }
-  .timeline .seg.fail { background: var(--fail); }
-  .timeline .seg.unverified { background: var(--unverified); }
-  .timeline .seg.active, .timeline .seg:hover { opacity: 0.9; }
-  .timeline .tick { position: absolute; top: 0; bottom: 0; width: 2px; background: #0E100F66; }
-  .timeline .head-line { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px;
-    background: var(--text); border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 3px #0E100F; }
+  .timeline { position: relative; height: var(--s6); cursor: pointer; touch-action: none; flex: none; }
+  .timeline .track { position: absolute; left: 0; right: 0; top: 8px; height: 8px; display: flex; gap: 6px; }
+  .timeline .seg { height: 100%; border-radius: var(--r-full); position: relative; overflow: hidden; }
+  .timeline .seg::before { content: ""; position: absolute; inset: 0; opacity: 0.33; transition: opacity var(--quick); }
+  .timeline .seg .fill { position: absolute; inset: 0 auto 0 0; width: 0; }
+  .timeline .seg.pass::before, .timeline .seg.pass .fill { background: var(--pass); }
+  .timeline .seg.fail::before, .timeline .seg.fail .fill { background: var(--fail); }
+  .timeline .seg.unverified::before, .timeline .seg.unverified .fill { background: var(--muted); }
+  .timeline .seg:hover::before { opacity: 0.5; }
+  .timeline .head-line { position: absolute; top: 4px; width: var(--s4); height: var(--s4); margin-left: calc(var(--s4) / -2);
+    background: var(--background); border: 1px solid var(--foreground); border-radius: var(--r-full); pointer-events: none; }
 
-  /* ---- results panel ---- */
-  .panel { background: var(--surface); border-left: 1px solid var(--line); overflow-y: auto; padding: 20px; }
-  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-  .stat { background: var(--raised); border-radius: 12px; padding: 12px; }
-  .stat b { display: block; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .stat span { color: var(--muted); font-size: 12px; }
-  .stat.pass b { color: var(--pass); } .stat.fail b { color: var(--fail); } .stat.unverified b { color: var(--unverified); }
-  .verdict { font-size: 14px; line-height: 1.6; color: var(--text); margin: 0 0 20px; white-space: pre-line; }
+  /* The bar names what is happening now (the step or check), so nothing ever
+     covers the recording. */
+  .bar { display: flex; align-items: center; gap: var(--s1); flex: none; font-size: 17px; }
+  .bar button { width: var(--target); height: var(--target); border-radius: var(--r-full); display: grid; place-items: center; flex: none;
+    color: var(--muted); transition: background var(--quick), color var(--quick); }
+  .bar button:hover { background: var(--hover); color: var(--foreground); }
+  .bar #play { color: var(--foreground); }
+  .bar .now { margin-left: var(--s2); min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .now .total { color: var(--muted); }
+  .bar .now .cue.step { color: var(--soft); }
+  .bar .now .cue.pass { color: var(--pass); }
+  .bar .now .cue.fail { color: var(--fail); }
+  .bar .speed { width: auto; padding: 0 var(--s3); font-size: 16px; }
 
-  .cases { display: flex; flex-direction: column; gap: 8px; }
-  .card { background: var(--raised); border-radius: 12px; padding: 12px; border: 1px solid transparent;
-    text-align: left; width: 100%; }
-  .card.active { border-color: #fffce133; }
-  .card .row { display: flex; align-items: center; gap: 8px; }
-  .badge { flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 2px 8px;
-    border-radius: 999px; text-transform: uppercase; }
-  .badge.pass { background: #6EE36E22; color: var(--pass); }
-  .badge.fail { background: #FF6B5E22; color: var(--fail); }
-  .badge.unverified { background: #A3A29122; color: var(--unverified); }
-  .card .name { font-weight: 600; flex: 1; }
-  .card .when { color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums; }
-  .card .expect { color: var(--muted); font-size: 12px; margin-top: 4px; }
-  .card ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .card li { display: grid; grid-template-columns: 16px 1fr; gap: 6px; font-size: 13px; }
-  .card li .mark { font-weight: 700; }
-  .card li.pass .mark { color: var(--pass); } .card li.fail .mark { color: var(--fail); }
-  .card li.note .mark { color: var(--accent); }
-  .metrics { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-  .metric { font-size: 12px; padding: 2px 8px; border-radius: 8px; background: #fffce10d; color: var(--muted); }
-  .metric b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .shot { margin-top: 6px; width: 72px; border-radius: 8px; border: 1px solid var(--line); cursor: zoom-in; display: block; }
-  .steps { margin-top: 8px; color: var(--dim); font-size: 12px; }
+  /* ---- results ---- */
+  .panel { overflow-y: auto; padding: var(--s7) var(--s8) var(--s8) var(--s2); }
+  .result { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--s4); }
+  .score { font-size: 52px; line-height: 56px; font-weight: 700; }
+  .score span { color: var(--muted); font-size: 26px; font-weight: 500; }
+  .counts { display: flex; gap: var(--s4); }
+  .count { font-size: 15px; transition: opacity var(--quick); }
+  .count::before { content: "●"; margin-right: 6px; }
+  .count.pass::before { color: var(--pass); } .count.fail::before { color: var(--fail); } .count.unverified::before { color: var(--muted); }
+  .count:hover { opacity: 0.8; }
+  .verdict { margin-top: var(--s3); color: var(--soft); white-space: pre-line; }
+  .verdict:empty { display: none; }
+
+  .cases { margin-top: var(--s5); }
+  .case { padding: 14px 0; border-top: 1px solid var(--line); }
+  .case-head { display: grid; grid-template-columns: var(--s8) minmax(0, 1fr); column-gap: var(--s2); }
+  .case-no { color: var(--muted); }
+  .case .name { display: block; font-size: 17px; line-height: 26px; font-weight: 500; }
+  .case .name:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .case .sub { font-size: 14px; line-height: 20px; margin-top: 2px; color: var(--muted); }
+  .case.fail .sub { color: var(--fail); }
+  /* Only the playing case (and any failed one) opens its tree. */
+  .case .body { display: none; margin: 6px 0 0 30px; }
+  .case.active .body, .case.fail .body { display: block; }
+
+  /* Tree: each check branches off a line that starts under the case name and
+     bends into the check icon. The highlight covers only icon and text. */
+  .tree > li { position: relative; padding: 2px 0 2px 36px; }
+  .tree > li::before { content: ""; position: absolute; left: 10px; top: -6px; width: 20px;
+    height: calc(6px + 2px + var(--hl-inset) + var(--icon) / 2); border: solid var(--line); border-width: 0 0 1px 1px;
+    border-bottom-left-radius: var(--r-bend); }
+  .tree > li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; border-left: 1px solid var(--line); }
+  .check { display: flex; gap: var(--s3); align-items: flex-start; padding: var(--hl-inset) var(--s4) var(--hl-inset) var(--hl-inset);
+    border-radius: var(--r-hl); transition: background var(--quick); }
+  .check.on { background: var(--hover); }
+  .check .icon { width: var(--icon); height: var(--icon); flex: none; border-radius: var(--r-full); display: grid; place-items: center;
+    font-size: 13px; font-weight: 700; color: var(--background); margin-top: 1px; }
+  .check.pass .icon { background: var(--pass); } .check.fail .icon { background: var(--fail); }
+  .check .what { flex: 1; min-width: 0; font-size: 16px; }
+  .check .what > button:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .metrics { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: 6px; }
+  .metric { font-size: 12px; line-height: 16px; padding: 2px var(--s2); border-radius: var(--r-full); background: var(--hover); color: var(--muted); }
+  .metric b { color: var(--foreground); font-weight: 500; }
+  .shot { width: 48px; border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; display: block; flex: none; }
+  .aside { display: grid; grid-template-columns: var(--s7) minmax(0, 1fr); column-gap: var(--s3); padding: 6px var(--s3) 6px 44px;
+    font-size: 14px; line-height: 22px; color: var(--muted); }
+  .aside .label { white-space: nowrap; }
+  .steps { padding: 6px var(--s3) 0 44px; font-size: 14px; line-height: 22px; color: var(--muted); }
   .steps summary { cursor: pointer; }
-  .steps ol { margin: 6px 0 0; padding-left: 18px; }
-  .steps li { display: list-item; grid-template-columns: none; font-size: 12px; color: var(--muted); }
-  .steps button { color: var(--muted); text-align: left; }
-  .steps button:hover { color: var(--text); }
+  .steps summary:hover, .steps button:hover { color: var(--foreground); }
+  .steps ol { margin: var(--s1) 0 0; padding-left: var(--s5); }
+  .steps button { color: var(--muted); }
 
   dialog { border: 0; padding: 0; background: none; }
   dialog::backdrop { background: #000c; }
-  dialog img { max-height: 90vh; max-width: 90vw; border-radius: 16px; display: block; }
+  dialog img { max-height: 90vh; max-width: 90vw; border-radius: var(--r-stage); display: block; }
 </style>
 </head>
 <body>
 <div class="page">
   <section class="player">
     <div class="head">
+      <div class="eyebrow" id="meta"></div>
       <h1 id="title"></h1>
-      <div class="meta" id="meta"></div>
     </div>
     <div class="stage">
       <video id="video" playsinline muted preload="auto"></video>
-      <div class="caption" id="caption"></div>
     </div>
-    <div class="controls">
-      <div class="timeline" id="timeline">
-        <div class="track" id="track"></div>
-        <div class="head-line" id="playhead"></div>
-      </div>
-      <div class="bar">
-        <button id="prev" aria-label="Previous case"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2.5v11M13 3.2v9.6a.6.6 0 0 1-.9.5L5.5 8.5a.6.6 0 0 1 0-1l6.6-4.8a.6.6 0 0 1 .9.5Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button id="play" aria-label="Play"></button>
-        <button id="next" aria-label="Next case"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M13 2.5v11M3 3.2v9.6a.6.6 0 0 0 .9.5l6.6-4.8a.6.6 0 0 0 0-1L3.9 2.7a.6.6 0 0 0-.9.5Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="time" id="time"></div>
-        <div class="now" id="now"></div>
-        <button class="speed" id="speed">1x</button>
-      </div>
+    <div class="timeline" id="timeline">
+      <div class="track" id="track"></div>
+      <div class="head-line" id="playhead"></div>
+    </div>
+    <div class="bar">
+      <button id="prev" aria-label="Previous case"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2.5v11M13 3.2v9.6a.6.6 0 0 1-.9.5L5.5 8.5a.6.6 0 0 1 0-1l6.6-4.8a.6.6 0 0 1 .9.5Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="play" aria-label="Play"></button>
+      <button id="next" aria-label="Next case"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M13 2.5v11M3 3.2v9.6a.6.6 0 0 0 .9.5l6.6-4.8a.6.6 0 0 0 0-1L3.9 2.7a.6.6 0 0 0-.9.5Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="now" aria-live="polite"><span class="num" id="time"></span> <span class="cue" id="cue"></span></div>
+      <button class="speed num" id="speed">1x</button>
     </div>
   </section>
   <aside class="panel">
-    <div class="summary" id="summary"></div>
+    <header class="result">
+      <h2 class="score num" id="score"></h2>
+      <div class="counts" id="counts"></div>
+    </header>
     <p class="verdict" id="verdict"></p>
     <div class="cases" id="cases"></div>
   </aside>
@@ -141,18 +165,23 @@
 const REPORT = /*__REPORT_DATA__*/null;
 
 const $ = (id) => document.getElementById(id);
+/* ?export: driven frame by frame by scripts/export_video.mjs, which seeks the
+   paused video; draw it as playing and jump instead of animating. */
+const EXPORT = new URLSearchParams(location.search).has("export");
 const video = $("video");
 const cases = REPORT.cases;
 const total = () => video.duration || REPORT.duration;
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const T = {
-  en: { pass: "Pass", fail: "Fail", unverified: "Unverified", passed: "passed", failed: "failed", notVerified: "unverified",
-        expected: "Expected", step: (n) => `${n} step${n > 1 ? "s" : ""}`, shown: (a, b) => `${a} shown of ${b} recorded`,
-        verdict: (s, n) => s.fail ? `${s.fail} of ${n} cases failed.` : s.unverified ? `No failures; ${s.unverified} case(s) were not verified.` : `All ${n} cases passed.` },
-  ja: { pass: "成功", fail: "失敗", unverified: "未検証", passed: "成功", failed: "失敗", notVerified: "未検証",
-        expected: "期待結果", step: (n) => `${n} ステップ`, shown: (a, b) => `録画 ${b} のうち ${a} を表示`,
-        verdict: (s, n) => s.fail ? `${n} ケース中 ${s.fail} ケースが失敗しました。` : s.unverified ? `失敗はありません。${s.unverified} ケースは未検証です。` : `${n} ケースすべて成功しました。` },
+  en: { pass: "Pass", fail: "Fail", unverified: "Unverified",
+        expected: "Expected", passedOf: (a, b) => `${a}/${b} passed`, step: (n) => `${n} step${n > 1 ? "s" : ""}`, shown: (a, b) => `${a} shown of ${b} recorded`,
+        count: (k, n) => `${n} ${{ pass: "passed", fail: "failed", unverified: "unverified" }[k]}`,
+        headline: (s, n) => s.fail ? `${s.fail} of ${n} cases failed` : s.unverified ? `No failures, ${s.unverified} unverified` : `All ${n} cases passed` },
+  ja: { pass: "成功", fail: "失敗", unverified: "未検証",
+        expected: "期待", passedOf: (a, b) => `${a}/${b} 成功`, step: (n) => `${n} ステップ`, shown: (a, b) => `録画 ${b} のうち ${a} を表示`,
+        count: (k, n) => `${{ pass: "成功", fail: "失敗", unverified: "未検証" }[k]} ${n}`,
+        headline: (s, n) => s.fail ? `${n} ケース中 ${s.fail} ケースが失敗` : s.unverified ? `失敗なし、${s.unverified} ケースは未検証` : `${n} ケースすべて成功` },
 };
 const L = T[REPORT.lang] || T.en;
 document.documentElement.lang = REPORT.lang in T ? REPORT.lang : "en";
@@ -169,9 +198,15 @@ $("meta").textContent = [REPORT.app, REPORT.device, new Date(REPORT.created).toL
   L.shown(fmt(REPORT.duration), fmt(REPORT.rawDuration))].filter(Boolean).join(" · ");
 
 const s = REPORT.summary;
-$("summary").innerHTML = ["pass", "fail", "unverified"].map((k) =>
-  `<div class="stat ${k}"><b>${s[k]}</b><span>${{ pass: L.passed, fail: L.failed, unverified: L.notVerified }[k]}</span></div>`).join("");
-$("verdict").textContent = REPORT.overview || L.verdict(s, cases.length);
+/* Passed out of all cases, then a dot count per result; each count jumps to
+   its first case. Unverified shows only when there is any. */
+$("score").innerHTML = `${s.pass}<span> / ${cases.length}</span>`;
+$("score").setAttribute("aria-label", L.headline(s, cases.length));
+$("counts").innerHTML = ["pass", "fail", "unverified"].filter((k) => k !== "unverified" || s[k]).map((k) => {
+  const first = cases.find((c) => c.result === k);
+  return `<button class="count num ${k}" ${first ? `data-seek="${first.start}"` : "disabled"}>${L.count(k, s[k])}</button>`;
+}).join("");
+$("verdict").textContent = REPORT.overview || "";
 
 /* timeline segments */
 function layoutTimeline() {
@@ -182,24 +217,25 @@ function layoutTimeline() {
   }).join("");
 }
 
-/* result cards */
+/* cases: number, name and a one-line result; the body hangs the checks off
+   the case as a tree, then the expectation, notes and steps. */
 $("cases").innerHTML = cases.map((c, i) => {
-  const checks = c.checks.map((ck) => `
-    <li class="${ck.result}"><span class="mark">${ck.result === "pass" ? "✓" : "✗"}</span><div>
+  const passed = c.checks.filter((ck) => ck.result === "pass").length;
+  const checks = c.checks.map((ck, j) => `
+    <li><div class="check ${ck.result}" data-j="${j}"><span class="icon" aria-label="${LABEL[ck.result]}">${ck.result === "pass" ? "✓" : "✕"}</span><div class="what">
       <button data-seek="${ck.at}">${esc(ck.text)}</button>
-      ${Object.keys(ck.metrics || {}).length ? `<div class="metrics">${Object.entries(ck.metrics).map(([k, v]) => `<span class="metric">${esc(k)} <b>${esc(v)}</b></span>`).join("")}</div>` : ""}
-      ${ck.shot ? `<img class="shot" src="${esc(ck.shot)}" alt="Screenshot at this check">` : ""}
-    </div></li>`).join("");
-  const notes = c.notes.map((n) => `<li class="note"><span class="mark">i</span><div>${esc(n.text)}</div></li>`).join("");
+      ${Object.keys(ck.metrics || {}).length ? `<div class="metrics">${Object.entries(ck.metrics).map(([k, v]) => `<span class="metric">${esc(k)} <b class="num">${esc(v)}</b></span>`).join("")}</div>` : ""}
+    </div>${ck.shot ? `<img class="shot" src="${esc(ck.shot)}" alt="Screenshot at this check">` : ""}</div></li>`).join("");
+  const expect = c.expect ? `<div class="aside"><span class="label">${L.expected}</span><span>${esc(c.expect)}</span></div>` : "";
+  const notes = c.notes.map((n) => `<div class="aside"><span class="label">i</span><span>${esc(n.text)}</span></div>`).join("");
   const steps = c.steps.length ? `<details class="steps"><summary>${L.step(c.steps.length)}</summary><ol>${
     c.steps.map((st) => `<li><button data-seek="${st.at}">${esc(st.caption)}</button></li>`).join("")}</ol></details>` : "";
-  return `<div class="card" data-i="${i}">
-    <div class="row"><span class="badge ${c.result}">${LABEL[c.result]}</span>
+  const sub = [c.checks.length ? L.passedOf(passed, c.checks.length) : LABEL[c.result], fmt(c.start)].join(" · ");
+  return `<div class="case ${c.result}" data-i="${i}">
+    <div class="case-head"><span class="case-no num">${String(i + 1).padStart(2, "0")}</span><div>
       <button class="name" data-seek="${c.start}">${esc(c.name)}</button>
-      <span class="when">${fmt(c.start)}</span></div>
-    ${c.expect ? `<div class="expect">${L.expected}: ${esc(c.expect)}</div>` : ""}
-    ${checks || notes ? `<ul>${checks}${notes}</ul>` : ""}
-    ${steps}
+      <p class="sub num">${sub}</p></div></div>
+    <div class="body">${checks ? `<ul class="tree">${checks}</ul>` : ""}${expect}${notes}${steps}</div>
   </div>`;
 }).join("");
 
@@ -229,34 +265,45 @@ const caseAt = (t) => { let i = 0; cases.forEach((c, j) => { if (t >= c.start - 
 function captionAt(c, t) {
   const items = [
     ...c.steps.map((st) => ({ at: st.at, text: st.caption, kind: "step" })),
-    ...c.checks.map((ck) => ({ at: ck.at, text: `${ck.result === "pass" ? "✓" : "✗"} ${ck.text}`, kind: ck.result })),
+    ...c.checks.map((ck) => ({ at: ck.at, text: ck.text, kind: ck.result })),
   ].sort((a, b) => a.at - b.at);
   let current = null;
   for (const item of items) if (t >= item.at - 0.05) current = item;
   return current;
 }
-let lastCase = -1, lastCaption = "";
+const checkAt = (c, t) => { let j = -1; c.checks.forEach((ck, k) => { if (t >= ck.at - 0.05) j = k; }); return j; };
+const CUE_MARK = { step: "▶", pass: "✓", fail: "✕" };
+let lastCase = -1, lastCue = "", lastCheck = "";
 function sync() {
   const t = video.currentTime, d = total();
   $("playhead").style.left = `${(t / d) * 100}%`;
-  $("time").innerHTML = `${fmt(t)} <span>/ ${fmt(d)}</span>`;
+  $("time").innerHTML = `${fmt(t)} <span class="total">/ ${fmt(d)}</span>`;
   document.querySelectorAll(".seg").forEach((el) => {
     const c = cases[el.dataset.i];
     el.firstElementChild.style.width = `${Math.min(Math.max((t - c.start) / Math.max(c.end - c.start, 0.01), 0), 1) * 100}%`;
   });
-  $("play").innerHTML = video.paused ? ICON.play : ICON.pause;
+  $("play").innerHTML = video.paused && !EXPORT ? ICON.play : ICON.pause;
   if (!cases.length) return;
   const i = caseAt(t), c = cases[i];
   if (i !== lastCase) {
-    document.querySelectorAll(".seg, .card").forEach((el) => el.classList.toggle("active", Number(el.dataset.i) === i));
-    document.querySelector(`.card[data-i="${i}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    $("now").textContent = c.name;
+    document.querySelectorAll(".seg, .case").forEach((el) => el.classList.toggle("active", Number(el.dataset.i) === i));
+    document.querySelector(`.case[data-i="${i}"]`)?.scrollIntoView({ block: "nearest", behavior: EXPORT ? "instant" : "smooth" });
     lastCase = i;
   }
-  const cap = captionAt(c, t);
-  const html = `<span class="case">${esc(c.name)}</span>` +
-    (cap ? `<span class="text ${cap.kind}">${esc(cap.text)}</span>` : "");
-  if (html !== lastCaption) { $("caption").innerHTML = html; lastCaption = html; }
+  const j = checkAt(c, t), checkKey = `${i}|${j}`;
+  if (checkKey !== lastCheck) {
+    document.querySelectorAll(".check.on").forEach((el) => el.classList.remove("on"));
+    document.querySelector(`.case[data-i="${i}"] .check[data-j="${j}"]`)?.classList.add("on");
+    lastCheck = checkKey;
+  }
+  const cue = captionAt(c, t) || { kind: "step", text: c.name };
+  const key = `${i}|${cue.kind}|${cue.text}`;
+  if (key !== lastCue) {
+    $("cue").className = `cue ${cue.kind}`;
+    $("cue").textContent = `· ${CUE_MARK[cue.kind]} ${cue.text}`;
+    $("cue").title = cue.text;
+    lastCue = key;
+  }
 }
 function loop() { sync(); requestAnimationFrame(loop); }
 

@@ -11,11 +11,17 @@ Usage (one session directory per run):
   e2e_report.py summary --out DIR "Two of three implementations jumped by ~529 pt ..."
   e2e_report.py stop   --out DIR
   e2e_report.py build  --out DIR [--hold 2.5] [--pad 0.4] [--height 1280]
+  e2e_report.py export --out DIR [--size 1280x720] [--scale 1.5] [--fps 30]
 
 `build` cuts the idle time between actions out of the raw recording, so the
 video only holds the moments around each step and check, and writes
 DIR/report/index.html next to DIR/report/video.mp4. Requires Xcode (simctl)
 and ffmpeg. Standard library only.
+
+`export` renders the built page itself to DIR/report/report.mp4, the same
+layout as a video, for places that only take a video, such as a pull request.
+It needs Node.js; on first use it installs Playwright and its headless
+Chromium into a cache folder.
 """
 
 from __future__ import annotations
@@ -399,6 +405,50 @@ def cmd_build(args: argparse.Namespace) -> None:
     )
 
 
+# -------------------------------------------------------------------- export
+
+PLAYWRIGHT_VERSION = "1.65.2"
+
+
+def playwright_dir() -> Path:
+    """A private Playwright install, so export never touches the project."""
+    cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / "Library" / "Caches"))
+    root = cache / "e2e-video-report" / f"playwright-{PLAYWRIGHT_VERSION}"
+    if not (root / "node_modules" / "playwright").exists():
+        if not shutil.which("npm"):
+            sys.exit("export needs Node.js (node and npm on PATH)")
+        print(f"Installing Playwright {PLAYWRIGHT_VERSION} into {root} (first export only)", flush=True)
+        root.mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            ["npm", "install", "--prefix", str(root), "--no-save", "--no-audit", "--no-fund",
+             f"playwright@{PLAYWRIGHT_VERSION}"],
+            check=True,
+        )
+    # No-op once the browser is there.
+    subprocess.run(
+        [str(root / "node_modules" / ".bin" / "playwright"), "install", "--only-shell", "chromium"],
+        check=True,
+    )
+    return root
+
+
+def cmd_export(args: argparse.Namespace) -> None:
+    report = args.out / "report"
+    if not (report / "index.html").exists():
+        sys.exit("No report yet: run build first")
+    width, _, height = args.size.partition("x")
+    target = report / "report.mp4"
+    env = {**os.environ, "E2E_PLAYWRIGHT_DIR": str(playwright_dir())}
+    print(f"Rendering {report / 'index.html'} at {args.size} x{args.scale} ...", flush=True)
+    subprocess.run(
+        ["node", str(HERE / "export_video.mjs"), str(report), str(target),
+         str(args.fps), width, height, str(args.scale)],
+        check=True, env=env,
+    )
+    size = target.stat().st_size / 1_000_000
+    print(f"Video: {target} ({probe_duration(target):.1f}s, {size:.1f} MB)")
+
+
 # ---------------------------------------------------------------------- cli
 
 def main() -> None:
@@ -443,6 +493,11 @@ def main() -> None:
     build.add_argument("--hold", type=float, default=2.5, help="seconds kept after each step")
     build.add_argument("--pad", type=float, default=0.4, help="seconds kept before each step")
     build.add_argument("--height", type=int, default=1280, help="max video height in pixels")
+
+    export = command("export", cmd_export)
+    export.add_argument("--size", default="1280x720", help="page size in CSS pixels, WIDTHxHEIGHT")
+    export.add_argument("--scale", type=float, default=1.5, help="pixels per CSS pixel (1.5 → 1920x1080)")
+    export.add_argument("--fps", type=int, default=30)
 
     args = parser.parse_args()
     args.out = args.out.expanduser().resolve()

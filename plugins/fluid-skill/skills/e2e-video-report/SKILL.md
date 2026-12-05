@@ -26,6 +26,7 @@ action and check against the recording clock, and builds `report/index.html` wit
 `report/video.mp4`. The builder cuts the idle time between actions, so a
 ten-minute agent session becomes a short video that only holds the moments that
 matter. Requires Xcode and `ffmpeg`; the script itself is standard-library Python.
+`export` additionally renders the page to an MP4 for pull requests, using Node.js.
 Paths below are relative to this skill's directory.
 
 ## Workflow
@@ -68,7 +69,10 @@ Paths below are relative to this skill's directory.
 6. **Check the report before delivering.** Open it, scrub to each case and confirm
    the captions sit on the right moments and the video shows what each check
    claims. If a step snapped to the wrong change, raise `--hold` or rerun that case.
-7. **Deliver.** Publish the `report/` folder (`index.html`, `video.mp4`, `shots/`)
+7. **Export a video when it goes somewhere that only takes video**, such as a
+   pull request (see [Video export](#video-export)):
+   `python3 scripts/e2e_report.py export --out $S` writes `report/report.mp4`.
+8. **Deliver.** Publish the `report/` folder (`index.html`, `video.mp4`, `shots/`)
    as an artifact when artifact tools are available, otherwise attach or link the
    folder. `index.html` also works opened straight from disk. In the reply, lead
    with the result (“3 passed, 1 failed”), then one line per failure with what
@@ -104,16 +108,42 @@ The report is only useful if a pass means something.
 
 - **Header**: title, app, device and OS, date, and how much of the raw recording
   is shown.
-- **Player**: the condensed recording with captions at the top (the case, then the
-  current step or ✓/✗ check), and a timeline whose segments are the cases, coloured
-  by result, filling as they play, with ticks for steps. Click or drag to scrub;
-  previous/next-case buttons, speed, and Space / ← → on the keyboard.
-- **Results panel**: passed / failed / unverified counts, the `summary` text (or a
-  one-line verdict when there is none),
-  then one card per case with its expectation, checks (✓ / ✗) with metric chips and
-  screenshots, notes, and its steps. Every check and step seeks the video.
+- **Player**: the condensed recording with nothing laid over it, a timeline whose
+  segments are the cases, coloured by result, filling as they play, with ticks
+  for steps, and a control bar that names what is happening now (the current
+  step, or the ✓/✕ check). Click or drag to scrub; previous/next-case buttons,
+  speed, and Space / ← → on the keyboard.
+- **Results panel**: passed out of all cases in large type (“8 / 9”), with dot
+  counts that jump to the first case of each kind, the `summary` text, then each
+  case on a ruled row: its number, name, and checks passed. The playing case,
+  and any failed one, opens a tree: each check hangs off a line under the case
+  name, with metric chips and screenshots, followed by the expectation, notes
+  and steps. The current check is highlighted. Every check and step seeks the
+  video.
+
+The page is flat and dark, set in a Gothic (sans-serif) face, in plain CSS. The
+highlight's corner radius is concentric with the check icon (icon radius plus
+its inset), so keep the two in step if either changes.
 
 `report/report.json` holds the same data for other tools.
+
+## Video export
+
+`export` renders the built page itself, frame by frame, into
+`report/report.mp4`: the same layout as `index.html` (header, control bar caption, case
+timeline filling as it plays, results panel following the current case), so a
+pull request or chat shows the report without the HTML.
+
+- Default output is 1920×1080 at 30 fps (`--size 1280x720 --scale 1.5`). A
+  40-second report takes about two minutes and comes out at 2 to 3 MB.
+- It needs Node.js. The first export installs a pinned Playwright and its
+  headless Chromium into `~/Library/Caches/e2e-video-report/`, never into the
+  project.
+- GitHub takes MP4 up to 10 MB in repositories on free plans and 100 MB on paid
+  plans. Attach it with `gh pr comment <number> --body-file body.md --attach
+  report/report.mp4` (gh 2.104 or later) or by dragging it into the comment box.
+  Posting to a pull request is visible to others: do it only when the user asks,
+  otherwise hand them the file.
 
 ## Command reference
 
@@ -127,6 +157,7 @@ The report is only useful if a pass means something.
 | `summary` | two to four sentences on the whole run |
 | `stop` | — |
 | `build` | `--hold` seconds kept after a step with no visible change (2.5), `--pad` seconds kept before each action (0.4), `--height` max video height (1280) |
+| `export` | `--size` page size in CSS pixels (`1280x720`), `--scale` pixels per CSS pixel (1.5), `--fps` (30) |
 
 Every command takes `--out <session directory>`.
 
