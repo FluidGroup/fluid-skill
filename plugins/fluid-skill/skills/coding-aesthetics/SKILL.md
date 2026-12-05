@@ -59,7 +59,8 @@ domain skill together with this one.
 - **Avoid**: interfaces or protocols, generic parameters and their
   constraints, configuration types, wrapper layers, and conformances,
   attributes, or hand-written overrides of default behavior that no current
-  use requires; defensive validation of values the type already constrains;
+  use requires; recovery branches and fallbacks for states that types or
+  established caller contracts rule out;
   features, modes, logging hooks, and platform branches nobody asked for;
   helper types extracted only to unit-test; several files or targets for one
   idea.
