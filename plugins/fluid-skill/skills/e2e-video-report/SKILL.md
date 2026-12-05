@@ -71,7 +71,9 @@ Paths below are relative to this skill's directory.
    claims. If a step snapped to the wrong change, raise `--hold` or rerun that case.
 7. **Export a video when it goes somewhere that only takes video**, such as a
    pull request (see [Video export](#video-export)):
-   `python3 scripts/e2e_report.py export --out $S` writes `report/report.mp4`.
+   `python3 scripts/e2e_report.py export --out $S` writes `report/report.mp4`,
+   which `gh pr comment <number> --attach report/report.mp4` posts as an inline
+   player when the user asks (see [Posting the video to a pull request](#posting-the-video-to-a-pull-request)).
 8. **Deliver.** Publish the `report/` folder (`index.html`, `video.mp4`, `shots/`)
    as an artifact when artifact tools are available, otherwise attach or link the
    folder. `index.html` also works opened straight from disk. In the reply, lead
@@ -139,11 +141,26 @@ pull request or chat shows the report without the HTML.
 - It needs Node.js. The first export installs a pinned Playwright and its
   headless Chromium into `~/Library/Caches/e2e-video-report/`, never into the
   project.
+
+### Posting the video to a pull request
+
+gh 2.104 and later upload images and video with `--attach`, so the video plays
+inline in the pull request without committing it or hosting it anywhere. Check
+`gh --version` first; on an older gh, hand the user the file to drag into the
+comment box.
+
+- `gh pr comment <number> --body-file body.md --attach report/report.mp4` adds
+  a comment with the video. Write the result in the body (“8 of 9 passed”, one
+  line per failure) and the player appears after it.
+- `gh pr create` and `gh pr edit` take the same `--attach`, appending the video to
+  the description. `gh issue comment` does too.
+- If the body already references the file, as in `![report](./report/report.mp4)`,
+  that spot is replaced by the player instead of appending it. Paths in
+  `--body-file` resolve from that file's directory first.
 - GitHub takes MP4 up to 10 MB in repositories on free plans and 100 MB on paid
-  plans. Attach it with `gh pr comment <number> --body-file body.md --attach
-  report/report.mp4` (gh 2.104 or later) or by dragging it into the comment box.
-  Posting to a pull request is visible to others: do it only when the user asks,
-  otherwise hand them the file.
+  plans. A default export is 2 to 3 MB; if one is larger, export at `--scale 1`.
+- A pull request comment is visible to everyone who can see the repository: post
+  only when the user asks for it, otherwise give them the file and the command.
 
 ## Command reference
 
