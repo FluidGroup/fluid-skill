@@ -1,0 +1,4 @@
+interface:
+  display_name: "FluidSkill: Architecture Visualization"
+  short_description: "Interactive ownership board of Swift types with rewiring, cycle checks and prompt export"
+  default_prompt: "Use $architecture-visualization to map who holds whom in this module."

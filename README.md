@@ -1,7 +1,7 @@
 # fluid-skill
 
-FluidGroup's eight skills cover coding, native Apple UI design, maintainability,
-animated sequence visualizations, reuse of FluidGroup and VergeGroup packages and
+FluidGroup's nine skills cover coding, native Apple UI design, maintainability,
+animated sequence visualizations, editable architecture boards, reuse of FluidGroup and VergeGroup packages and
 E2E-style video reports of Simulator runs.
 Install the plugin or select individual skills.
 
@@ -13,6 +13,7 @@ Install the plugin or select individual skills.
 | [ui-design](plugins/fluid-skill/skills/ui-design/SKILL.md) | Design native Apple interfaces and compare legal layouts on a fixed grid. |
 | [long-term-maintainability](plugins/fluid-skill/skills/long-term-maintainability/SKILL.md) | Review what a change makes easier or harder to maintain. |
 | [sequence-visualization](plugins/fluid-skill/skills/sequence-visualization/SKILL.md) | Animate how events and state move between components, step by step, and export video. |
+| [architecture-visualization](plugins/fluid-skill/skills/architecture-visualization/SKILL.md) | Map which types hold which, find strong cycles, redesign by rewiring, and export the change as a prompt. |
 | [fluid-libraries](plugins/fluid-skill/skills/fluid-libraries/SKILL.md) | Use an existing FluidGroup or VergeGroup package before building a feature from scratch. |
 | [e2e-video-report](plugins/fluid-skill/skills/e2e-video-report/SKILL.md) | Drive an iOS app in the Simulator and report it like an E2E run: video, captions, pass/fail and metrics. |
 
@@ -32,7 +33,7 @@ codex plugin marketplace add "$PWD"
 codex plugin add fluid-skill@fluid-skill
 ```
 
-**Skills CLI** — install all eight, or omit `--skill '*'` to choose:
+**Skills CLI** — install all nine, or omit `--skill '*'` to choose:
 
 ```sh
 npx skills add FluidGroup/fluid-skill --skill '*'
