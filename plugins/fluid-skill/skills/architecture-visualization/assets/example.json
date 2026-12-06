@@ -1,0 +1,100 @@
+{
+  "title": "Podcast app: who holds whom",
+  "lang": "en",
+  "source": "Example data for a fictional podcast app",
+  "types": [
+    {
+      "name": "AppModel",
+      "kind": "class",
+      "note": "Created once at launch and shared by every window",
+      "properties": [
+        { "name": "library", "type": "Library", "mod": "let" },
+        { "name": "player", "type": "Player", "mod": "let" },
+        { "name": "router", "type": "Router", "mod": "let" },
+        { "name": "settings", "type": "Settings", "mod": "var" }
+      ]
+    },
+    {
+      "name": "Library",
+      "kind": "class",
+      "properties": [
+        { "name": "episodes", "type": "[Episode.ID: Episode]", "mod": "var" },
+        { "name": "downloads", "type": "DownloadQueue", "mod": "let" },
+        { "name": "observers", "type": "[any LibraryObserver]", "mod": "var", "private": true }
+      ]
+    },
+    {
+      "name": "DownloadQueue",
+      "kind": "actor",
+      "note": "Reports finished files back to the library",
+      "properties": [
+        { "name": "library", "type": "Library", "mod": "let" },
+        { "name": "tasks", "type": "[Episode.ID: Task<URL, any Error>]", "mod": "var", "private": true }
+      ]
+    },
+    {
+      "name": "Player",
+      "kind": "class",
+      "properties": [
+        { "name": "library", "type": "Library", "mod": "let" },
+        { "name": "state", "type": "Player.State", "mod": "var" },
+        { "name": "queue", "type": "[Episode]", "mod": "var" },
+        { "name": "delegate", "type": "(any PlayerDelegate)?", "mod": "weak var" }
+      ]
+    },
+    {
+      "name": "Player.State",
+      "kind": "enum",
+      "properties": [
+        { "name": "idle", "type": "", "mod": "case" },
+        { "name": "playing", "type": "Episode", "mod": "case" },
+        { "name": "paused", "type": "Episode, at: TimeInterval", "mod": "case" }
+      ]
+    },
+    {
+      "name": "Router",
+      "kind": "class",
+      "properties": [
+        { "name": "path", "type": "[Route]", "mod": "var" },
+        { "name": "player", "type": "Player?", "mod": "weak var" }
+      ]
+    },
+    {
+      "name": "Route",
+      "kind": "enum",
+      "properties": [
+        { "name": "episode", "type": "Episode.ID", "mod": "case" },
+        { "name": "settings", "type": "", "mod": "case" }
+      ]
+    },
+    {
+      "name": "Episode",
+      "kind": "struct",
+      "properties": [
+        { "name": "id", "type": "UUID", "mod": "let" },
+        { "name": "title", "type": "String", "mod": "let" },
+        { "name": "audioURL", "type": "URL", "mod": "let" }
+      ]
+    },
+    {
+      "name": "Settings",
+      "kind": "struct",
+      "properties": [
+        { "name": "playbackRate", "type": "Double", "mod": "var" },
+        { "name": "downloadsOnCellular", "type": "Bool", "mod": "var" }
+      ]
+    },
+    {
+      "name": "PlayerDelegate",
+      "kind": "protocol",
+      "properties": [
+        { "name": "isVisible", "type": "Bool", "mod": "var" }
+      ]
+    },
+    {
+      "name": "LibraryObserver",
+      "kind": "protocol",
+      "properties": []
+    }
+  ]
+}

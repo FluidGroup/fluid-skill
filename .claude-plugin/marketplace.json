@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "FluidGroup skill marketplace",
-    "version": "1.2.4"
+    "version": "1.3.0"
   },
   "plugins": [
     {
       "name": "fluid-skill",
       "source": "./plugins/fluid-skill",
-      "description": "Apple-platform UI design, coding style, long-term maintainability, animated sequence visualizations and FluidGroup/VergeGroup library recommendations",
+      "description": "Apple-platform UI design, coding style, long-term maintainability, animated sequence visualizations, interactive architecture boards and FluidGroup/VergeGroup library recommendations",
       "author": {
         "name": "FluidGroup"
       },
@@ -30,7 +30,8 @@
         "code-review",
         "maintainability",
         "animation",
-        "visualization"
+        "visualization",
+        "architecture"
       ]
     }
   ]

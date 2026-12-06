@@ -1,8 +1,9 @@
 # fluid-skill
 
 One plugin brings together coding style, Apple UI design, long-term
-maintainability, animated sequence visualizations and FluidGroup and VergeGroup
-package recommendations and E2E-style video reports. Each of the eight skills activates when the task needs it.
+maintainability, animated sequence visualizations, interactive architecture
+boards, FluidGroup and VergeGroup package recommendations and E2E-style video
+reports. Each of the nine skills activates when the task needs it.
 
 ## Skills
 
@@ -14,6 +15,7 @@ package recommendations and E2E-style video reports. Each of the eight skills ac
 | `ui-design` | Apple UI: composition, visual direction, native navigation, constraints, exploration, prototypes and design evidence |
 | `long-term-maintainability` | Design, implementation, and review: balance present complexity against the cost of changing decisions later |
 | `sequence-visualization` | Step-by-step GSAP + SVG animations of events and state moving between components, with a tuning panel and MP4 export |
+| `architecture-visualization` | Swift types: an editable board of who holds whom through stored properties, with strong-cycle checks, rewiring and a change prompt with a skeleton diff |
 | `fluid-libraries` | App features: when to adopt an existing FluidGroup or VergeGroup package instead of building from scratch |
 | `e2e-video-report` | Simulator runs: record, caption and judge test cases, and present them as a video player with a pass/fail timeline and results panel |
 
@@ -90,6 +92,12 @@ synthetic contrasting cases in `references/contrasting-cases.md`.
 summary in `SKILL.md`; `references/design.md`, `timeline.md`, `tuning.md` and
 `video.md`; a complete example page in `assets/example.html`; and the
 frame-by-frame MP4 renderer (with optional motion blur) in `scripts/render.mjs`.
+
+`architecture-visualization` holds the workflow, data format and board summary
+in `SKILL.md`; the Swift extraction rules in `references/extraction.md`; the
+single-file React Flow + ELK.js page template in `assets/board.html` with a
+synthetic `assets/example.json`; and the validator and page builder in
+`scripts/build_board.py` (standard-library Python).
 
 `fluid-libraries` holds the decision procedure and a need-to-package table in
 `SKILL.md`, with the product, entry point, floor and caveats of each package in
