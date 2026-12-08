@@ -9,8 +9,11 @@ files first, then read each type's declaration and its extensions.
 - Every `class`, `struct`, `enum`, `actor` and `protocol` in scope that the
   question needs. Value types that only hold primitives can stay as text in a
   property's type instead of becoming cards, unless the user cares about them.
-- Nested types get their own card under their full dotted name: `Player.State`,
-  not `State`. Write the parent's property type the same way (`Player.State`)
+- Name every card after its module, then `::`, then the type: `PodcastKit::Player`.
+  Use the module the type is declared in (the SwiftPM target or framework), even
+  when the board covers only one module.
+- Nested types get their own card under their full dotted name:
+  `PodcastKit::Player.State`, not `State`. Write the parent's property type the same way (`Player.State`)
   so it resolves, even if the code writes `State` inside `Player`.
 - A type from outside the scope (Foundation, a dependency, another module) stays
   text in the property's type. Add it as a card when the question runs through
@@ -61,7 +64,9 @@ A property references a card when a word in its type matches the card's full
 name, or its last component when exactly one card has that last component.
 
 - Write types as the code does, with optionals, collections and generics:
-  `[Episode.ID: Episode]`, `Task<URL, any Error>`, `(any PlayerDelegate)?`.
+  `[Episode.ID: Episode]`, `Task<URL, any Error>`, `(any PlayerDelegate)?`. The
+  module may stay off a property's type; add it (`PodcastKit::Episode`) only when
+  two modules on the board have a type of that name.
 - Qualify nested names when two cards share a last component: `Player.State`
   and `Router.State` must be written in full everywhere.
 - A type alias resolves only if its name is a card. Write the underlying type

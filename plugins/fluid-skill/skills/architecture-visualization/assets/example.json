@@ -4,7 +4,7 @@
   "source": "Example data for a fictional podcast app",
   "types": [
     {
-      "name": "AppModel",
+      "name": "PodcastKit::AppModel",
       "kind": "class",
       "note": "Created once at launch and shared by every window",
       "properties": [
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "name": "Library",
+      "name": "PodcastKit::Library",
       "kind": "class",
       "properties": [
         { "name": "episodes", "type": "[Episode.ID: Episode]", "mod": "var" },
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "name": "DownloadQueue",
+      "name": "PodcastKit::DownloadQueue",
       "kind": "actor",
       "note": "Reports finished files back to the library",
       "properties": [
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "Player",
+      "name": "PodcastKit::Player",
       "kind": "class",
       "properties": [
         { "name": "library", "type": "Library", "mod": "let" },
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "name": "Player.State",
+      "name": "PodcastKit::Player.State",
       "kind": "enum",
       "properties": [
         { "name": "idle", "type": "", "mod": "case" },
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "Router",
+      "name": "PodcastKit::Router",
       "kind": "class",
       "properties": [
         { "name": "path", "type": "[Route]", "mod": "var" },
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "name": "Route",
+      "name": "PodcastKit::Route",
       "kind": "enum",
       "properties": [
         { "name": "episode", "type": "Episode.ID", "mod": "case" },
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "name": "Episode",
+      "name": "PodcastKit::Episode",
       "kind": "struct",
       "properties": [
         { "name": "id", "type": "UUID", "mod": "let" },
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "name": "Settings",
+      "name": "PodcastKit::Settings",
       "kind": "struct",
       "properties": [
         { "name": "playbackRate", "type": "Double", "mod": "var" },
@@ -85,14 +85,14 @@
       ]
     },
     {
-      "name": "PlayerDelegate",
+      "name": "PodcastKit::PlayerDelegate",
       "kind": "protocol",
       "properties": [
         { "name": "isVisible", "type": "Bool", "mod": "var" }
       ]
     },
     {
-      "name": "LibraryObserver",
+      "name": "PodcastKit::LibraryObserver",
       "kind": "protocol",
       "properties": []
     }

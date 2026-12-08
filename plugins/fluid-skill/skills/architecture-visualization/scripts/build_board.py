@@ -43,7 +43,7 @@ MODS = ("let", "var", "weak var", "unowned let", "case")
 LANGS = ("en", "ja")
 PLACEHOLDER = "/*BOARD_DATA*/"
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "board.html"
-TOKEN = re.compile(r"[A-Za-z_][A-Za-z0-9_.]*")
+TOKEN = re.compile(r"[A-Za-z_][A-Za-z0-9_]*::[A-Za-z_][A-Za-z0-9_.]*|[A-Za-z_][A-Za-z0-9_.]*")
 
 
 def validate(data: object) -> list[str]:
@@ -107,8 +107,19 @@ def resolve(token: str, names: list[str]) -> str | None:
 
     if token in names:
         return token
-    candidates = [n for n in names if n.split(".")[-1] == token or n.endswith("." + token)]
+    if "::" in token:
+        return None
+    exact = [n for n in names if bare(n) == token]
+    if exact:
+        return exact[0] if len(exact) == 1 else None
+    candidates = [n for n in names if bare(n).split(".")[-1] == token or bare(n).endswith("." + token)]
     return candidates[0] if len(candidates) == 1 else None
+
+
+def bare(name: str) -> str:
+    """The name without its `Module::` prefix."""
+
+    return name.split("::", 1)[1] if "::" in name else name
 
 
 def references(types: list[dict]) -> list[tuple[str, str, str, bool]]:

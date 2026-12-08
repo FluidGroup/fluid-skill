@@ -206,10 +206,14 @@ const toData=ns=>({title:DATA.title||'',lang:DATA.lang||'en',source:DATA.source|
   types:ns.map(n=>({name:n.data.name,kind:n.data.kind,...(n.data.note?{note:n.data.note}:{}),properties:n.data.rows.map(r=>({name:r.name,type:r.type,mod:r.mod,...(r.priv?{private:true}:{})}))}))});
 const source=()=>fromData(DATA);
 
-const last=n=>n.split('.').pop();
+const bare=n=>n.includes('::')?n.slice(n.indexOf('::')+2):n;
+const last=n=>bare(n).split('.').pop();
+const TOK=/[A-Za-z_][A-Za-z0-9_]*::[A-Za-z_][A-Za-z0-9_.]*|[A-Za-z_][A-Za-z0-9_.]*/g;
 const isFn=s=>/->/.test(s||'');
-const tokens=s=>isFn(s)?[]:(s||'').match(/[A-Za-z_][A-Za-z0-9_.]*/g)||[];
-function resolve(tok,ns){const e=ns.find(n=>n.data.name===tok);if(e)return e;const c=ns.filter(n=>last(n.data.name)===tok||n.data.name.endsWith('.'+tok));return c.length===1?c[0]:null}
+const tokens=s=>isFn(s)?[]:(s||'').match(TOK)||[];
+function resolve(tok,ns){const e=ns.find(n=>n.data.name===tok);if(e)return e;if(tok.includes('::'))return null;
+  const b=ns.filter(n=>bare(n.data.name)===tok);if(b.length)return b.length===1?b[0]:null;
+  const c=ns.filter(n=>last(n.data.name)===tok||bare(n.data.name).endsWith('.'+tok));return c.length===1?c[0]:null}
 function refs(s,ns){const o=[];for(const k of tokens(s)){const n=resolve(k,ns);if(n&&!o.includes(n))o.push(n)}return o}
 function links(ns){const E=[];for(const n of ns)for(const r of n.data.rows)for(const d of refs(r.type,ns))if(d.id!==n.id)E.push({from:n,row:r,to:d,weak:/weak|unowned/.test(r.mod)});return E}
 function analyze(ns,E){
@@ -224,8 +228,8 @@ function analyze(ns,E){
 }
 function rewire(r,name,ns){
   const toks=tokens(r.type).filter(k=>resolve(k,ns));const t=r.type.trim();
-  if(toks.length===1)r.type=r.type.replace(new RegExp('(^|[^A-Za-z0-9_.])'+toks[0].replace(/\./g,'\\.')+'(?![A-Za-z0-9_.])'),'$1'+name);
-  else if(!toks.length&&(!t||/^[A-Za-z_][\w.]*\??$/.test(t)))r.type=name+(t.endsWith('?')?'?':'');
+  if(toks.length===1)r.type=r.type.replace(new RegExp('(^|[^A-Za-z0-9_.:])'+toks[0].replace(/\./g,'\\.')+'(?![A-Za-z0-9_.:])'),'$1'+name);
+  else if(!toks.length&&(!t||/^([A-Za-z_]\w*::)?[A-Za-z_][\w.]*\??$/.test(t)))r.type=name+(t.endsWith('?')?'?':'');
   else r.type=name;
 }
 const uniq=(n,ns)=>{let s=n,i=2;while(ns.some(x=>x.data.name===s))s=n+i++;return s};
@@ -233,9 +237,9 @@ const clone=ns=>ns.map(n=>({...n,data:{...n.data,rows:n.data.rows.map(r=>({...r}
 const snap=ns=>JSON.stringify(ns.map(({id,position,data})=>({id,position,data})));
 const fromSnap=s=>JSON.parse(s).map(n=>({...n,type:'t'}));
 function swift(ns){
-  return ns.map(n=>{const d=n.data,p=d.name.split('.'),kw=d.kind==='class'?'final class':d.kind;
+  return ns.map(n=>{const d=n.data,p=bare(d.name).split('.'),kw=d.kind==='class'?'final class':d.kind;
     const rows=d.rows.map(r=>d.kind==='enum'||r.mod==='case'?`  case ${r.name}${r.type?`(${r.type})`:''}`:d.kind==='protocol'?`  var ${r.name}: ${r.type} { get }`:`  ${r.priv?'private ':''}${r.mod} ${r.name}: ${r.type}`);
-    const b=[`${kw} ${last(d.name)} {`,...rows,'}'],c=d.note?[`// ${d.note}`]:[];
+    const b=[`${kw} ${last(d.name)} {`,...rows,'}'],c=[...(d.name.includes('::')?[`// module ${d.name.split('::')[0]}`]:[]),...(d.note?[`// ${d.note}`]:[])];
     return (p.length>1?[...c,`extension ${p.slice(0,-1).join('.')} {`,...b.map(l=>'  '+l),'}']:[...c,...b]).join('\n')}).join('\n\n')+'\n';
 }
 async function elkLayout(ns,E){
@@ -298,11 +302,11 @@ const PAL={light:{ref:'#257de0',val:'#f2a600',pro:'#ee7fac'},dark:{ref:'#338ced'
 const group=k=>k==='class'||k==='actor'?'ref':k==='protocol'?'pro':'val';
 function typeView(r,api){
   if(!r.type)return html`<span className="ph">${r.mod==='case'?L.noPayload:L.noType}</span>`;
-  const parts=[],re=/[A-Za-z_][A-Za-z0-9_.]*|[^A-Za-z_]+/g,fn=isFn(r.type);let m,i=0;
+  const parts=[],re=/[A-Za-z_][A-Za-z0-9_]*::[A-Za-z_][A-Za-z0-9_.]*|[A-Za-z_][A-Za-z0-9_.]*|[^A-Za-z_]+/g,fn=isFn(r.type);let m,i=0;
   if(r.mod==='case')parts.push(html`<span key="o" className="p">(</span>`);
   while((m=re.exec(r.type))){const t=m[0];
     if(/^[A-Za-z_]/.test(t)){const n=fn?null:api.find(t);
-      const segs=t.split('.').flatMap((x,j,a)=>j<a.length-1?[x,'.',html`<wbr key=${'w'+i+j}/>`]:[x]);
+      const segs=t.split(/(::|\.)/).map((x,j)=>j%2?[x,html`<wbr key=${'w'+i+j}/>`]:x).flat();
       parts.push(n?html`<span key=${i} className="ref" style=${{'--tc':api.pal[group(n.data.kind)]}}>${segs}</span>`:html`<span key=${i}>${segs}</span>`)}
     else parts.push(html`<span key=${i} className="p">${t}</span>`,html`<wbr key=${'b'+i}/>`);i++}
   if(r.mod==='case')parts.push(html`<span key="c" className="p">)</span>`);
