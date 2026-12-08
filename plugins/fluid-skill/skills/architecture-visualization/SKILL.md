@@ -46,7 +46,8 @@ prompt, apply `coding-aesthetics` and `ios-coding-aesthetics`.
 2. **Extract the stored properties.** Read the source and write `board.json` in a
    scratch directory, never in the repository. Follow
    [references/extraction.md](references/extraction.md): stored properties only,
-   Swift's own modifiers, nested types by their full dotted name, and property
+   Swift's own modifiers, each type named `Module::Type` with nested types by their
+   full dotted name (`PodcastKit::Player.State`), and property
    types written so they resolve to cards. Put where the data came from in
    `source` (path, commit, date): the board is a snapshot, and the exported prompt
    repeats it.
@@ -88,7 +89,7 @@ prompt, apply `coding-aesthetics` and `ios-coding-aesthetics`.
   "source": "Sources/App at 1a2b3c4, 2026-12-07",
   "types": [
     {
-      "name": "Player",
+      "name": "PodcastKit::Player",
       "kind": "class",
       "note": "One per window",
       "properties": [
@@ -105,7 +106,7 @@ prompt, apply `coding-aesthetics` and `ios-coding-aesthetics`.
 | `title` | The page's heading and tab title. |
 | `lang` | `en` or `ja`: the page's interface and the exported prompt's language. |
 | `source` | Where the data came from: path, commit, date. |
-| `types[].name` | Type name; nested types use the full dotted name, such as `Player.State`. |
+| `types[].name` | The module, `::`, then the type name; nested types use the full dotted name, such as `PodcastKit::Player.State`. |
 | `types[].kind` | `class`, `struct`, `enum`, `actor` or `protocol`. |
 | `types[].note` | Optional single line: the type's role, or something the board cannot show. |
 | `properties[].name` | Property or case name. |
@@ -115,10 +116,13 @@ prompt, apply `coding-aesthetics` and `ios-coding-aesthetics`.
 
 A property references every card whose name appears in its type, so `[Episode]`,
 `Episode?` and `Task<Episode, Never>` all point at `Episode`. A name is a run of
-letters, digits, `_` and `.`, so a dotted name is one name: `Player.State` points
-at `Player.State`, never at `Player`. A name matches a card with the same full
-name, or failing that the one card whose name ends with it (`State` matches
-`Player.State` only while no other card ends in `State`). A type that contains
+letters, digits, `_` and `.`, optionally after `Module::`, so a dotted name is one
+name: `Player.State` points at `Player.State`, never at `Player`. A name matches a
+card with the same full name; a name without `::` then matches the one card whose
+name without its module is the same (`Player` matches `PodcastKit::Player`), and
+failing that the one card whose name ends with it (`State` matches
+`PodcastKit::Player.State` only while no other card ends in `State`). When two
+modules have a type of the same name, write the module in the property's type. A type that contains
 `->` is a stored closure and references nothing: what a closure holds is what it
 captures, which its signature does not show.
 
