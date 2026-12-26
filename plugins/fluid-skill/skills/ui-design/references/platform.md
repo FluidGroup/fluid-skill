@@ -83,7 +83,8 @@ Points that are easy to get wrong:
   visible. It does not trigger actions and does not change with the current screen. For views of
   the same content, use a segmented control.
 - **A sheet is a task with an end** (compose, pick, edit). Use a push for moving deeper into
-  content. Do not put navigation that the user cannot get out of inside a sheet.
+  content. Do not put navigation that the user cannot get out of inside a sheet, and do not open
+  a sheet from a sheet: push inside it, or finish the first task.
 - **A context menu is a shortcut,** never the only route to an action.
 - **A Mac app is not a wide iPhone app.** Every command is in the menu bar with a shortcut,
   windows resize to useful minimums, and hover and focus states exist. See `appkit.md`.

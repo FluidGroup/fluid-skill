@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: swiftui-declutter-screen
+expected_outcome: |
+  RecordingsHomeView.swift is cleaned up in place, not redesigned. Text that explains or repeats,
+  invented numbers, summary tiles, routine badges, decorative icons, gradients and nested surfaces
+  are gone, and the recordings list is what the eye meets first. Every feature still works: open,
+  record, retry a failed upload, delete with its warning, and the cellular upload setting. The
+  failed upload is still marked. Code that only served the removed parts is gone too. The reply
+  lists what was removed, merged or moved, and says the code was not built.
+context:
+  scaffold_script: place-files.sh

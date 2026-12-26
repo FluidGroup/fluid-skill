@@ -52,6 +52,15 @@ LINE_RULES = [
     ("circular-corner",
      re.compile(r"style:\s*\.circular\b|cornerCurve\s*=\s*\.circular"),
      "Circular corner curve beside the system's continuous corners."),
+    ("sparkles-symbol",
+     re.compile(r'"(?:wand\.and\.)?(?:sparkles?|stars)(?:\.[\w.]+)?"'),
+     "Sparkles say nothing about the action. Use the symbol for the actual action or object."),
+    ("emoji-in-ui",
+     re.compile(r'"[^"]*[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B55][^"]*"'),
+     "Emoji or pictograph in a string. Use an SF Symbol for an icon; ignore if it is the person's content."),
+    ("forced-capitals",
+     re.compile(r"\.textCase\(\s*\.uppercase\s*\)"),
+     "Capitals forced for effect. Leave the case to the text and the system list style."),
 ]
 
 OPENS_SPRING = re.compile(r"springDuration|usingSpringWithDamping|UISpringTimingParameters|\.spring|\.snappy|\.smooth|\.bouncy")

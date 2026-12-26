@@ -50,7 +50,8 @@ grouping. Adding cards, shadows or ornaments without a content reason is not a d
 4. **Tasks.** A self-contained task with an end is a sheet (or a popover or window on larger
    screens). It has a clear way to finish and a clear way to cancel.
 5. **Commands.** Frequent commands go in the bar or toolbar; the rest go in a menu. On the Mac,
-   every command is also in the menu bar.
+   every command is also in the menu bar. A control that changes one part of the content sits
+   beside that part.
 6. **Order within a screen.** Most important first. People scroll, but attention falls with
    depth.
 
@@ -73,7 +74,9 @@ looks tidy and feels empty.
 - **Quiet is not empty.** Parts that are not the showstopper are calm, but they carry the same
   care (the same spacing, type and colour world) from top to bottom.
 - **Empty, loading and error states are part of the structure.** Decide them now. An empty list
-  says what will appear there and offers the primary action.
+  says what will appear there and offers the primary action. Loading keeps the shape of the final
+  layout: one placeholder for the region, then the content. Do not chain a spinner into a
+  skeleton, and do not show the empty state until the load has finished with nothing.
 
 ## Anti-patterns
 
@@ -86,6 +89,8 @@ looks tidy and feels empty.
   explain a feature. A small motion earns its place only if it explains something.
 - **A header added to avoid writing the row.** Put the important information in the content.
   Extra header levels are how a screen ends up with five text styles.
+- **A screen that explains itself.** Subtitles, badges, tiles and boxes that add no information
+  make the main content one item among many. See `reduction.md`.
 - **An alert for something that is not urgent.** Alerts interrupt. Use them for decisions that
   cannot wait, and inline messages for everything else.
 
@@ -103,4 +108,5 @@ and standard. A screen where every part shouts has no One Thing.
 - Every fact in the brief is on the screen or one labelled tap away.
 - Sign-in and permissions come after value, at the moment they are needed.
 - Empty, loading and error states are decided.
-- Every remaining element can be justified in one sentence. If it cannot, remove it.
+- Every remaining element can be justified in one sentence. If it cannot, remove it
+  (`reduction.md`).

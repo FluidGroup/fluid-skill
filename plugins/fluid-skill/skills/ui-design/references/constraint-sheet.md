@@ -114,6 +114,11 @@ colour and space before size. Use text styles, never fixed point sizes: a fixed 
 user's text size setting. Use a monospaced or monospaced-digit variant only for text read by
 position: timecodes, numeric columns, counters that change in place.
 
+**Geometry holds still.** A change of state does not move its neighbours. Reserve the space for a
+selection mark, a progress indicator or an error line that comes and goes, or animate the change
+as one the person caused. Show selection with a fill, colour plus symbol, or the system's own
+selection style, not with a heavier weight that reflows the text. Sibling controls share one size.
+
 **Semantic colours, one accent.** System colours adapt to light, dark, contrast settings and
 the material behind them; a hard-coded RGB value does none of that. The accent marks the single
 most important thing on a screen and is the app's tint, so system controls pick it up without
@@ -162,6 +167,7 @@ See [the worked grid example](variations.md#worked-example).
 - A hard-coded colour; a custom colour with no dark value; state shown by colour alone.
 - Accent used for several unrelated things on one screen.
 - Touch targets under 44 by 44 points.
+- Text or controls that shift when something is selected, loads or fails.
 - A fixed-duration easing curve where a named spring belongs.
 
 `scripts/check_swift_ui.py` finds several of these in source. Treat its output as leads.

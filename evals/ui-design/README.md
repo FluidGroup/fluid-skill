@@ -5,6 +5,7 @@ These cases are repository-only development material, not installed skills or me
 | Case | Scope |
 | --- | --- |
 | [swiftui-spacing-and-radius-fix](swiftui-spacing-and-radius-fix/prompt.md) | A targeted fix, with the supplied source fixture |
+| [swiftui-declutter-screen](swiftui-declutter-screen/prompt.md) | A clean-up in place that keeps every feature, with the supplied source fixture |
 | [swiftui-recordings-screen](swiftui-recordings-screen/prompt.md) | One finished native screen, not an unsolicited exploration |
 | [swiftui-exploration-full-loop](swiftui-exploration-full-loop/prompt.md) | Seeded alternatives, concentric surfaces, dials and repeatable export |
 | [uikit-mini-player-component](uikit-mini-player-component/prompt.md) | Native UIKit component and interaction |
