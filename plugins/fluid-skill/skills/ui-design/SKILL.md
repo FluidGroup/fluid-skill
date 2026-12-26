@@ -1,14 +1,16 @@
 ---
 name: ui-design
 description: >-
-  Design, build, restyle, polish or review Apple-platform UI (iOS, iPadOS,
-  macOS) in SwiftUI, UIKit or AppKit. Use for screens, view controllers,
+  Design, build, restyle, clean up, polish or review Apple-platform UI (iOS,
+  iPadOS, macOS) in SwiftUI, UIKit or AppKit. Use for screens, view controllers,
   windows, components, sheets, lists, animation, gestures, transitions,
-  layout explorations, or UI that feels generic, foreign or unpolished.
+  UI copy, layout explorations, or UI that feels generic, cluttered,
+  AI-generated ("deslop"), foreign or unpolished.
   Start from the HIG and the project's design system; decide the One Thing,
   navigation idiom, visual direction and constraints, sketch states, explore
   layouts by structured randomization on a fixed grid when options are requested, prototype
-  interruptible interactions, expose tuning dials and review with evidence.
+  interruptible interactions, expose tuning dials, delete what the screen
+  does not need and review with evidence.
 metadata:
   github-path: plugins/fluid-skill/skills/ui-design
   github-ref: refs/heads/main
@@ -73,7 +75,8 @@ question). Then pick the smallest path that fits:
 | One component or one interaction | Steps 3 (only the values this component needs), 4, 6, and two or three dials from step 7. Check the gate items it touches. |
 | A screen for the app ("build the settings screen", a code deliverable) | Steps 1 to 4, 6 and 8. **Decide the layout yourself** from the platform's standard patterns and deliver one finished screen. Run step 5 only if the user asks for options or says the layout is undecided. Add dials only if tuning is expected, in a separate debug-only file. |
 | An exploration: a new screen concept, a prototype, "design this", "explore layouts" | All eight steps. |
-| A review of existing UI | Step 8 only, then propose fixes as constraints. |
+| A clean-up of an existing screen ("too busy", "deslop this") | Write the One Thing sentence, run the reduction pass from step 8 in place, then check the gate items it touches. Not a redesign: keep features, navigation and tokens. |
+| A review of existing UI | Step 8 only, then propose fixes and removals as constraints. |
 
 If the project already has tokens, a theme file or a design system, those are the constraint
 sheet. Read them first and extend them; never run a second system beside them.
@@ -130,7 +133,9 @@ Thing; details are one push or one sheet away. Depth is for detail, not for hidi
 the screen exists to show. Let people use the app before asking them to sign in.
 Name what carries the visual character, what is deliberately quiet, and the composition decision
 that makes the hierarchy visible. For a fix, preserve the established direction.
-→ `references/structure.md`, `references/platform.md`
+Decide the words here too: each fact once, one name per thing, buttons that name their action, and
+no invented numbers.
+→ `references/structure.md`, `references/platform.md`, `references/reduction.md`
 
 ### 3. Constraint sheet
 
@@ -205,7 +210,12 @@ spec.
 
 ### 8. Review gate
 
-Check the result against the ten-item gate and report pass or fail per item with evidence (the
+First run the **reduction pass**: list everything visible, and remove, merge or move whatever the
+One Thing does not need. Look at explanatory text, repeated facts, badges, borders, cards and
+decorative icons first. Keep every feature and everything the brief states.
+→ `references/reduction.md`
+
+Then check the result against the ten-item gate and report pass or fail per item with evidence (the
 element, the measured number, the setting it was checked under). Run the bundled source check
 where it applies. A failed item is fixed by removing, correcting or reordering, and "everything
 is evenly somewhat polished" is itself a failure of item 9.
@@ -232,7 +242,8 @@ Scale this to the path chosen above.
   reason, and the final dial values.
 - A short report: what was built, the assumptions made, each deviation from a system component
   and what it cost, which gate items were verified and how (built, run in the simulator, run on
-  a device, or read only), and what was not tested. For a fix, this is the whole written output.
+  a device, or read only), and what was not tested. After a reduction pass on existing UI, also
+  what was removed, merged or moved. For a fix, this is the whole written output.
 
 ## Reference files
 
@@ -247,6 +258,7 @@ Read only what the current step needs.
 | `references/rendering.md` | Shareable SwiftUI comparisons: repeatable exports from the real View, conditions and evidence limits |
 | `references/motion.md` | Steps 4 and 6: interruptibility, springs, presentations, scroll, the four tests |
 | `references/dials.md` | Step 7, and whenever you are stuck |
+| `references/reduction.md` | Steps 2 and 8, and any clean-up: UI copy, repeated facts, badges, borders and icons, the pass that deletes |
 | `references/review-gate.md` | Step 8: the gate table and report format |
 | `references/swiftui.md` | Building in SwiftUI |
 | `references/uikit.md` | Building in UIKit |
@@ -254,7 +266,8 @@ Read only what the current step needs.
 
 Bundled code: `assets/swift/DesignPlayground.swift` (seeded generator, variant enumeration and
 sampling, contact sheet view; debug only) and `scripts/check_swift_ui.py` (source check for
-off-scale values, fixed font sizes, hard-coded colours, fixed-duration easing and input locks).
+off-scale values, fixed font sizes, hard-coded colours, fixed-duration easing, input locks, and
+sparkles, emoji or forced capitals in the UI).
 Use them instead of rewriting them.
 
 ## Credit
@@ -264,5 +277,7 @@ randomization inside strict rules, layered disclosure, interruptible interaction
 parameters instead of prompting, and designing key widgets first to set the standard. The
 "state feedback as a constraint" and "component by component" framing and the concentric radius
 rule are shared with Adam Perlis's `design-constraints` skill, which draws on the same account.
+The reduction pass and its rules on copy, badges, borders and decorative icons adapt ideas from
+Grant Evans's `deslop-ui` skill (https://github.com/gwevans/skills) to Apple platforms.
 The platform conventions follow Apple's Human Interface Guidelines. The specific defaults, checks
 and pitfalls here come from applying the process.

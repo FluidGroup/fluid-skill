@@ -80,7 +80,7 @@ hand-written code are the better answer.
 `web-coding-aesthetics` is a single `SKILL.md`.
 
 `ui-design` holds the design loop in `SKILL.md`, focused platform/framework
-references, repeatable SwiftUI comparison-export guidance, the DEBUG-only
+references, a reduction pass for copy and clutter, repeatable SwiftUI comparison-export guidance, the DEBUG-only
 `assets/swift/DesignPlayground.swift` and `scripts/check_swift_ui.py`. The
 export guidance uses the actual comparison View; macOS `ImageRenderer`
 output is not iOS Simulator or runtime accessibility evidence.

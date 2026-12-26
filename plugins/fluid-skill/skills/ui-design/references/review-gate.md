@@ -1,7 +1,9 @@
 # Review gate
 
-Step 8 of the loop, and the whole job when asked to review existing UI. One critical failure
-sends the work back. Praise is not a review: every item gets pass or fail with evidence.
+Step 8 of the loop, and the whole job when asked to review existing UI. For work you built or
+cleaned up, run the pass in `reduction.md` first; in a review, propose its removals. One
+critical failure sends the work back. Praise is not a review: every item gets pass or fail with
+evidence.
 
 ## The gate
 
@@ -16,7 +18,7 @@ sends the work back. Praise is not a review: every item gets pass or fail with e
 | 7 | Adaptivity | Holds at the largest and smallest text size, in light and dark, with Reduce Motion, in every supported size class or window size; VoiceOver reaches and names the primary action | Truncated at large text; unreadable in dark; a gesture with no alternative |
 | 8 | Colour and type | Semantic colours and text styles throughout; one accent; no decorative motif repeated; sheet limits hold | Hard-coded colours; fixed font sizes; the same animation reused everywhere |
 | 9 | Signature | One signature interaction and one or two showstoppers are named and built | Uniformly "somewhat polished" with nothing memorable |
-| 10 | Reduction | Every element can be justified in one sentence | Elements nobody can explain remain |
+| 10 | Reduction | Every element and line of text can be justified in one sentence; no fact appears twice; nothing shown is invented | Subtitles that repeat the title; a badge on every row; cards inside cards; summary tiles nobody acts on |
 
 Also confirm the sheet-level checks from `constraint-sheet.md` (4pt grid, concentric corners, no
 double padding) and the gate at the end of `platform.md`.
@@ -40,8 +42,8 @@ Evidence has four levels. Name the level for every pass.
   against the SDK. Say which. If there is no toolchain, say that the code was not compiled.
 - **Measure, do not eyeball**, wherever a number exists. Run `scripts/check_swift_ui.py` on the
   files you wrote or reviewed (off-scale values, fixed font sizes, hard-coded colours,
-  fixed-duration easing, input locks, tap gestures standing in for buttons). Its findings are
-  leads to confirm in the code, not verdicts.
+  fixed-duration easing, input locks, tap gestures standing in for buttons, sparkles, emoji and
+  forced capitals). Its findings are leads to confirm in the code, not verdicts.
 - A pass in your own table is a claim, not evidence. An item that was not measured is marked
   "not verified", never "pass".
 - **Static exports are a separate evidence kind, not a runtime level.** Name the renderer,
@@ -56,8 +58,8 @@ Evidence has four levels. Name the level for every pass.
   An empty list is the normal result.
 - For item 7, use the environment overrides or preview variants; the Accessibility Inspector
   audits labels, contrast and target sizes.
-- For item 10, list each element with its one-sentence reason. Anything without one is the
-  fix list.
+- For item 10, list each element with its one-sentence reason, text and marks included. Anything
+  without one is the fix list. Confirm too that nothing the brief states was lost.
 
 ## Report format
 
