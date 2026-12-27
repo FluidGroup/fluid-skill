@@ -13,6 +13,7 @@
       tone: choice(["ground", "surface"], "ground", "What it lies on"),
       wrap: flag("Long lines go on below, for text that is read", "look"),
       whole: flag("As high as its text, without scrolling inside", "look"),
+      copy: flag("A button that copies all of it", "look", true),
       text: text("The code", ""),
       note: text("A line above it"),
     });
@@ -21,7 +22,7 @@
   /** `tone` is "ground" on the page and "surface" on a surface. The code scrolls once it is higher
    * than 480 points, unless it is `whole`; `wrap` is for text that is read, not run. */
   function create(given) {
-    const { text, note, tone, wrap, whole } = properties.read(given);
+    const { text, note, tone, wrap, whole, copy: copies } = properties.read(given);
     const element = document.createElement("div");
     element.className = "code-block";
     element.dataset.slot = "code-block";
@@ -42,7 +43,7 @@
     const setText = (next) => { code.textContent = next; };
     setText(text);
     block.append(code);
-    head.append(words, copy.element);
+    head.append(words, ...(copies ? [copy.element] : []));
     element.append(head, block);
     return { element, setText };
   }

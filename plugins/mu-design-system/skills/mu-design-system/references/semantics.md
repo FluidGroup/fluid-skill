@@ -120,7 +120,7 @@ Every property of every component, from the components themselves. The page of e
 | Sidebar | across | current | label, groups |
 | Card | size, tone | – | content, extent, title, detail, href, heading, id |
 | Table | quiet, strong | – | heads, rows |
-| Code block | tone, wrap, whole | – | text, note |
+| Code block | tone, wrap, whole, copy | – | text, note |
 | Dialog | shape | – | title, text, icon, answers |
 | Hover capsule | – | – | label, icon |
 

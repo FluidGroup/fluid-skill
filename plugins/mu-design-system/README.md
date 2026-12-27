@@ -12,7 +12,7 @@ Without installing anything: the page shows the same as plain text for an AI, at
 https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa#llms
 
 Claude can read it from that address. The page is drawn by scripts, so an AI that only fetches an
-address finds nothing there: copy the text from the page for it, or give it `SKILL.md` from this folder.
+address finds nothing there: give it `SKILL.md` from this folder.
 
 **Generated, do not edit here.** The source is the page https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa, and its files
 make this folder with `skill/build.js`. Corrections go to the page.

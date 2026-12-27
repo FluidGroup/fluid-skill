@@ -15,6 +15,7 @@ Code to take away: a line that says what it is, a button that copies all of it, 
 | tone | Look | What it lies on | ground, surface | ground |
 | wrap | Look | Long lines go on below, for text that is read | true, false | false |
 | whole | Look | As high as its text, without scrolling inside | true, false | false |
+| copy | Look | A button that copies all of it | true, false | true |
 | text | Content | The code | Text | None |
 | note | Content | A line above it | Text | Needed |
 
