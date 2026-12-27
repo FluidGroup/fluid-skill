@@ -1,0 +1,12 @@
+<section data-slot="closing-section" class="cl">
+  <!-- One span for each word. The script sets --ink-share from how far the sentence has moved up. -->
+  <p class="cl-sentence"><span style="--ink-share: 100%">Flour,</span> <span style="--ink-share: 40%">water,</span> <span style="--ink-share: 0%">salt</span></p>
+  <div class="cl-act">…statement, centred…
+    <div class="cl-actions"><ui-button><button class="action filled large"><span data-corner="capsule">Get Loaf</span></button></ui-button></div>
+  </div>
+</section>
+
+<style>
+  .cl-sentence { font: var(--page-statement); letter-spacing: var(--page-tracking); }
+  .cl-sentence span { color: color-mix(in oklab, var(--ink) var(--ink-share), var(--soft)); }
+</style>

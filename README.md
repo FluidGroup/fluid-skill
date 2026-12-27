@@ -17,6 +17,15 @@ Install the plugin or select individual skills.
 | [fluid-libraries](plugins/fluid-skill/skills/fluid-libraries/SKILL.md) | Use an existing FluidGroup or VergeGroup package before building a feature from scratch. |
 | [e2e-video-report](plugins/fluid-skill/skills/e2e-video-report/SKILL.md) | Drive an iOS app in the Simulator and report it like an E2E run: video, captions, pass/fail and metrics. |
 
+A second plugin holds a design system, installed on its own:
+
+| Skill | When to use it |
+| --- | --- |
+| [mu-design-system](plugins/mu-design-system/skills/mu-design-system/SKILL.md) | Build UI with MuDesignSystem: values, meanings and components for iOS, Android and the web. |
+
+It is generated from the [MuDesignSystem page](https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa).
+Corrections go to the page, not to `plugins/mu-design-system`.
+
 ## Install
 
 **Claude Code** — run these in the chat:
@@ -24,22 +33,28 @@ Install the plugin or select individual skills.
 ```text
 /plugin marketplace add FluidGroup/fluid-skill
 /plugin install fluid-skill@fluid-skill
+/plugin install mu-design-system@fluid-skill
 ```
+
+To get new versions by themselves, open `/plugin`, choose this marketplace under
+**Marketplaces** and turn on auto-update. It starts off.
 
 **Codex** — from a local clone:
 
 ```sh
 codex plugin marketplace add "$PWD"
 codex plugin add fluid-skill@fluid-skill
+codex plugin add mu-design-system@fluid-skill
 ```
 
-**Skills CLI** — install all nine, or omit `--skill '*'` to choose:
+**Skills CLI** — install all ten, or omit `--skill '*'` to choose:
 
 ```sh
 npx skills add FluidGroup/fluid-skill --skill '*'
 ```
 
 For clients that load a [portable plugin](https://agent-plugins.org/specification)
-directly, use [plugins/fluid-skill](plugins/fluid-skill) as the plugin root.
+directly, use [plugins/fluid-skill](plugins/fluid-skill) or
+[plugins/mu-design-system](plugins/mu-design-system) as the plugin root.
 The [UI evaluation guide](evals/ui-design/README.md) describes the repository-only
 fixtures and how to type-check the bundled Swift examples.

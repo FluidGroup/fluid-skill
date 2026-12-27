@@ -1,0 +1,16 @@
+<div data-slot="feature-grid" class="fg fg-pictures">
+  <div class="fg-items">
+    <article>
+      <div class="fg-stage" data-corner="22">…phone frame…</div>
+      <h3 class="fg-title">Everything by weight</h3>
+      <p class="fg-text">Change the size of the loaf and every amount changes with it.</p>
+    </article>
+  </div>
+</div>
+
+<style>
+  .fg { container-type: inline-size; }
+  .fg-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s48) var(--s24); }
+  .fg-stage { aspect-ratio: 1; overflow: hidden; background: var(--surface); }
+  @container (max-width: 47rem) { .fg-items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

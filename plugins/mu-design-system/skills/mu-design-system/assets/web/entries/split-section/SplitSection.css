@@ -1,0 +1,14 @@
+.sp { width: 100%; padding: 0; container-type: inline-size; color: var(--color-text); }
+.sp-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s64); align-items: center; }
+.side-start > .sp-show { order: -1; }
+.sp-show { margin: 0; } .sp-stage { display: flex; justify-content: center; align-items: center; }
+.panel-picture .sp-stage { padding: var(--s48) var(--s16); background: var(--color-container); }
+/* The one dark part of a page. Every colour has its dark twin, so only the scheme changes. */
+.panel-whole > .sp-inner { color-scheme: dark; padding: var(--s64); background: var(--color-background); color: var(--color-text); } @media (prefers-color-scheme: dark) { .panel-whole > .sp-inner { background: var(--color-container); } } [data-theme=dark] .panel-whole > .sp-inner { background: var(--color-container); } [data-theme=light] .panel-whole > .sp-inner { background: var(--color-background); }
+.sp-actions { display: flex; flex-wrap: wrap; gap: var(--s8); margin-top: var(--s32); }
+.sp-meta { margin: var(--s16) 0 0; color: var(--color-text-secondary); font: var(--small); }
+.sp-switch { display: flex; justify-content: center; margin-top: var(--s24); }
+@container (max-width: 47rem) {
+  .sp-inner { grid-template-columns: minmax(0, 1fr); gap: var(--s48); } .side-start > .sp-show { order: 0; }
+  .panel-whole > .sp-inner { padding: var(--s48) var(--s24); }
+}

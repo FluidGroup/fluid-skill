@@ -1,0 +1,22 @@
+<nav data-slot="side-bar" class="side" aria-label="Everything">
+  <div class="side-group">
+    <ul class="side-list">
+      <li><a class="side-link" href="#" aria-current="page" data-corner="8">Library</a></li>
+      <li><a class="side-link" href="#foundations" data-corner="8">Foundations</a></li>
+    </ul>
+  </div>
+  <div class="side-group">
+    <p class="side-title">Primitives</p>
+    <ul class="side-list" aria-label="Primitives">…</ul>
+  </div>
+</nav>
+
+<style>
+  .side-link { display: flex; align-items: center; min-height: var(--h-compact); padding: var(--s4) var(--s12); color: var(--soft); }
+  .side-link[aria-current] { background: var(--tint-fill); color: var(--tint-ink); }
+  @media (pointer: coarse) { .side-link { min-height: var(--h-large); } }
+</style>
+
+<!-- With little room the same list opens from a button, as a native popover. -->
+<button popovertarget="side" aria-label="Menu">…</button>
+<aside id="side" popover><div data-scrolls>…</div></aside>

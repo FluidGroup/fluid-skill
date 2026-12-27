@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<title>MuDesignSystem</title>
+<link rel="stylesheet" href="entries/search-field/SearchField.css">
+<link rel="stylesheet" href="entries/filter-chips/FilterChips.css">
+<link rel="stylesheet" href="entries/color-capsules/ColorCapsules.css">
+<link rel="stylesheet" href="entries/top-bar/TopBar.css">
+<link rel="stylesheet" href="entries/side-bar/SideBar.css">
+<link rel="stylesheet" href="entries/card/Card.css">
+<link rel="stylesheet" href="entries/table/DataTable.css">
+<link rel="stylesheet" href="entries/code-block/CodeBlock.css">
+<link rel="stylesheet" href="entries/segmented/SegmentedControl.css">
+<link rel="stylesheet" href="entries/button/ActionButton.css">
+<link rel="stylesheet" href="entries/reveal-capsule/RevealCapsule.css">
+<link rel="stylesheet" href="entries/dialog/Dialog.css">
+<link rel="stylesheet" href="entries/statement/Statement.css">
+<link rel="stylesheet" href="entries/phone-frame/PhoneFrame.css">
+<link rel="stylesheet" href="entries/site-bar/SiteBar.css">
+<link rel="stylesheet" href="entries/split-section/SplitSection.css">
+<link rel="stylesheet" href="entries/bar-figures/BarFigures.css">
+<link rel="stylesheet" href="entries/feature-grid/FeatureGrid.css">
+<link rel="stylesheet" href="entries/questions/Questions.css">
+<link rel="stylesheet" href="entries/closing-section/ClosingSection.css">
+<link rel="stylesheet" href="entries/site-footer/SiteFooter.css">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: var(--s12); background: var(--color-background); color: var(--color-text); font: var(--body); }
+</style>
+<body>
+<script src="tokens.js"></script>
+<script src="semantics.js"></script>
+<script src="properties.js"></script>
+<script src="vendor/ui-sdk.js"></script>
+<script src="DesignPlayground.js"></script>
+<script src="entries/button/ActionButton.js"></script>
+<script src="entries/search-field/SearchField.js"></script>
+<script src="entries/filter-chips/FilterChips.js"></script>
+<script src="entries/color-capsules/ColorCapsules.js"></script>
+<script src="entries/top-bar/TopBar.js"></script>
+<script src="entries/side-bar/SideBar.js"></script>
+<script src="entries/card/Card.js"></script>
+<script src="entries/table/DataTable.js"></script>
+<script src="entries/code-block/CodeBlock.js"></script>
+<script src="entries/segmented/SegmentedControl.js"></script>
+<script src="entries/reveal-capsule/RevealCapsule.js"></script>
+<script src="entries/dialog/Dialog.js"></script>
+<script src="entries/statement/Statement.js"></script>
+<script src="entries/phone-frame/PhoneFrame.js"></script>
+<script src="entries/site-bar/SiteBar.js"></script>
+<script src="entries/split-section/SplitSection.js"></script>
+<script src="entries/bar-figures/BarFigures.js"></script>
+<script src="entries/feature-grid/FeatureGrid.js"></script>
+<script src="entries/questions/Questions.js"></script>
+<script src="entries/closing-section/ClosingSection.js"></script>
+<script src="entries/site-footer/SiteFooter.js"></script>
+<script src="page-motion.js"></script>
+<script>
+  // --tint-color, set on any element, recolours everything emphasised inside it.
+  for (const [meaning, label] of [["confirm", "Save"], ["cancel", "Cancel"]]) {
+    document.body.append(ActionButton.create({ ...Semantics.button(meaning, "box"), label }).element);
+  }
+  DesignPlayground.continuousCorners(document.body);
+</script>
+</body>
+</html>

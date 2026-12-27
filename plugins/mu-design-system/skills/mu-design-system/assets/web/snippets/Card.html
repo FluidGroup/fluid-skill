@@ -1,0 +1,17 @@
+<article data-slot="card" class="card">
+  <div data-slot="card-stage" class="stage small" data-corner="22">
+    <!-- Laid out at 400 x 300 and scaled as a whole. What is on it stays touchable. -->
+    <div class="canvas"><div class="scaled">…</div></div>
+  </div>
+  <div class="card-about">
+    <h3 class="card-title"><a class="card-link" href="#button">Button</a></h3>
+    <p class="card-detail">Button, Press, Shrink</p>
+  </div>
+</article>
+
+<style>
+  .card { position: relative; }
+  .stage { aspect-ratio: 4 / 3; background: var(--surface); }
+  /* One link covers the whole card. */
+  .card-link::after { content: ""; position: absolute; inset: 0; }
+</style>

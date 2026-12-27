@@ -1,0 +1,2 @@
+/* Each chip is a button; this only sets them side by side. */
+.fchips { display: flex; flex-wrap: wrap; gap: var(--s4); }

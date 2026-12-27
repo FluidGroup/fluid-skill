@@ -1,0 +1,4 @@
+.data-table { width: 100%; border-collapse: collapse; font: var(--small); font-variant-numeric: tabular-nums; color: var(--color-text); }
+.data-table th, .data-table td { text-align: start; vertical-align: top; padding: var(--s12) var(--s12) var(--s12) 0; border-bottom: 1px solid var(--color-separator); font-weight: 400; }
+.data-table tr > :last-child { padding-right: 0; }
+.data-table thead th, .data-table .cell-quiet { color: var(--color-text-secondary); } .data-table .cell-strong { font-weight: 600; }

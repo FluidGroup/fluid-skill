@@ -1,0 +1,37 @@
+// What it does, without any looks: a primitive of our own, defined the way UI SDK defines its parts.
+// The full version, with the wait, the finger and the springs, is the script this page runs.
+import { createChange, definePrimitive, openAttrs } from "@ui-sdk/core";
+import { createParts, wrappedButton } from "@ui-sdk/web";
+
+const revealCapsule = definePrimitive({
+  name: "reveal-capsule",
+  options: { onOpenChange: "callback" },
+  state: () => ({ open: false }),
+  api: (context) => {
+    const change = createChange(context);
+    return { setOpen: (open, reason, event) => change("open", open, { reason, event }) };
+  },
+  slots: (slot) => ({
+    root: slot({ attrs: (state) => openAttrs(state.open) }), // data-open, data-closed
+    trigger: slot({
+      attrs: () => ({ type: "button" }),
+      on: {
+        pointerenter: (event, { api }) => api.setOpen(true, "trigger-hover", event),
+        pointerleave: (event, { api }) => api.setOpen(false, "trigger-hover", event),
+        focus: (event, { api, el }) => api.setOpen(el.matches(":focus-visible"), "trigger-focus", event),
+        blur: (event, { api }) => api.setOpen(false, "trigger-focus", event),
+      },
+    }),
+  }),
+});
+
+createParts(revealCapsule, {
+  root: { tag: "mu-reveal-capsule", display: "block" },
+  trigger: { tag: "mu-reveal-capsule-trigger", target: wrappedButton, display: "contents" },
+});
+
+/*
+  <mu-reveal-capsule>
+    <mu-reveal-capsule-trigger><button>…icon, label, arrow…</button></mu-reveal-capsule-trigger>
+  </mu-reveal-capsule>
+*/

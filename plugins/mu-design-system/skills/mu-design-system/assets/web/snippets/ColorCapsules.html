@@ -1,0 +1,43 @@
+<!-- import "@ui-sdk/web/radio" -->
+<div class="ccaps regular">
+  <p aria-hidden="true">Rose</p>
+  <div class="cc-row">
+    <ui-radio-group class="cc-set" aria-label="Colour" default-value="rose">
+      <ui-radio class="cc-pick" value="navy" aria-label="Navy">
+        <i class="cc-face" data-corner="capsule" style="--paint: #1c3f7c"></i>
+      </ui-radio>
+      <ui-radio class="cc-pick" value="rose" aria-label="Rose">
+        <i class="cc-face" data-corner="capsule" style="--paint: #f2b8c4"></i>
+      </ui-radio>
+      <!-- One for each colour. A paint can be a gradient too. -->
+    </ui-radio-group>
+    <!-- Only where any other colour will do: the browser's input lies over the drawn circle, unseen. -->
+    <label class="cc-pick cc-own">
+      <i class="cc-face" data-corner="capsule"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5V12.5M3.5 8H12.5"/></svg></i>
+      <input type="color" aria-label="Choose your own colour">
+    </label>
+  </div>
+</div>
+
+<style>
+  /* The style sheet makes the chosen one twice as wide. ColorCapsules.js moves the widths on one spring; without it, this does. */
+  .cc-face { transition: width .36s cubic-bezier(.2, .9, .3, 1); }
+  @media (prefers-reduced-motion: reduce) { .cc-face { transition: none; } }
+</style>
+
+<script type="module">
+  const [name, group, own] = [".ccaps p", ".cc-set", ".cc-own"].map((part) => document.querySelector(part));
+  group.addEventListener("valuechange", (event) => {
+    own?.classList.remove("chosen"); // no such circle where only these colours will do
+    own?.firstElementChild.style.removeProperty("--paint");
+    name.textContent = group.querySelector(`[value="${event.detail.value}"]`).getAttribute("aria-label");
+    show(event.detail.value);
+  });
+  own?.lastElementChild.addEventListener("input", (event) => {
+    group.value = null; // no event of its own
+    own.classList.add("chosen");
+    own.firstElementChild.style.setProperty("--paint", event.target.value);
+    name.textContent = "Your colour";
+    show(event.target.value);
+  });
+</script>

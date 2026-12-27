@@ -1,0 +1,21 @@
+<!-- import "@ui-sdk/web/accordion" -->
+<ui-accordion class="qs-list" multiple>
+  <ui-accordion-item class="qs-item" value="cost">
+    <ui-accordion-header>
+      <h3>
+        <ui-accordion-trigger>
+          <button class="qs-press">What does it cost? <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4V16M4 10H16"/></svg></button>
+        </ui-accordion-trigger>
+      </h3>
+    </ui-accordion-header>
+    <ui-accordion-panel class="qs-panel" hidden><p>Nothing. There is one app, and all of it is free.</p></ui-accordion-panel>
+  </ui-accordion-item>
+</ui-accordion>
+
+<style>
+  .qs-item { display: block; border-bottom: 1px solid var(--line); }
+  .qs-press[data-open] svg { rotate: 45deg; }
+  /* UI SDK measures the height and marks the first and the last frame. */
+  .qs-panel { height: var(--accordion-panel-height); overflow: hidden; transition: height .35s; }
+  .qs-panel[data-starting-style], .qs-panel[data-ending-style] { height: 0; }
+</style>
