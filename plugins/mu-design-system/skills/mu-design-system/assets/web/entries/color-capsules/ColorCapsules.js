@@ -70,8 +70,10 @@
       if (!height || row.scrollWidth <= room) return;
       const gap = Tokens.space[0], edge = Tokens.space[1], more = edge + height / 2;
       const from = edge + index * (height + gap), to = from + 2 * height; // where it will be, not where it is
-      const left = Math.max(0, Math.min(from - more, Math.max(to + more - room, row.scrollLeft)));
-      if (left !== row.scrollLeft) row.scrollTo?.({ left, behavior });
+      // Counted from where the row starts. Written from right to left, a browser counts the same way below zero.
+      const way = getComputedStyle(row).direction === "rtl" ? -1 : 1, now = row.scrollLeft * way;
+      const next = Math.max(0, Math.min(from - more, Math.max(to + more - room, now)));
+      if (next !== now) row.scrollTo?.({ left: next * way, behavior });
     }
     function choose(next) {
       index = next;

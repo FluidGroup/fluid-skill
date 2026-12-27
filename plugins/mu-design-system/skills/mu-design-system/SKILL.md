@@ -9,7 +9,7 @@ description: >-
   Not for UI in general, or for a project with a design system of its own.
 metadata:
   source: https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa
-  page-version: "1798394962-70f6"
+  page-version: "1798395170-bd25"
 ---
 
 # MuDesignSystem

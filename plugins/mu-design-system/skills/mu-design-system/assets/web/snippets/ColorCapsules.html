@@ -6,20 +6,23 @@
       <i class="cc-face" data-corner="capsule" style="--paint: #1c3f7c"></i>
     </ui-radio>
     <ui-radio class="cc-pick" value="rose" aria-label="Rose">
-      <i class="cc-face" data-corner="capsule" style="--paint: #f2b8c4; width: calc(var(--own) * 2)"></i>
+      <i class="cc-face" data-corner="capsule" style="--paint: #f2b8c4"></i>
     </ui-radio>
     <!-- One for each colour. A paint can be a gradient too. -->
   </ui-radio-group>
 </div>
 
+<style>
+  /* The style sheet makes the checked one twice as wide. ColorCapsules.js moves both widths on one spring; without it, this does. */
+  .cc-face { transition: width .36s cubic-bezier(.2, .9, .3, 1); }
+  @media (prefers-reduced-motion: reduce) { .cc-face { transition: none; } }
+</style>
+
 <script type="module">
-  // The script beside this file does all of it: the widths on one spring, the name, and the scrolling.
-  const colours = ColorCapsules.create({
-    label: "Colour",
-    options: [["Navy", "#1c3f7c"], ["Rose", "#f2b8c4"], ["Steel", "linear-gradient(90deg, #fafafa, #2a2a2a)"]],
-    value: "Rose",
-    onChange: (name) => show(name),
+  const group = document.querySelector(".cc-row");
+  group.addEventListener("valuechange", (event) => {
+    const chosen = group.querySelector(`[value="${event.detail.value}"]`);
+    document.querySelector(".ccaps p").textContent = chosen.getAttribute("aria-label");
+    show(event.detail.value);
   });
-  document.querySelector("#colour").append(colours.element);
-  DesignPlayground.continuousCorners();
 </script>
