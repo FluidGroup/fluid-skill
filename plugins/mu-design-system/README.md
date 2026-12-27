@@ -8,12 +8,8 @@ the web, so that Claude builds with them in any project.
 /plugin install mu-design-system@fluid-skill
 ```
 
-Without installing anything, give an AI this address. It holds the procedure and a link to every
-other file:
-
-```text
-https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/llms.txt
-```
+Without installing anything: the page shows the same as plain text for an AI, at
+https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa#llms
 
 **Generated, do not edit here.** The source is the page https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa, and its files
 make this folder with `skill/build.js`. Corrections go to the page.
