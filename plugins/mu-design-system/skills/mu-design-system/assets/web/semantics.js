@@ -23,7 +23,7 @@
     quiet: { use: "There when it is looked for, silent otherwise", set: { kind: "plain" }, ios: ".borderless", android: "TextButton" },
     confirm: { use: "Says yes to a question. Return does it too", set: { kind: "filled", key: "return" }, ios: ".keyboardShortcut(.defaultAction)", android: "confirmButton of a dialog" },
     cancel: { use: "Leaves everything as it was. Escape does it too", set: { kind: "soft", key: "esc" }, ios: "role: .cancel", android: "dismissButton of a dialog" },
-    destructive: { use: "Removes something that does not come back. The label says what", set: { kind: "filled" }, ios: "role: .destructive", android: "Button, with the words that say it" },
+    destructive: { use: "Removes something that does not come back. The label says what. In a dialog Return does not press it", set: { kind: "filled" }, ios: "role: .destructive", android: "Button, with the words that say it" },
   };
 
   // Where it stands. The place decides size and shape, and has the last word.

@@ -9,7 +9,7 @@ description: >-
   Not for UI in general, or for a project with a design system of its own.
 metadata:
   source: https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa
-  page-version: "1798398011-2997"
+  page-version: "1798399687-e5b3"
 ---
 
 # MuDesignSystem
@@ -85,7 +85,7 @@ and review when it is available. It takes this system as its constraint sheet.
 | `quiet` | There when it is looked for, silent otherwise | kind: plain |
 | `confirm` | Says yes to a question. Return does it too | kind: filled, key: return |
 | `cancel` | Leaves everything as it was. Escape does it too | kind: soft, key: esc |
-| `destructive` | Removes something that does not come back. The label says what | kind: filled |
+| `destructive` | Removes something that does not come back. The label says what. In a dialog Return does not press it | kind: filled |
 
 | Place | Where | Properties |
 | --- | --- | --- |

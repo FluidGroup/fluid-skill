@@ -1,8 +1,9 @@
 .ccaps { --own: var(--h-regular); --gap: var(--s4); min-width: 0; max-width: 100%; pointer-events: auto; }
 .ccaps.compact { --own: var(--h-compact); } .ccaps.large { --own: var(--h-large); }
 .ccaps p { margin: 0 0 var(--s4); font: var(--strong); color: var(--color-text); } .ccaps p span { margin-left: var(--s8); font: var(--small); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; } .ccaps p[hidden], .ccaps .cc-own[hidden] { display: none; }
-/* One line. What doesn't fit runs off the edge and scrolls; the padding keeps the pressable areas from being cut. */
-.ccaps .cc-row { display: flex; gap: var(--gap); margin: calc(-1 * var(--s8)); padding: var(--s8); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+/* One line. What doesn't fit runs off the edge and scrolls; the padding keeps the pressable areas from being cut.
+   With --cc-edge set to the margin of the page, the row runs to the edge of the screen and still starts in line with the name. */
+.ccaps .cc-row { display: flex; gap: var(--gap); margin: calc(-1 * var(--s8)) calc(-1 * var(--cc-edge, var(--s8))); padding: var(--s8) var(--cc-edge, var(--s8)); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .ccaps .cc-set { display: flex; flex: none; gap: var(--gap); }
 .ccaps .cc-pick { all: unset; position: relative; flex: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: scale var(--press-time, .2s) var(--ease-press, ease-out); }
 .ccaps .cc-pick:active { scale: .97; }

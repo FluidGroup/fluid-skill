@@ -69,12 +69,13 @@ Custom
 - **A finish**: A paint can be a gradient
 - **Your own**: The last circle takes it
 - **For a setting**: Compact, as in this page's bar
-- **More than fit**: The row scrolls sideways
+- **More than fit**: Live: scroll it sideways, or press one at the edge
 
 ## What makes it work
 
 - **The shape says which:** Nothing is laid over the colour, so it is seen as it is, and the choice doesn't rest on telling two colours apart.
 - **The row keeps its length:** One gives up as much width as the other takes, on the same spring. The colours between them slide over; everything outside stays where it is.
+- **More than fit:** The row runs off the edge and scrolls. A press on one that is partly hidden brings it into sight with a part of the next. Set --cc-edge to the margin of the page and the row runs to the edge of the screen, in line with the name.
 - **Never an oval:** While it changes it is always a capsule with full ends. It stops at the circle and does not swing past it.
 - **A thing's colour or a setting:** The colour of a thing is the same in light and dark. A colour of the page, such as tintColor, has one for each, and its paint says so with light-dark().
 - **Any other colour:** The plus opens the browser's or the system's own picker. The colour that is picked fills the last circle, which stretches like the others. Another press changes it.

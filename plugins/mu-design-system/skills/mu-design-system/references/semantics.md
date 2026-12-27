@@ -29,7 +29,7 @@ What a button does for the person. Two meanings may look alike and still stay ap
 - **quiet**: kind: plain. There when it is looked for, silent otherwise
 - **confirm**: kind: filled, key: return. Says yes to a question. Return does it too
 - **cancel**: kind: soft, key: esc. Leaves everything as it was. Escape does it too
-- **destructive**: kind: filled. Removes something that does not come back. The label says what
+- **destructive**: kind: filled. Removes something that does not come back. The label says what. In a dialog Return does not press it
 
 | Meaning | On this system | iOS | Android |
 | --- | --- | --- | --- |

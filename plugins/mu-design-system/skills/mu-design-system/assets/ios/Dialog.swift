@@ -7,7 +7,8 @@ import SwiftUI
 ///
 /// Nothing is drawn here. The system rounds the buttons to suit its alert, so no shape is set.
 /// The roles do the rest: `.cancel` answers to Escape, and `.keyboardShortcut(.defaultAction)` marks
-/// the answer that Return gives. On the Mac an answer that stands apart is the system's checkbox.
+/// the answer that Return gives. An answer that removes something for good gets `role: .destructive`
+/// and never that shortcut, so it is not the default. On the Mac an answer that stands apart is the system's checkbox.
 /// Not compiled yet. Needs iOS 17 or macOS 14.
 extension View {
   func quitQuestion(isPresented: Binding<Bool>, always: Binding<Bool>, quit: @escaping () -> Void) -> some View {

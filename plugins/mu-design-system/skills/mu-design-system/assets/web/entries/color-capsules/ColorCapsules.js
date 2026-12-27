@@ -110,7 +110,7 @@
     function reveal(behavior) {
       const height = faces[0].offsetHeight, room = row.clientWidth;
       if (!height || row.scrollWidth <= room) return;
-      const gap = Tokens.space[0], edge = Tokens.space[1], more = edge + height / 2;
+      const gap = Tokens.space[0], edge = parseFloat(getComputedStyle(row).paddingLeft) || Tokens.space[1], more = Tokens.space[1] + height / 2;
       const from = edge + index * (height + gap), to = from + 2 * height; // where it will be, not where it is
       // Counted from where the row starts. Written from right to left, a browser counts the same way below zero.
       const way = getComputedStyle(row).direction === "rtl" ? -1 : 1, now = row.scrollLeft * way;

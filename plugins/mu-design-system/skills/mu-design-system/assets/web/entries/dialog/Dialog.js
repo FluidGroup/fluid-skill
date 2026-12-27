@@ -23,14 +23,23 @@
   })();
 
   /**
+   * Where the focus starts, and so what Return does: the answer that says yes. Where one of the answers removes
+   * something for good, it is the one that leaves everything as it was, or none, so Return never destroys.
+   */
+  function startsAt(answers) {
+    const first = (wanted) => answers.findIndex(({ meaning }) => meaning === wanted);
+    return first("destructive") < 0 ? first("confirm") : first("cancel");
+  }
+
+  /**
    * What is seen, in place. `answers` is [{ label, meaning, value, aside }, ...] in reading order. `meaning` is
    * one of the actions in semantics.js, which decides how the answer looks; `aside` puts it at the other side.
    * `parts` are the tags for the title, the text and around each answer.
    */
   function panel(given) {
     const { title, text, icon, answers, shape, still, onAnswer, speed, parts } = properties.read(given);
-    const buttons = answers.map(({ label, value = label, meaning = "secondary", aside = false }) => {
-      const goes = meaning === "confirm" || meaning === "destructive"; // the answer that does what was asked
+    const start = startsAt(answers);
+    const buttons = answers.map(({ label, value = label, meaning = "secondary", aside = false }, i) => {
       const made = ActionButton.create({ ...Semantics.button(meaning, "box"), shape, label, still: still && "rest", speed, onPress: () => onAnswer(value) });
       let node = made.element;
       if (parts.answer) { // UI SDK's own wrapper takes the place of the button's
@@ -38,7 +47,7 @@
         node.setAttribute("value", value);
         node.append(made.button);
       }
-      if (goes) made.button.dataset.main = "";
+      if (i === start) made.button.dataset.first = "";
       if (aside) made.button.classList.add("dlg-aside");
       return { ...made, node };
     });
@@ -61,7 +70,7 @@
     const dim = el("ui-alert-dialog-backdrop", "dlg-dim");
     dim.hidden = made.element.hidden = true;
     made.element.classList.add("dlg-over");
-    made.element.setAttribute("initial-focus", "[data-main]"); // so that Return gives the main answer
+    made.element.setAttribute("initial-focus", made.buttons.some(({ button }) => "first" in button.dataset) ? "[data-first]" : "content"); // "content" is the dialog itself
     root.append(dim, made.element);
     root.addEventListener("openchange", (event) => {
       if (event.target !== root) return;

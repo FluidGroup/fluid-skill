@@ -12,7 +12,7 @@ enum ActionMeaning {
   case confirm
   /// Leaves everything as it was. Escape does it too.
   case cancel
-  /// Removes something that does not come back. The label says what.
+  /// Removes something that does not come back. The label says what. In a dialog Return does not press it.
   case destructive
 
   var kind: ActionButtonKind {

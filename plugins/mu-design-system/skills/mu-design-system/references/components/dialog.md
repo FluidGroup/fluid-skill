@@ -76,6 +76,10 @@ Quit Loaf?
 
 A timer is still running.
 
+Delete this recipe?
+
+Your notes on it go too.
+
 ## What makes it work
 
 - **Answers have a meaning:** An answer is told to be confirm, cancel, destructive or secondary, and that it stands in a box. Its colour, its corners and the key on it follow from that.
@@ -83,6 +87,7 @@ A timer is still running.
 - **Not concentric, and that is right:** The buttons lie 24 pt in and the dialog's corner is 22 pt, so there is no shared centre. They take their own corner, by their height.
 - **One group, one shape:** All answers have the same shape. What tells them apart is kind: one filled, the rest soft.
 - **The aside stands apart:** An answer that changes the future, not only this moment, goes to the other side.
+- **Return never deletes:** The focus starts on the answer that says yes, so Return gives it. With a destructive answer it starts on the one that leaves everything as it was. Deleting takes a press, or Tab first.
 - **The keys are shown:** Escape and Return are on the buttons they press, only where there is a mouse, and so most likely a keyboard.
 - **No red:** tintColor marks the main answer. On iOS an answer with the destructive role is red by the system.
 
