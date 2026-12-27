@@ -72,7 +72,7 @@ Custom
 
 ## Code
 
-- iOS: SwiftUI: `assets/swift/ColorSwatches.swift`
+- iOS: `assets/ios/ColorSwatches.swift`
 - Web, in short: `assets/web/snippets/ColorSwatches.html`
 - Web, the component: `assets/web/entries/color-swatches/ColorSwatches.css`
 - Web, the component: `assets/web/entries/color-swatches/ColorSwatches.js`

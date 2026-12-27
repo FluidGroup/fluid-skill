@@ -70,7 +70,7 @@ Custom
 
 ## Code
 
-- iOS: SwiftUI: `assets/swift/FilterChips.swift`
+- iOS: `assets/ios/FilterChips.swift`
 - Web, in short: `assets/web/snippets/FilterChips.html`
 - Web, the component: `assets/web/entries/filter-chips/FilterChips.css`
 - Web, the component: `assets/web/entries/filter-chips/FilterChips.js`

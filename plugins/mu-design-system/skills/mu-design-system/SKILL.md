@@ -3,13 +3,13 @@ name: mu-design-system
 description: >-
   Build or review UI with MuDesignSystem: its colours with one tintColor, type, continuous and
   concentric corners, springs, meanings (primary, cancel, destructive, in a dialog), and its
-  components in SwiftUI, Compose and for the web, landing pages included. Use when the user names
-  MuDesignSystem or Mu's design system, when the project already uses its files (DS.Colors,
+  components for iOS (SwiftUI), Android (Compose) and the web, landing pages included. Use when the
+  user names MuDesignSystem or Mu's design system, when the project already uses its files (DS.Colors,
   ActionButtonKind, tokens.js with tintColor), or when a found UI should be brought to its look.
   Not for UI in general, or for a project with a design system of its own.
 metadata:
   source: https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa
-  page-version: "1798369931-3cce"
+  page-version: "1798370199-977a"
 ---
 
 # MuDesignSystem
@@ -149,9 +149,9 @@ told its role.
 "System" is the platform's own part with this system's values. For a landing page, read
 `references/landing-pages.md` first.
 
-## In a SwiftUI app
+## On iOS
 
-Copy what is needed from `assets/swift/`: `DS.swift` (values) always, `Semantics.swift` together
+Copy what is needed from `assets/ios/`: `DS.swift` (values) always, `Semantics.swift` together
 with `ActionButton.swift` for buttons that are told what they mean, then the parts used.
 
 ```swift
@@ -160,13 +160,13 @@ ActionButton("Cancel", .cancel, in: .box, action: close)
 ContentView().tintColor(.blue) // recolours everything emphasised inside
 ```
 
-The Swift files have not been compiled yet. Build them in the project first, fix what the compiler
+The iOS files have not been compiled yet. Build them in the project first, fix what the compiler
 reports, and say in the report what had to change, so that the page can be corrected.
 
-## In a Compose app
+## On Android
 
-`assets/compose/` holds the theme (`DesignSystem.kt`, on top of Material 3) and the button. It has
-not been compiled yet either. The other parts have no Compose version: their files say which
+`assets/android/` holds the theme (`DesignSystem.kt`, on top of Material 3) and the button. It has
+not been compiled yet either. The other parts have no Android version: their files say which
 Material 3 component to use, and that one takes its look from the theme.
 
 ## On the web

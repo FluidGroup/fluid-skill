@@ -10,7 +10,7 @@ One choice out of a few. A quiet highlight marks it, and every label keeps its c
 
 ## Properties
 
-| Property | Controls | What it decides | Values | Starts as | In SwiftUI |
+| Property | Controls | What it decides | Values | Starts as | On iOS |
 | --- | --- | --- | --- | --- | --- |
 | size | Look | Height and label | compact, regular, large | large | .controlSize |
 | equal | Look | Every choice as wide as the others | true, false | false | Always, by the system |
@@ -79,7 +79,7 @@ Custom
 
 ## Code
 
-- iOS: SwiftUI: `assets/swift/SegmentedControl.swift`
+- iOS: `assets/ios/SegmentedControl.swift`
 - Web, in short: `assets/web/snippets/SegmentedControl.html`
 - Web, the component: `assets/web/entries/segmented/SegmentedControl.css`
 - Web, the component: `assets/web/entries/segmented/SegmentedControl.js`

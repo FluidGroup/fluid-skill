@@ -2,7 +2,7 @@
 
 # Code block
 
-Code to take away: a line that says what it is, a button that copies all of it, and the code itself. The Swift versions on this page are shown in it.
+Code to take away: a line that says what it is, a button that copies all of it, and the code itself. The iOS, Android and web versions on this page are shown in it.
 
 - **Level:** Component
 - **Made of:** Button
@@ -70,7 +70,7 @@ Custom
 
 ## Code
 
-- iOS: SwiftUI: `assets/swift/CodeBlock.swift`
+- iOS: `assets/ios/CodeBlock.swift`
 - Web, in short: `assets/web/snippets/CodeBlock.html`
 - Web, the component: `assets/web/entries/code-block/CodeBlock.css`
 - Web, the component: `assets/web/entries/code-block/CodeBlock.js`

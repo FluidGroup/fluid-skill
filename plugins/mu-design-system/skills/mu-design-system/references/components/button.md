@@ -10,7 +10,7 @@ Three strengths, and one kind that lies above content, in two shapes. It can als
 
 ## Properties
 
-| Property | Controls | What it decides | Values | Starts as | In SwiftUI |
+| Property | Controls | What it decides | Values | Starts as | On iOS |
 | --- | --- | --- | --- | --- | --- |
 | kind | Look | How much it asks for attention | filled, soft, plain, floating | filled | .buttonStyle |
 | size | Look | Height, padding and label | compact, regular, large | large | .controlSize |
@@ -107,8 +107,8 @@ Custom
 
 ## Code
 
-- iOS: SwiftUI: `assets/swift/ActionButton.swift`
-- Android: Compose: `assets/compose/ActionButton.kt`
+- iOS: `assets/ios/ActionButton.swift`
+- Android: `assets/android/ActionButton.kt`
 - Web, in short: `assets/web/snippets/ActionButton.html`
 - Web, the component: `assets/web/entries/button/ActionButton.css`
 - Web, the component: `assets/web/entries/button/ActionButton.js`

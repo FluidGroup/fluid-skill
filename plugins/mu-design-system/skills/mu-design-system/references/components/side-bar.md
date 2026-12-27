@@ -68,7 +68,7 @@ Custom
 
 ## Code
 
-- iOS: SwiftUI: `assets/swift/SideBar.swift`
+- iOS: `assets/ios/SideBar.swift`
 - Web, in short: `assets/web/snippets/SideBar.html`
 - Web, the component: `assets/web/entries/side-bar/SideBar.css`
 - Web, the component: `assets/web/entries/side-bar/SideBar.js`

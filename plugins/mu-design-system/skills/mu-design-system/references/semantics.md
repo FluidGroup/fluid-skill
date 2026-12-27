@@ -141,5 +141,5 @@ ActionButton.create({ ...Semantics.button("cancel", "box"), label: "Cancel" });
 
 ## Code
 
-- SwiftUI: `assets/swift/Semantics.swift`
+- iOS: `assets/ios/Semantics.swift`
 - Web: `assets/web/semantics.js`

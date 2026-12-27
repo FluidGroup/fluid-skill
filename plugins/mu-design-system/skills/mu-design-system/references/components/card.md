@@ -74,7 +74,7 @@ Custom
 
 ## Code
 
-- iOS: SwiftUI: `assets/swift/Card.swift`
+- iOS: `assets/ios/Card.swift`
 - Web, in short: `assets/web/snippets/Card.html`
 - Web, the component: `assets/web/entries/card/Card.css`
 - Web, the component: `assets/web/entries/card/Card.js`

@@ -63,7 +63,7 @@ The page follows your device. These stand in for its settings, so you can see wh
 | More contrast | Secondary text reaches 7 to 1, lines and outlines 3 to 1, and the text on a tint takes black or white by ratio alone, at least 4.5 to 1. |
 | Normal contrast | Text on the neutral colours has at least 4.5 to 1. Large text around a highlight has at least 3 to 1. White on a mid-bright tint can be lower, down to 3 to 1 with the tints offered here, because white is seen better there than black. |
 
-## iOS, Android and web
+## iOS, Android and Web
 
 It should be recognised anywhere and still feel at home where it runs.
 
@@ -82,7 +82,7 @@ System parts keep the system's motion. Ours use the same springs everywhere: qui
 | Follows the platform | iOS | Android | Web |
 | --- | --- | --- | --- |
 | Goes by | Human Interface Guidelines | Material 3 | WCAG 2.2, and the browser's settings |
-| Components | SwiftUI's own first | Material 3's own first | Ours, on UI SDK |
+| Components | The system's own first | Material 3's own first | Ours, on UI SDK |
 | Text size | The system's text styles, through Dynamic Type | sp, from Material's type scale. Android enlarges up to 200%, large text less than small | rem, from the browser's own size. text-scale brings in the size set on the phone; Safari on iPhone gets it from the system's body style |
 | Reading text | 17 pt, body | 16 sp, bodyLarge | 16 px |
 | Heights | The system's control sizes. Ours grow with the text, through ScaledMetric | Material's. Ours grow with the text | Grow with the text |
@@ -105,7 +105,7 @@ One variable holds the colour that marks what matters. Change it and the colours
 - **rim**: --rim. The lit rim of what floats
 - **edge**: --edge. The hairline around what floats
 
-Text, surfaces, dividers and focus rings stay as they are. Set `--tint-color` on the web, or `.tintColor(_:)` in Swift, on the whole page or on any part of it.
+Text, surfaces, dividers and focus rings stay as they are. Set `--tint-color` on the web, or `.tintColor(_:)` on iOS, on the whole page or on any part of it.
 
 ## Colour
 
@@ -141,7 +141,7 @@ To make words stand out inside a large text, leave them as they are and let the 
 3. **One highlight** in a text, a whole phrase or sentence. Read alone, it still makes sense.
 4. **24 pt and up**. recede has at least 3 to 1, which is enough only for large text. Smaller text uses soft.
 5. **More contrast** brings recede up to at least 4.5 to 1.
-6. **In an app**, the system's own pair: .primary and .secondary in SwiftUI, onSurface and onSurfaceVariant in Material 3.
+6. **In an app**, the system's own pair: .primary and .secondary on iOS, onSurface and onSurfaceVariant on Android.
 
 ## Shapes
 
@@ -205,6 +205,6 @@ Press one to see its spring.
 
 ## Code
 
-- SwiftUI: `assets/swift/DS.swift`
-- Compose: `assets/compose/DesignSystem.kt`
+- iOS: `assets/ios/DS.swift`
+- Android: `assets/android/DesignSystem.kt`
 - Web, writes the CSS variables: `assets/web/tokens.js`

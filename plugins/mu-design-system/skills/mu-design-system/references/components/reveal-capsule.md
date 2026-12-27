@@ -95,7 +95,7 @@ Custom
 
 ## Code
 
-- iOS: SwiftUI: `assets/swift/RevealCapsule.swift`
+- iOS: `assets/ios/RevealCapsule.swift`
 - Web, in short: `assets/web/snippets/RevealCapsule.html`
 - Web, the component: `assets/web/entries/reveal-capsule/RevealCapsule.css`
 - Web, the component: `assets/web/entries/reveal-capsule/RevealCapsule.js`

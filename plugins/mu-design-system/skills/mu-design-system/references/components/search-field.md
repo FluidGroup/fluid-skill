@@ -10,7 +10,7 @@ Finds as you type, with no button to press. The field in the bar is the same com
 
 ## Properties
 
-| Property | Controls | What it decides | Values | Starts as | In SwiftUI |
+| Property | Controls | What it decides | Values | Starts as | On iOS |
 | --- | --- | --- | --- | --- | --- |
 | size | Look | Height and side padding | regular, large | large | Set by the system |
 | disabled | State | Cannot be typed in | true, false | false | .disabled |
@@ -77,7 +77,7 @@ Custom
 
 ## Code
 
-- iOS: SwiftUI: `assets/swift/SearchField.swift`
+- iOS: `assets/ios/SearchField.swift`
 - Web, in short: `assets/web/snippets/SearchField.html`
 - Web, the component: `assets/web/entries/search-field/SearchField.css`
 - Web, the component: `assets/web/entries/search-field/SearchField.js`

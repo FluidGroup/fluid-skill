@@ -67,7 +67,7 @@ Custom
 
 ## Code
 
-- iOS: SwiftUI: `assets/swift/DataTable.swift`
+- iOS: `assets/ios/DataTable.swift`
 - Web, in short: `assets/web/snippets/DataTable.html`
 - Web, the component: `assets/web/entries/table/DataTable.css`
 - Web, the component: `assets/web/entries/table/DataTable.js`

@@ -21,7 +21,7 @@ A second plugin holds a design system, installed on its own:
 
 | Skill | When to use it |
 | --- | --- |
-| [mu-design-system](plugins/mu-design-system/skills/mu-design-system/SKILL.md) | Build UI with MuDesignSystem: values, meanings and components for SwiftUI, Compose and the web. |
+| [mu-design-system](plugins/mu-design-system/skills/mu-design-system/SKILL.md) | Build UI with MuDesignSystem: values, meanings and components for iOS, Android and the web. |
 
 It is generated from the [MuDesignSystem page](https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa).
 Corrections go to the page, not to `plugins/mu-design-system`.

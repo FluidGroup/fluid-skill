@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Code to take away, with a button that copies all of it:
 ///
-///     CodeBlock("In SwiftUI", code: source)
+///     CodeBlock("On iOS", code: source)
 ///
 /// iOS has no code block, so the surface is ours; the button, the scrolling and the selection are the system's.
 /// Uses the values in DS (foundations page). Not compiled yet. Needs iOS 17 or macOS 14.
@@ -69,7 +69,7 @@ struct CodeBlock: View {
 }
 
 #Preview {
-  CodeBlock("In SwiftUI", code: "Button(\"Save\", action: save)\n  .actionButton()")
+  CodeBlock("On iOS", code: "Button(\"Save\", action: save)\n  .actionButton()")
     .frame(width: 344)
     .padding(40)
     .background(DS.Colors.ground)

@@ -102,7 +102,7 @@ A timer is still running.
 
 ## Code
 
-- iOS: SwiftUI: `assets/swift/Dialog.swift`
+- iOS: `assets/ios/Dialog.swift`
 - Web, in short: `assets/web/snippets/Dialog.html`
 - Web, the component: `assets/web/entries/dialog/Dialog.css`
 - Web, the component: `assets/web/entries/dialog/Dialog.js`

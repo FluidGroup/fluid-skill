@@ -45,7 +45,7 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /*
- * The catalogue's values for Compose. Generated from tokens.js; change them there. Not compiled yet.
+ * The catalogue's values for Android. Generated from tokens.js; change them there. Not compiled yet.
  *
  * What is this system's own: the colours, the tint, continuous corners, the springs.
  * What is Material's: type sizes in sp, room to press, roles for its own components, the ripple.

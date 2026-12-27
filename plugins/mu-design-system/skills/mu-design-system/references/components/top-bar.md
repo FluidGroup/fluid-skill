@@ -76,7 +76,7 @@ Custom
 
 ## Code
 
-- iOS: SwiftUI: `assets/swift/TopBar.swift`
+- iOS: `assets/ios/TopBar.swift`
 - Web, in short: `assets/web/snippets/TopBar.html`
 - Web, the component: `assets/web/entries/top-bar/TopBar.css`
 - Web, the component: `assets/web/entries/top-bar/TopBar.js`
