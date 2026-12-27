@@ -117,6 +117,8 @@ extension DS {
     static let containerInner = Colors.fill
     /// Can be pressed, chosen or typed in.
     static let control = Colors.fill
+    /// The one chosen among its neighbours. Quiet: words and icons on it keep their colour.
+    static let selection = Colors.lift
     /// Two things, not one.
     static let separator = Colors.line
     /// What an emphasised figure is measured against.

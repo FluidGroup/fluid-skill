@@ -16,9 +16,9 @@ This system is for mobile apps first. An app is built from the system's own comp
 | – | iOS | Android | Web |
 | --- | --- | --- | --- |
 | Search field | System: .searchable | System: SearchBar | Ours, on UI SDK's Input |
-| Filter chip | System: Toggle | System: FilterChip | Ours, on UI SDK's Toggle |
 | Segmented control | System: Picker | System: Connected button group | Ours, on UI SDK's Segmented control |
 | Button | System: Button | System: Button, FilledTonalButton, TextButton | Ours, on UI SDK's Button |
+| Filter chips | System: Toggle, and ours | System: FilterChip | Ours, on UI SDK's Toggle |
 | Colour swatches | System: ColorPicker, and ours | Ours | Ours, on UI SDK's Radio group |
 | Top bar | System: TabView, NavigationStack | System: TopAppBar, NavigationBar | Ours, on native links |
 | Sidebar | System: NavigationSplitView | System: NavigationRail, navigation drawer | Ours, on native links |
@@ -114,6 +114,7 @@ Light on the left, dark on the right.
 - **ground**: #f4f4f3 / #111110. The page behind everything
 - **surface**: #ffffff / #232322. Cards, code
 - **fill**: #e8e8e6 / #30302e. Things to press or choose
+- **lift**: #ffffff / #474744. The chosen one among things on fill
 - **line**: #e0e0dd / #353533. Dividers
 - **ink**: #141413 / #f2f2f0. Text, icons, focus rings
 - **soft**: #666663 / #a3a39f. Secondary text

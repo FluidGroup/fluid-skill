@@ -27,6 +27,7 @@
     ground: ["#f4f4f3", "#111110", "The page behind everything"],
     surface: ["#ffffff", "#232322", "Cards, code"],
     fill: ["#e8e8e6", "#30302e", "Things to press or choose"],
+    lift: ["#ffffff", "#474744", "The chosen one among things on fill"],
     line: ["#e0e0dd", "#353533", "Dividers"],
     ink: ["#141413", "#f2f2f0", "Text, icons, focus rings"],
     soft: ["#666663", "#a3a39f", "Secondary text"],

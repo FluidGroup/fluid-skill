@@ -52,14 +52,14 @@ import kotlin.math.sqrt
  */
 
 @Immutable
-class Palette(val ground: Color, val surface: Color, val fill: Color, val line: Color, val ink: Color, val soft: Color, val recede: Color, val onFloat: Color)
+class Palette(val ground: Color, val surface: Color, val fill: Color, val lift: Color, val line: Color, val ink: Color, val soft: Color, val recede: Color, val onFloat: Color)
 
-private val Light = Palette(ground = Color(0xFFF4F4F3), surface = Color(0xFFFFFFFF), fill = Color(0xFFE8E8E6), line = Color(0xFFE0E0DD), ink = Color(0xFF141413), soft = Color(0xFF666663), recede = Color(0xFF868682), onFloat = Color(0xFFFFFFFF))
-private val Dark = Palette(ground = Color(0xFF111110), surface = Color(0xFF232322), fill = Color(0xFF30302E), line = Color(0xFF353533), ink = Color(0xFFF2F2F0), soft = Color(0xFFA3A39F), recede = Color(0xFF7C7C78), onFloat = Color(0xFFFFFFFF))
+private val Light = Palette(ground = Color(0xFFF4F4F3), surface = Color(0xFFFFFFFF), fill = Color(0xFFE8E8E6), lift = Color(0xFFFFFFFF), line = Color(0xFFE0E0DD), ink = Color(0xFF141413), soft = Color(0xFF666663), recede = Color(0xFF868682), onFloat = Color(0xFFFFFFFF))
+private val Dark = Palette(ground = Color(0xFF111110), surface = Color(0xFF232322), fill = Color(0xFF30302E), lift = Color(0xFF474744), line = Color(0xFF353533), ink = Color(0xFFF2F2F0), soft = Color(0xFFA3A39F), recede = Color(0xFF7C7C78), onFloat = Color(0xFFFFFFFF))
 
 // With more contrast asked for in the system's settings.
-private val LightRaised = Palette(ground = Color(0xFFF4F4F3), surface = Color(0xFFFFFFFF), fill = Color(0xFFE8E8E6), line = Color(0xFF767673), ink = Color(0xFF141413), soft = Color(0xFF3F3F3C), recede = Color(0xFF666663), onFloat = Color(0xFFFFFFFF))
-private val DarkRaised = Palette(ground = Color(0xFF111110), surface = Color(0xFF232322), fill = Color(0xFF30302E), line = Color(0xFF9A9A96), ink = Color(0xFFF2F2F0), soft = Color(0xFFD2D2CE), recede = Color(0xFFA3A39F), onFloat = Color(0xFFFFFFFF))
+private val LightRaised = Palette(ground = Color(0xFFF4F4F3), surface = Color(0xFFFFFFFF), fill = Color(0xFFE8E8E6), lift = Color(0xFFFFFFFF), line = Color(0xFF767673), ink = Color(0xFF141413), soft = Color(0xFF3F3F3C), recede = Color(0xFF666663), onFloat = Color(0xFFFFFFFF))
+private val DarkRaised = Palette(ground = Color(0xFF111110), surface = Color(0xFF232322), fill = Color(0xFF30302E), lift = Color(0xFF474744), line = Color(0xFF9A9A96), ink = Color(0xFFF2F2F0), soft = Color(0xFFD2D2CE), recede = Color(0xFFA3A39F), onFloat = Color(0xFFFFFFFF))
 
 /** The tint and the colours worked out from it, so that any tint stays readable. */
 @Immutable

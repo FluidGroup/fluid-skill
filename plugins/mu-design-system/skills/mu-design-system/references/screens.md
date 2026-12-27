@@ -11,7 +11,7 @@ One product has several of these. Decide for each screen, not for the whole app.
 | They came to | Such as | What leads | Parts to start from |
 | --- | --- | --- | --- |
 | Decide | A landing page, a price, an invitation | One claim after another, each with something that proves it | The page parts, in the order of Landing pages |
-| Work | A dashboard, a list, a form, settings | The thing to be done, with its figures and controls next to it | Table, Segmented control, Filter chip, Search field, Dialog |
+| Work | A dashboard, a list, a form, settings | The thing to be done, with its figures and controls next to it | Table, Segmented control, Filter chips, Search field, Dialog |
 | Read | Documentation, an article, help | The text, in the order it is understood | Sidebar, Table, Code block |
 | Look | A gallery, photos, a player | The thing itself. Controls step back until they are needed | Card, Button in the place over |
 
@@ -22,7 +22,7 @@ Start from the situation. When nothing fits, use nothing, or the system's own pa
 | Situation | Part | Not when |
 | --- | --- | --- |
 | One of two to four views or settings that never change | Segmented control | More, longer or changing names: chips, or the system's menu |
-| Narrow a list to one kind, with how many there are | Filter chip | Several kinds at once: the system's menu. No part of ours does that yet |
+| Narrow a list to one kind, with how many there are | Filter chips | Several kinds at once: the system's menu. No part of ours does that yet |
 | Find something by its name | Search field | Fewer than about ten things, all in sight: nothing |
 | A question that must be answered before anything goes on | Dialog | It can be undone: do it, and offer to undo it |
 | Compare several things by the same facts | Table | One fact each: a list |

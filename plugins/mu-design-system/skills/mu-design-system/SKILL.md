@@ -9,7 +9,7 @@ description: >-
   Not for UI in general, or for a project with a design system of its own.
 metadata:
   source: https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa
-  page-version: "1798367587-628d"
+  page-version: "1798369218-7cc5"
 ---
 
 # MuDesignSystem
@@ -125,9 +125,9 @@ told its role.
 | Part | Level | iOS | Android | Web | File |
 | --- | --- | --- | --- | --- | --- |
 | Search field | Primitive | System: .searchable | System: SearchBar | Custom: UI SDK's Input | `search-field` |
-| Filter chip | Primitive | System: Toggle | System: FilterChip | Custom: UI SDK's Toggle | `filter-chip` |
 | Segmented control | Primitive | System: Picker | System: Connected button group | Custom: UI SDK's Segmented control | `segmented` |
 | Button | Primitive | System: Button | System: Button, FilledTonalButton, TextButton | Custom: UI SDK's Button | `button` |
+| Filter chips | Component | System + custom: Toggle | System: FilterChip | Custom: UI SDK's Toggle | `filter-chips` |
 | Colour swatches | Component | System + custom: ColorPicker | Custom | Custom: UI SDK's Radio group | `color-swatches` |
 | Top bar | Component | System: TabView, NavigationStack | System: TopAppBar, NavigationBar | Custom: native links | `top-bar` |
 | Sidebar | Component | System: NavigationSplitView | System: NavigationRail, navigation drawer | Custom: native links | `side-bar` |

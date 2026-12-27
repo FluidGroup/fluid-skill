@@ -1,8 +1,8 @@
 // One choice out of a few, side by side. Needs tokens.js and DesignPlayground.js.
-// The marker carries its own copy of the labels, held still against the row, so a label changes
-// colour exactly where the marker's edge crosses it. Press a choice, drag the marker, or use the arrow keys.
+// The marker is a quiet highlight behind the labels, so no label changes colour. A line stands between two
+// choices and fades while the marker is next to it. Press a choice, drag the marker, or use the arrow keys.
 // Behaviour: <ui-segmented-control> of UI SDK holds the value, the focus and the keys. The marker is ours,
-// in place of its indicator, because it is dragged and carries the labels.
+// in place of its indicator, because it is dragged and the lines answer to it.
 (function (root, factory) {
   const node = typeof module === "object";
   const make = factory(node ? require("../../DesignPlayground.js") : root.DesignPlayground, node ? require("../../tokens.js") : root.Tokens);
@@ -11,7 +11,7 @@
 })(typeof self === "undefined" ? this : self, function (kit, Tokens) {
   "use strict";
 
-  const kinds = ["filled", "soft"];
+  const CLEAR = 12; // points between the marker and a line that is fully there
   const { motion } = Tokens;
   const px = (value) => `${Math.round(value * 1000) / 1000}px`;
 
@@ -30,10 +30,14 @@
     return middle.length - 1;
   }
 
+  /** How much of the line at `x` shows, 0 to 1: nothing under the marker or right beside it. */
+  function lineAt(marker, x) {
+    return Math.min(1, Math.max(0, marker.x - x, x - marker.x - marker.width) / CLEAR);
+  }
+
   const properties = (() => {
     const { define, choice, flag, text, list, event, other } = typeof Properties === "undefined" ? require("../../properties.js") : Properties;
     return define("SegmentedControl", {
-      kind: choice(kinds, "filled", "How much it asks for attention"),
       size: choice(["compact", "regular", "large"], "large", "Height and label"),
       equal: flag("Every choice as wide as the others", "look"),
       disabled: flag("Cannot be pressed"),
@@ -49,20 +53,19 @@
    * choice the same width. `still` is an index, 0.5 for halfway, drawn with no interaction.
    */
   function create(given) {
-    const { label, options, value = given.options[0][1], kind, size, equal, disabled, onChange, speed, still } = properties.read(given);
+    const { label, options, value = given.options[0][1], size, equal, disabled, onChange, speed, still } = properties.read(given);
     const element = document.createElement(still === null ? "ui-segmented-control" : "div");
     const make = (tag, className, parent) => { const node = document.createElement(tag); node.className = className; parent.append(node); return node; };
     make("i", "seg-track", element).dataset.corner = "capsule";
+    const marker = make("span", "seg-marker", element); // before the choices, so that it lies behind them
+    marker.setAttribute("aria-hidden", "true");
+    const lines = options.slice(1).map(() => make("i", "seg-line", element));
     const cells = options.map(([text], i) => {
       const cell = make(still === null ? "ui-segmented-control-item" : "span", "seg-cell", element);
       if (still === null) cell.setAttribute("value", String(i));
       cell.textContent = text;
       return cell;
     });
-    const marker = make("span", "seg-marker", element);
-    marker.setAttribute("aria-hidden", "true");
-    const copy = make("span", "seg-copy", marker);
-    for (const [text] of options) make("span", "seg-cell", copy).textContent = text;
 
     let index = Math.max(0, options.findIndex(([, own]) => own === value));
     let off = disabled;
@@ -76,7 +79,7 @@
       const { x, width } = spot.value;
       marker.style.width = px(width);
       marker.style.transform = `translateX(${px(x)}) scale(${(1 - 0.04 * press.value.amount).toFixed(4)})`;
-      copy.style.transform = `translateX(${px(-x)})`;
+      lines.forEach((line, i) => line.style.setProperty("--shown", lineAt(spot.value, places[i + 1].x).toFixed(3)));
       kit.setCorners(marker, width, marker.offsetHeight, Infinity);
     }
     const loop = kit.createLoop((dt) => {
@@ -158,11 +161,11 @@
     function measure() {
       if (!element.offsetWidth) return;
       places = cells.map((cell) => ({ x: cell.offsetLeft, width: cell.offsetWidth }));
-      copy.style.width = `${element.offsetWidth}px`;
+      lines.forEach((line, i) => { line.style.left = px(places[i + 1].x); });
       if (!spot.held) spot.jump(markerAt(places, still ?? index));
       draw();
     }
-    const setSize = (next) => { element.className = `segmented ${kind} ${next}${equal ? " equal" : ""}`; measure(); };
+    const setSize = (next) => { element.className = `segmented ${next}${equal ? " equal" : ""}`; measure(); };
     const setDisabled = (next) => { off = next; element.toggleAttribute(still === null ? "disabled" : "data-disabled", next); };
     setSize(size);
     setDisabled(disabled);
@@ -174,5 +177,5 @@
     return { element, measure, setSize, setDisabled, select: (next) => choose(options.findIndex(([, own]) => own === next), { tell: false }), get value() { return options[index][1]; }, get marker() { return { ...spot.value }; } };
   }
 
-  return { create, markerAt, indexAt, kinds, properties };
+  return { create, markerAt, indexAt, lineAt, properties };
 });

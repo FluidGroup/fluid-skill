@@ -7,6 +7,10 @@ import SwiftUI
 ///     Button("Add", systemImage: "plus", action: add).actionButton(.floating)
 ///     Button("Quit", action: quit).actionButton(size: .regular, shape: .roundedRectangle)
 ///
+/// One that stays on is the system's toggle, in its button style:
+///
+///     Toggle("Motion", isOn: $motion).toggleStyle(.button).buttonBorderShape(.capsule)
+///
 /// Nothing is drawn here. Shape, press, hover, focus and Dynamic Type are the system's, so its next look
 /// arrives by itself. What is set is the tint, and a label that can be read on it.
 /// Colour comes from `.tintColor(_:)`, set on the button or anywhere above it.

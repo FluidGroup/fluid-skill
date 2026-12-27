@@ -49,12 +49,11 @@ Where it stands. The place decides size and shape, and has the last word over th
 - **box**: size: regular, shape: rounded. Among other things in a box with corners of its own: a dialog, a form
 - **over**: kind: floating, size: compact, shape: capsule. Above content that moves under it
 
-## Choices and chips
+## Choices
 
-- **view**: Segmented control, kind: filled. Changes what the screen shows
-- **setting**: Segmented control, kind: soft. Changes how it is shown. Can stand in a row with others
-- **filter**: Filter chip, size: large, chosen: false. Narrows down what is listed, on or off
-- **tag**: Filter chip, size: regular, chosen: null. Says what something is, and leads to the rest of its kind
+- **view**: Segmented control. Changes what the screen shows
+- **setting**: Segmented control. Changes how it is shown. Can stand in a row with others
+- **filter**: Filter chips. Narrows down what is listed, to one kind at a time
 
 ## Colours by meaning
 
@@ -67,10 +66,11 @@ A colour is named for what it says, never for how it looks. Components use these
 - **container**: surface. Holds things that belong together
 - **container-inner**: fill. A container inside a container
 - **control**: fill. Can be pressed, chosen or typed in
+- **selection**: lift. The one chosen among its neighbours. Quiet: words and icons on it keep their colour
 - **separator**: line. Two things, not one
 - **comparison**: line. What an emphasised figure is measured against
 - **focus**: ink. The keyboard is here
-- **emphasis**: tintColor. This is the one: the main action, what is chosen, the figure that counts
+- **emphasis**: tintColor. This is the one: the main action, a filter that is on, the figure that counts
 - **on-emphasis**: on-tint-color. Words and icons on emphasis
 - **emphasis-soft**: tint-fill. Emphasis that can stand beside others: another action, the place you are in
 - **emphasis-text**: tint-ink. Emphasised words, on their own or on emphasis-soft
@@ -90,6 +90,7 @@ A colour is named for what it says, never for how it looks. Components use these
 | container | --color-container | surface | surfaceContainer |
 | container-inner | --color-container-inner | fill | surfaceContainerHigh |
 | control | --color-control | fill | surfaceVariant |
+| selection | --color-selection | lift | surfaceBright |
 | separator | --color-separator | line | outlineVariant |
 | comparison | --color-comparison | line | outlineVariant |
 | focus | --color-focus | ink | Set by the system |
@@ -111,9 +112,9 @@ Every property of every component, from the components themselves. The page of e
 | Component | Look | State | Content |
 | --- | --- | --- | --- |
 | Search field | size | disabled | value, placeholder, label, id |
-| Filter chip | size | chosen, disabled | label, count |
-| Segmented control | kind, size, equal | disabled, value | options, label |
-| Button | kind, size, shape, iconOnly, key | disabled | label, icon, href |
+| Segmented control | size, equal | disabled, value | options, label |
+| Button | kind, size, shape, iconOnly, key | chosen, disabled | label, icon, count, href |
+| Filter chips | size | disabled, value | options, label |
 | Colour swatches | custom | value | options, label |
 | Top bar | – | current | label, home, name, links, leading, search, trailing |
 | Sidebar | – | current | label, groups |

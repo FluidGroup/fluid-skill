@@ -34,15 +34,13 @@
     over: { use: "Above content that moves under it", set: { kind: "floating", size: "compact", shape: "capsule" }, ios: ".glassProminent" },
   };
 
-  // MARK: Choices and chips
+  // MARK: Choices
 
+  // `part` is the component that shows it. The place decides its size.
   const choices = {
-    view: { use: "Changes what the screen shows", set: { kind: "filled" }, ios: "Picker, .segmented" },
-    setting: { use: "Changes how it is shown. Can stand in a row with others", set: { kind: "soft" }, ios: "Picker, .segmented" },
-  };
-  const chips = {
-    filter: { use: "Narrows down what is listed, on or off", set: { size: "large", chosen: false }, ios: "Toggle, .button" },
-    tag: { use: "Says what something is, and leads to the rest of its kind", set: { size: "regular", chosen: null }, ios: "Button, .bordered" },
+    view: { use: "Changes what the screen shows", part: "SegmentedControl", set: {}, ios: "Picker, .segmented" },
+    setting: { use: "Changes how it is shown. Can stand in a row with others", part: "SegmentedControl", set: {}, ios: "Picker, .segmented" },
+    filter: { use: "Narrows down what is listed, to one kind at a time", part: "FilterChips", set: {}, ios: "Toggle, .button" },
   };
 
   // MARK: Colours
@@ -57,10 +55,11 @@
     container: ["surface", "Holds things that belong together", "surfaceContainer"],
     "container-inner": ["fill", "A container inside a container", "surfaceContainerHigh"],
     control: ["fill", "Can be pressed, chosen or typed in", "surfaceVariant"],
+    selection: ["lift", "The one chosen among its neighbours. Quiet: words and icons on it keep their colour", "surfaceBright"],
     separator: ["line", "Two things, not one", "outlineVariant"],
     comparison: ["line", "What an emphasised figure is measured against", "outlineVariant"],
     focus: ["ink", "The keyboard is here", "Set by the system"],
-    emphasis: ["tint-color", "This is the one: the main action, what is chosen, the figure that counts", "primary"],
+    emphasis: ["tint-color", "This is the one: the main action, a filter that is on, the figure that counts", "primary"],
     "on-emphasis": ["on-tint-color", "Words and icons on emphasis", "onPrimary"],
     "emphasis-soft": ["tint-fill", "Emphasis that can stand beside others: another action, the place you are in", "secondaryContainer"],
     "emphasis-text": ["tint-ink", "Emphasised words, on their own or on emphasis-soft", "onSecondaryContainer"],
@@ -80,10 +79,8 @@
   };
   /** The properties of an ActionButton with this meaning, in this place. Spread them first, then add the label. */
   const button = (meaning = "primary", place = "page") => ({ ...look("action", actions, meaning), ...look("place", places, place) });
-  /** The same for a SegmentedControl. */
+  /** The same for a SegmentedControl, or for FilterChips. */
   const choice = (meaning = "view", place = "page") => ({ ...look("choice", choices, meaning), size: look("place", places, place).size });
-  /** And for a FilterChip. */
-  const chip = (meaning = "filter") => ({ ...look("chip", chips, meaning) });
 
   function css() {
     const line = ([name, [value]]) => `--color-${name}: var(--${value});`;
@@ -179,5 +176,5 @@ ${neutral.map(([name, [value, use]]) => `    /// ${use}.\n    static let ${camel
 `;
   }
 
-  return { actions, places, choices, chips, colors, button, choice, chip, css, swift };
+  return { actions, places, choices, colors, button, choice, css, swift };
 });

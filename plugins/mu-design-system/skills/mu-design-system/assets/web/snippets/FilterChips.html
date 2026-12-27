@@ -1,0 +1,24 @@
+<!-- import "@ui-sdk/web/toggle" -->
+<div class="fchips" role="group" aria-label="Filters">
+  <ui-toggle default-pressed>
+    <button class="action filled large stays"><span data-corner="capsule"><span>All</span><small>12</small></span></button>
+  </ui-toggle>
+  <ui-toggle>
+    <button class="action unchosen large stays"><span data-corner="capsule"><span>Motion</span><small>5</small></span></button>
+  </ui-toggle>
+</div>
+
+<script type="module">
+  // The chips are the button of this system, with its styles. What is added: only one is on.
+  const chips = [...document.querySelectorAll(".fchips ui-toggle")];
+  const turn = (chip, on) => {
+    chip.pressed = on;
+    chip.firstElementChild.classList.toggle("filled", on);
+    chip.firstElementChild.classList.toggle("unchosen", !on);
+  };
+  for (const chip of chips) chip.addEventListener("pressedchange", (event) => {
+    if (!event.detail.value) return event.preventDefault(); // the one that is on stays on
+    for (const each of chips) turn(each, each === chip);
+    filter(chip.textContent);
+  });
+</script>

@@ -9,6 +9,7 @@ enum DS {
     static let ground = Color(light: 0xF4F4F3, dark: 0x111110)
     static let surface = Color(light: 0xFFFFFF, dark: 0x232322)
     static let fill = Color(light: 0xE8E8E6, dark: 0x30302E)
+    static let lift = Color(light: 0xFFFFFF, dark: 0x474744)
     static let line = Color(light: 0xE0E0DD, dark: 0x353533, moreLight: 0x767673, moreDark: 0x9A9A96)
     static let ink = Color(light: 0x141413, dark: 0xF2F2F0)
     static let soft = Color(light: 0x666663, dark: 0xA3A39F, moreLight: 0x3F3F3C, moreDark: 0xD2D2CE)

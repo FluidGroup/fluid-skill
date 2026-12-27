@@ -35,6 +35,7 @@ enum class ActionButtonShape { Capsule, Rounded }
  *     ActionButton("Draft", onClick = ::keep, kind = ActionButtonKind.Soft)
  *     ActionButton("Quit", onClick = ::quit, shape = ActionButtonShape.Rounded)
  *
+ * One that stays on is Material's own ToggleButton, used as it is.
  * Nothing is drawn here. Both shapes, heights, ripple, type and the TalkBack role are Material's. The colours
  * reach it through the theme: [MuTheme] fills Material's colour roles from the tint.
  * Material has no disabled state for a floating button; leave it out of the screen instead.

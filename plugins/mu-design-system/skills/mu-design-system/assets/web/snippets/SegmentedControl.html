@@ -1,11 +1,14 @@
 <!-- import "@ui-sdk/web/segmented-control" -->
-<ui-segmented-control class="segmented filled large" aria-label="Span" default-value="day">
+<ui-segmented-control class="segmented large" aria-label="Span" default-value="day">
   <i class="seg-track" data-corner="capsule"></i>
+  <!-- Ours, in place of ui-segmented-control-indicator, because it is dragged. It lies behind the labels. -->
+  <span class="seg-marker" aria-hidden="true"></span>
+  <!-- One between each two choices. --shown is 0 beside the marker and 1 from 12 points away. -->
+  <i class="seg-line"></i>
+  <i class="seg-line"></i>
   <ui-segmented-control-item class="seg-cell" value="day">Day</ui-segmented-control-item>
   <ui-segmented-control-item class="seg-cell" value="week">Week</ui-segmented-control-item>
   <ui-segmented-control-item class="seg-cell" value="month">Month</ui-segmented-control-item>
-  <!-- Ours, in place of ui-segmented-control-indicator: it is dragged, and carries a copy of the labels. -->
-  <span class="seg-marker" aria-hidden="true"></span>
 </ui-segmented-control>
 
 <script type="module">
