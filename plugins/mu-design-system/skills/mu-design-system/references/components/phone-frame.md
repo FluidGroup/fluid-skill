@@ -59,6 +59,7 @@ Custom
 
 ## Code
 
-- Web, in short: `assets/web/snippets/PhoneFrame.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/PhoneFrame.html`
 - Web, the component: `assets/web/entries/phone-frame/PhoneFrame.css`
 - Web, the component: `assets/web/entries/phone-frame/PhoneFrame.js`
+- On the web it also needs the files every page needs, listed in `SKILL.md`

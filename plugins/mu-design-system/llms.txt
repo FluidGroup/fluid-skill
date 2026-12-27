@@ -8,7 +8,9 @@
 - What follows is the whole procedure. It is enough to start: the order of work, the meanings, the
   rules and the list of parts are here.
 - Open further files only when the task calls for them: `references/foundations.md` for values, the
-  file of each part you use, and the code for the platform you build for. Every address is at the end.
+  file of each part you use, and the code for the platform you build for. The addresses are at the
+  end; those of the web code are in a list of their own, with what each part needs:
+  https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/llms-web.txt
 - A path such as `references/...` or `assets/...`, here or in any of the files, starts at
   https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/
 - **Get the text itself, not a summary.** Values and code have to be exact. If your tool for web
@@ -175,13 +177,28 @@ Material 3 component to use, and that one takes its look from the theme.
 ## On the web
 
 `assets/web/` is the code the page itself runs: classic scripts, no build step. `example.html`
-loads all of it in the right order. Behaviour comes from Vercel's UI SDK (beta, bundled in
+loads all of it in the right order. For one screen take less: the files every page needs, in this
+order,
+
+1. [assets/web/tokens.js](https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/tokens.js)
+2. [assets/web/semantics.js](https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/semantics.js)
+3. [assets/web/properties.js](https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/properties.js)
+4. [assets/web/vendor/ui-sdk.js](https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/vendor/ui-sdk.js)
+5. [assets/web/DesignPlayground.js](https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/DesignPlayground.js)
+6. [assets/web/page-motion.js](https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/page-motion.js)
+
+then the style sheet and the script of each part, after those of the parts it is made of. The file of
+the part says which. Behaviour comes from Vercel's UI SDK (beta, bundled in
 `vendor/` with its licence), the look from here.
 
 ```js
 ActionButton.create({ ...Semantics.button("cancel", "box"), label: "Cancel" }).element;
 DesignPlayground.continuousCorners(document.body); // once the parts are in the document
 ```
+
+`page-motion.js` belongs to the first group because it sets the springs as CSS curves. Without it
+everything still works, but moves with a plain curve. The files in `assets/web/snippets/` show the
+markup underneath in short, for a project that cannot use the components; in all others call the component.
 
 Every component refuses a property it does not know, so an error in the console names the mistake.
 In a project with a framework, use these files as the reference for look and behaviour, and
@@ -206,7 +223,7 @@ that was missing, which borrowed files were read, and what was compiled, run or 
 The phases and the layer of screens draw on ideas from ten public collections of design rules for
 coding agents. [references/making.md](https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/references/making.md) lists each with what was taken; the words are this system's own.
 
-## Every file
+## Addresses
 
 ### References
 
@@ -264,76 +281,4 @@ coding agents. [references/making.md](https://raw.githubusercontent.com/FluidGro
 
 ### Web
 
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/SearchField.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/SegmentedControl.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/ActionButton.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/FilterChips.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/ColorSwatches.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/TopBar.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/SideBar.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/Card.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/DataTable.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/CodeBlock.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/Dialog.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/RevealCapsule.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/Statement.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/PhoneFrame.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/SiteBar.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/SplitSection.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/BarFigures.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/FeatureGrid.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/Questions.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/ClosingSection.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/SiteFooter.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/tokens.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/semantics.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/properties.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/vendor/ui-sdk.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/DesignPlayground.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/button/ActionButton.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/search-field/SearchField.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/filter-chips/FilterChips.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/color-swatches/ColorSwatches.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/top-bar/TopBar.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/side-bar/SideBar.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/card/Card.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/table/DataTable.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/code-block/CodeBlock.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/segmented/SegmentedControl.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/reveal-capsule/RevealCapsule.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/dialog/Dialog.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/statement/Statement.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/phone-frame/PhoneFrame.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/site-bar/SiteBar.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/split-section/SplitSection.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/bar-figures/BarFigures.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/feature-grid/FeatureGrid.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/questions/Questions.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/closing-section/ClosingSection.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/site-footer/SiteFooter.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/page-motion.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/sample.js
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/search-field/SearchField.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/filter-chips/FilterChips.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/color-swatches/ColorSwatches.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/top-bar/TopBar.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/side-bar/SideBar.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/card/Card.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/table/DataTable.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/code-block/CodeBlock.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/segmented/SegmentedControl.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/button/ActionButton.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/reveal-capsule/RevealCapsule.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/dialog/Dialog.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/statement/Statement.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/phone-frame/PhoneFrame.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/site-bar/SiteBar.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/split-section/SplitSection.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/bar-figures/BarFigures.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/feature-grid/FeatureGrid.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/questions/Questions.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/closing-section/ClosingSection.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/site-footer/SiteFooter.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/sample.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/vendor/ui-sdk-license.txt
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/example.html
+- Every file, by part: https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/llms-web.txt

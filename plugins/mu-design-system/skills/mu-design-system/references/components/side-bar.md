@@ -14,7 +14,7 @@ Every place there is, in one list that stays while the page changes. The one bes
 | across | Look | Links side by side where there is room, for a list above what it opens | true, false | false |
 | current | State | The place you are in | One of the addresses | None |
 | label | Content | Spoken for the list | Text | Needed |
-| groups | Content | Groups of links, each with a title. One without a title comes first | A list | Needed |
+| groups | Content | Groups of links, each with a title. One without a title comes first | [{ title, items: [[label, href], ...] }, ...] | Needed |
 | onSelect | Event | Hears every link before it is followed | A function | Nothing |
 
 ## On each platform
@@ -69,6 +69,7 @@ Custom
 ## Code
 
 - iOS: `assets/ios/SideBar.swift`
-- Web, in short: `assets/web/snippets/SideBar.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/SideBar.html`
 - Web, the component: `assets/web/entries/side-bar/SideBar.css`
 - Web, the component: `assets/web/entries/side-bar/SideBar.js`
+- On the web it also needs the files every page needs, listed in `SKILL.md`

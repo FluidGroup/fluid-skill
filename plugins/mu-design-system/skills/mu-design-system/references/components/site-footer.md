@@ -14,7 +14,7 @@ Who made it, where else to go, and what has to be said. Quiet, and the only part
 | name | Content | The name of the app | Text | Needed |
 | mark | Content | The app’s mark | An element | None |
 | line | Content | Who made it, in a line | Text | None |
-| groups | Content | Groups of links, each with a title | A list | Empty |
+| groups | Content | Groups of links, each with a title | [[title, [[label, href], ...]], ...] | Empty |
 | legal | Content | What has to be said | Text | None |
 | onSelect | Event | Hears every link before it is followed | A function | Nothing |
 
@@ -62,6 +62,7 @@ Custom
 
 ## Code
 
-- Web, in short: `assets/web/snippets/SiteFooter.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/SiteFooter.html`
 - Web, the component: `assets/web/entries/site-footer/SiteFooter.css`
 - Web, the component: `assets/web/entries/site-footer/SiteFooter.js`
+- On the web it also needs the files every page needs, listed in `SKILL.md`

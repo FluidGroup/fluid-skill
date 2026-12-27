@@ -16,7 +16,7 @@ One choice out of a few. A quiet highlight marks it, and every label keeps its c
 | equal | Look | Every choice as wide as the others | true, false | false | Always, by the system |
 | disabled | State | Cannot be pressed | true, false | false | .disabled |
 | value | State | The choice that is made | One of the choices | The first | selection: |
-| options | Content | The choices, each a label and a value | A list | Needed | The tagged content |
+| options | Content | The choices, each a label and a value | [[label, value], ...] | Needed | The tagged content |
 | label | Content | Spoken for the whole control | Text | None | The title |
 | onChange | Event | Gets the value of a new choice | A function | Nothing | .onChange(of:) |
 
@@ -80,6 +80,7 @@ Custom
 ## Code
 
 - iOS: `assets/ios/SegmentedControl.swift`
-- Web, in short: `assets/web/snippets/SegmentedControl.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/SegmentedControl.html`
 - Web, the component: `assets/web/entries/segmented/SegmentedControl.css`
 - Web, the component: `assets/web/entries/segmented/SegmentedControl.js`
+- On the web it also needs the files every page needs, listed in `SKILL.md`

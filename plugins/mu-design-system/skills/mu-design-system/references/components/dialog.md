@@ -16,7 +16,7 @@ A question that has to be answered first. Its buttons are the system's own, with
 | title | Content | The question | Text | Needed |
 | text | Content | What happens, in a line | Text | None |
 | icon | Content | A mark above the question | An element | None |
-| answers | Content | The answers, each a label and a meaning | A list | Needed |
+| answers | Content | The answers, each a label and a meaning | [{ label, meaning, value, aside }, ...] | Needed |
 | onAnswer | Event | Gets the value of the answer, or null after Escape | A function | Nothing |
 
 ## On each platform
@@ -103,6 +103,7 @@ A timer is still running.
 ## Code
 
 - iOS: `assets/ios/Dialog.swift`
-- Web, in short: `assets/web/snippets/Dialog.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/Dialog.html`
 - Web, the component: `assets/web/entries/dialog/Dialog.css`
 - Web, the component: `assets/web/entries/dialog/Dialog.js`
+- On the web it also needs the files of Button (`references/components/button.md`), before its own, and the files every page needs, listed in `SKILL.md`

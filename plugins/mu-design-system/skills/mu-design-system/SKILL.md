@@ -9,7 +9,7 @@ description: >-
   Not for UI in general, or for a project with a design system of its own.
 metadata:
   source: https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa
-  page-version: "1798387439-8e7c"
+  page-version: "1798387757-39f8"
 ---
 
 # MuDesignSystem
@@ -172,13 +172,28 @@ Material 3 component to use, and that one takes its look from the theme.
 ## On the web
 
 `assets/web/` is the code the page itself runs: classic scripts, no build step. `example.html`
-loads all of it in the right order. Behaviour comes from Vercel's UI SDK (beta, bundled in
+loads all of it in the right order. For one screen take less: the files every page needs, in this
+order,
+
+1. `assets/web/tokens.js`
+2. `assets/web/semantics.js`
+3. `assets/web/properties.js`
+4. `assets/web/vendor/ui-sdk.js`
+5. `assets/web/DesignPlayground.js`
+6. `assets/web/page-motion.js`
+
+then the style sheet and the script of each part, after those of the parts it is made of. The file of
+the part says which. Behaviour comes from Vercel's UI SDK (beta, bundled in
 `vendor/` with its licence), the look from here.
 
 ```js
 ActionButton.create({ ...Semantics.button("cancel", "box"), label: "Cancel" }).element;
 DesignPlayground.continuousCorners(document.body); // once the parts are in the document
 ```
+
+`page-motion.js` belongs to the first group because it sets the springs as CSS curves. Without it
+everything still works, but moves with a plain curve. The files in `assets/web/snippets/` show the
+markup underneath in short, for a project that cannot use the components; in all others call the component.
 
 Every component refuses a property it does not know, so an error in the console names the mistake.
 In a project with a framework, use these files as the reference for look and behaviour, and

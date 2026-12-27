@@ -12,7 +12,7 @@
     return define("BarFigures", {
       strong: number("The row the figure is about, from 0", 0, "look"),
       title: text("What is compared"),
-      rows: list("The bars, each a name, an amount and the amount in words"),
+      rows: list("The bars, each a name, an amount and the amount in words", "[[name, amount, words], ...]"),
       source: text("Where the numbers are from", ""),
     });
   })();

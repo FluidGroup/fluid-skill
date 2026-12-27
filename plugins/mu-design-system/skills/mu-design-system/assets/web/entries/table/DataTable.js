@@ -12,8 +12,8 @@
     return define("DataTable", {
       quiet: other("Numbers of columns, from 0", [], "Columns that stay in the background", "look"),
       strong: { ...other("A function of a cell", () => false, "Picks out single cells", "look"), startsAs: "None" },
-      heads: list("The words over the columns"),
-      rows: list("The rows. The first cell of each names it. A cell is text, or an element such as a link"),
+      heads: list("The words over the columns", "[word, ...]"),
+      rows: list("The rows. The first cell of each names it. A cell is text, or an element such as a link", "[[cell, ...], ...]"),
     });
   })();
 

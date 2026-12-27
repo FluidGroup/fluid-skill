@@ -109,6 +109,7 @@ Custom
 
 - iOS: `assets/ios/ActionButton.swift`
 - Android: `assets/android/ActionButton.kt`
-- Web, in short: `assets/web/snippets/ActionButton.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/ActionButton.html`
 - Web, the component: `assets/web/entries/button/ActionButton.css`
 - Web, the component: `assets/web/entries/button/ActionButton.js`
+- On the web it also needs the files every page needs, listed in `SKILL.md`

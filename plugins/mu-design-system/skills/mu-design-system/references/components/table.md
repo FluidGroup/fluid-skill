@@ -13,8 +13,8 @@ Short facts side by side. The values, the comparisons and the list of what is no
 | --- | --- | --- | --- | --- |
 | quiet | Look | Columns that stay in the background | Numbers of columns, from 0 | Empty |
 | strong | Look | Picks out single cells | A function of a cell | None |
-| heads | Content | The words over the columns | A list | Needed |
-| rows | Content | The rows. The first cell of each names it. A cell is text, or an element such as a link | A list | Needed |
+| heads | Content | The words over the columns | [word, ...] | Needed |
+| rows | Content | The rows. The first cell of each names it. A cell is text, or an element such as a link | [[cell, ...], ...] | Needed |
 
 ## On each platform
 
@@ -68,6 +68,7 @@ Custom
 ## Code
 
 - iOS: `assets/ios/DataTable.swift`
-- Web, in short: `assets/web/snippets/DataTable.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/DataTable.html`
 - Web, the component: `assets/web/entries/table/DataTable.css`
 - Web, the component: `assets/web/entries/table/DataTable.js`
+- On the web it also needs the files every page needs, listed in `SKILL.md`

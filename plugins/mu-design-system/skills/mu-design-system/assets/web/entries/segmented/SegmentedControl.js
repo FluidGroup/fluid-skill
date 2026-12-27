@@ -42,7 +42,7 @@
       equal: flag("Every choice as wide as the others", "look"),
       disabled: flag("Cannot be pressed"),
       value: { ...other("One of the choices", undefined, "The choice that is made", "state"), startsAs: "The first" },
-      options: list("The choices, each a label and a value"),
+      options: list("The choices, each a label and a value", "[[label, value], ...]"),
       label: text("Spoken for the whole control", ""),
       onChange: event("Gets the value of a new choice"),
     }, { speed: () => 1, still: null });

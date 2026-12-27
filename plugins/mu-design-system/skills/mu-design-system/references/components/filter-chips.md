@@ -15,7 +15,7 @@ A row of buttons that stay on, one at a time. It narrows a list to one kind, and
 | size | Look | Height and label | compact, regular, large | large |
 | disabled | State | Cannot be pressed | true, false | false |
 | value | State | The filter that is on | One of the filters | The first |
-| options | Content | The filters, each a label, a value and, if you like, how many it finds | A list | Needed |
+| options | Content | The filters, each a label, a value and, if you like, how many it finds | [[label, value, count], ...] | Needed |
 | label | Content | Spoken for the whole row | Text | None |
 | onChange | Event | Gets the value of a new filter | A function | Nothing |
 
@@ -71,6 +71,7 @@ Custom
 ## Code
 
 - iOS: `assets/ios/FilterChips.swift`
-- Web, in short: `assets/web/snippets/FilterChips.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/FilterChips.html`
 - Web, the component: `assets/web/entries/filter-chips/FilterChips.css`
 - Web, the component: `assets/web/entries/filter-chips/FilterChips.js`
+- On the web it also needs the files of Button (`references/components/button.md`), before its own, and the files every page needs, listed in `SKILL.md`

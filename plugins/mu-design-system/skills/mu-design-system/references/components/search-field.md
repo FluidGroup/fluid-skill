@@ -78,6 +78,7 @@ Custom
 ## Code
 
 - iOS: `assets/ios/SearchField.swift`
-- Web, in short: `assets/web/snippets/SearchField.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/SearchField.html`
 - Web, the component: `assets/web/entries/search-field/SearchField.css`
 - Web, the component: `assets/web/entries/search-field/SearchField.js`
+- On the web it also needs the files every page needs, listed in `SKILL.md`

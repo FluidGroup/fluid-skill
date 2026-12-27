@@ -18,7 +18,7 @@
       name: text("The name of the app"),
       href: text("Where the name leads", "#"),
       mark: part("The app\u2019s mark"),
-      links: list("The parts of the page, each a label and an address", []),
+      links: list("The parts of the page, each a label and an address", "[[label, href], ...]", []),
       action: part("The one button"),
       onSelect: event("Hears every link before it is followed"),
     }, { speed: () => 1, still: false });

@@ -14,10 +14,10 @@
       side: choice(["start", "end"], "end", "Where the picture stands"),
       panel: choice(["none", "picture", "whole"], "none", "A surface under the picture, or a dark one under everything"),
       statement: other("What Statement takes", NEEDED, "The words"),
-      actions: list("Buttons under the words", []),
+      actions: list("Buttons under the words", "[element, ...]", []),
       meta: text("One small line under the buttons", ""),
       picture: part("The thing itself"),
-      views: list("Several pictures with a switch, each a label and an element", null),
+      views: list("Several pictures with a switch, each a label and an element", "[[label, element], ...]", null),
       onView: event("Gets the number of the picture that is shown"),
     }, { still: null });
   })();

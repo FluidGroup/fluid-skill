@@ -17,7 +17,7 @@
       title: text("The question"),
       text: text("What happens, in a line", ""),
       icon: part("A mark above the question"),
-      answers: list("The answers, each a label and a meaning"),
+      answers: list("The answers, each a label and a meaning", "[{ label, meaning, value, aside }, ...]"),
       onAnswer: event("Gets the value of the answer, or null after Escape"),
     }, { still: null, speed: () => 1, parts: {} });
   })();

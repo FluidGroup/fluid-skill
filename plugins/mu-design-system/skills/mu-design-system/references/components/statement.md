@@ -17,7 +17,7 @@ One sentence to remember, and the rest of the thought in the same size, one step
 | lead | Content | The sentence to remember | Text | Needed |
 | rest | Content | The rest of the thought, a step back | Text | None |
 | eyebrow | Content | A word above | Text | None |
-| points | Content | Claims, each with an answer | A list | Empty |
+| points | Content | Claims, each with an answer | [[claim, answer], ...] | Empty |
 | note | Content | A small line at the end | Text | None |
 | level | Content | The level of its heading | A number | 1 for a hero, else 2 |
 
@@ -69,6 +69,7 @@ Custom
 
 ## Code
 
-- Web, in short: `assets/web/snippets/Statement.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/Statement.html`
 - Web, the component: `assets/web/entries/statement/Statement.css`
 - Web, the component: `assets/web/entries/statement/Statement.js`
+- On the web it also needs the files every page needs, listed in `SKILL.md`

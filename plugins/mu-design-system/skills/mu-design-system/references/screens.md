@@ -21,13 +21,13 @@ Start from the situation. When nothing fits, use nothing, or the system's own pa
 
 | Situation | Part | Not when |
 | --- | --- | --- |
-| One of two to four views or settings that never change | Segmented control | More, longer or changing names: chips, or the system's menu |
-| Narrow a list to one kind, with how many there are | Filter chips | Several kinds at once: the system's menu. No part of ours does that yet |
+| One of two to four views or settings that are always the same, such as All and Unread | Segmented control | More, longer or changing names: chips, or the system's menu |
+| Narrow a list to one kind, when the kinds come from what is in it, with how many there are | Filter chips | Several kinds at once: the system's menu. No part of ours does that yet |
 | Find something by its name | Search field | Fewer than about ten things, all in sight: nothing |
 | A question that must be answered before anything goes on | Dialog | It can be undone: do it, and offer to undo it |
 | Compare several things by the same facts | Table | One fact each: a list |
 | One figure against another | Bar figures | The difference cannot be seen in a bar: say it in words |
-| Several things of one kind, each with a picture | Card | They differ in words only: a list |
+| Several things of one kind, each with a picture | Card | They differ in words only: plain rows in the text styles. That is not a part yet |
 | One action while content moves under it | Button, in the place over | The action belongs to one item: put it on that item |
 | A small control whose name is needed once | Hover capsule | Used with a finger: a button with its label in sight |
 | A wait of less than a second | Nothing | Longer: what is being done, in the shape of what will come |

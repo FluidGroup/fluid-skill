@@ -14,7 +14,7 @@ What people ask before they decide. An answer opens in place, and several can st
 | --- | --- | --- | --- | --- |
 | open | State | The question that starts open, from 0 | A number | None |
 | statement | Content | The words before them | What Statement takes | None |
-| items | Content | The questions, each with its answer | A list | Needed |
+| items | Content | The questions, each with its answer | [[question, answer], ...] | Needed |
 
 ## On each platform
 
@@ -62,6 +62,7 @@ Custom
 
 ## Code
 
-- Web, in short: `assets/web/snippets/Questions.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/Questions.html`
 - Web, the component: `assets/web/entries/questions/Questions.css`
 - Web, the component: `assets/web/entries/questions/Questions.js`
+- On the web it also needs the files of Statement (`references/components/statement.md`), before its own, and the files every page needs, listed in `SKILL.md`

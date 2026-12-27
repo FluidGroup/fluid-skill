@@ -13,7 +13,7 @@
       name: text("The name of the app"),
       mark: part("The app\u2019s mark"),
       line: text("Who made it, in a line", ""),
-      groups: list("Groups of links, each with a title", []),
+      groups: list("Groups of links, each with a title", "[[title, [[label, href], ...]], ...]", []),
       legal: text("What has to be said", ""),
       onSelect: event("Hears every link before it is followed"),
     });

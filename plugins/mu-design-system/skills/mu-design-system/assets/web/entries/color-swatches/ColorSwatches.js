@@ -29,7 +29,7 @@
     return define("ColorSwatches", {
       custom: flag("Any other colour can be picked too", "look", true),
       value: { ...other("A colour", undefined, "The colour that is chosen", "state"), startsAs: "The first" },
-      options: list("The colours to choose from, each a name, a light and a dark value"),
+      options: list("The colours to choose from, each a name, a light and a dark value", "[[name, light, dark], ...]"),
       label: text("Spoken for the row"),
       onChange: event("Gets the colour of a new choice"),
     }, { speed: () => 1, still: false });

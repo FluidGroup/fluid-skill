@@ -16,7 +16,7 @@ At the top it is part of the page. Once the page moves, it draws in to a floatin
 | name | Content | The name of the app | Text | Needed |
 | href | Content | Where the name leads | Text | # |
 | mark | Content | The app’s mark | An element | None |
-| links | Content | The parts of the page, each a label and an address | A list | Empty |
+| links | Content | The parts of the page, each a label and an address | [[label, href], ...] | Empty |
 | action | Content | The one button | An element | None |
 | onSelect | Event | Hears every link before it is followed | A function | Nothing |
 
@@ -71,6 +71,7 @@ Custom
 
 ## Code
 
-- Web, in short: `assets/web/snippets/SiteBar.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/SiteBar.html`
 - Web, the component: `assets/web/entries/site-bar/SiteBar.css`
 - Web, the component: `assets/web/entries/site-bar/SiteBar.js`
+- On the web it also needs the files every page needs, listed in `SKILL.md`

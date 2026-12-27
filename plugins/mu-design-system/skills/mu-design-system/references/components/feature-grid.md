@@ -13,7 +13,7 @@ Several small things of equal weight, three to a row. With pictures for what has
 | --- | --- | --- | --- | --- |
 | kind | Look | Pictures with a name and a line, or a sign and a name | pictures, tiles | pictures |
 | level | Content | The level of its headings | A number | 3 |
-| items | Content | The things, each with a title and a picture or an icon | A list | Needed |
+| items | Content | The things, each with a title and a picture or an icon | [{ picture, title, text }, ...] or, as tiles, [{ icon, title }, ...] | Needed |
 
 ## On each platform
 
@@ -61,6 +61,7 @@ Custom
 
 ## Code
 
-- Web, in short: `assets/web/snippets/FeatureGrid.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/FeatureGrid.html`
 - Web, the component: `assets/web/entries/feature-grid/FeatureGrid.css`
 - Web, the component: `assets/web/entries/feature-grid/FeatureGrid.js`
+- On the web it also needs the files every page needs, listed in `SKILL.md`

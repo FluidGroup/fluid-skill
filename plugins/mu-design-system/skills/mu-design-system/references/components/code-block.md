@@ -71,6 +71,7 @@ Custom
 ## Code
 
 - iOS: `assets/ios/CodeBlock.swift`
-- Web, in short: `assets/web/snippets/CodeBlock.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/CodeBlock.html`
 - Web, the component: `assets/web/entries/code-block/CodeBlock.css`
 - Web, the component: `assets/web/entries/code-block/CodeBlock.js`
+- On the web it also needs the files of Button (`references/components/button.md`), before its own, and the files every page needs, listed in `SKILL.md`

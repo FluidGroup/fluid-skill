@@ -18,7 +18,7 @@
       lead: text("The sentence to remember"),
       rest: text("The rest of the thought, a step back", ""),
       eyebrow: text("A word above", ""),
-      points: list("Claims, each with an answer", []),
+      points: list("Claims, each with an answer", "[[claim, answer], ...]", []),
       note: text("A small line at the end", ""),
       level: { ...number("The level of its heading"), start: undefined, startsAs: "1 for a hero, else 2" },
     });

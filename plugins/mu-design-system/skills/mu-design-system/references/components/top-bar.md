@@ -14,9 +14,9 @@ Where you are, where else you can go, and a search. The bar of this page is the 
 | --- | --- | --- | --- | --- |
 | current | State | The place you are in | One of the addresses | The first link |
 | label | Content | Spoken for the links | Text | Needed |
-| home | Content | What the mark is called, and where it leads | A list | Needed |
+| home | Content | What the mark is called, and where it leads | [label, href] | Needed |
 | name | Content | Beside the mark, where a sidebar holds the links | Text | None |
-| links | Content | The places, each a label and an address | A list | Empty |
+| links | Content | The places, each a label and an address | [[label, href], ...] | Empty |
 | leading | Content | Before the mark, such as the button that opens the sidebar | An element | None |
 | search | Content | A search field, which takes the free room | An element | None |
 | trailing | Content | One more thing at the end | An element | None |
@@ -77,6 +77,7 @@ Custom
 ## Code
 
 - iOS: `assets/ios/TopBar.swift`
-- Web, in short: `assets/web/snippets/TopBar.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/TopBar.html`
 - Web, the component: `assets/web/entries/top-bar/TopBar.css`
 - Web, the component: `assets/web/entries/top-bar/TopBar.js`
+- On the web it also needs the files of Search field (`references/components/search-field.md`), before its own, and the files every page needs, listed in `SKILL.md`

@@ -96,6 +96,7 @@ Custom
 ## Code
 
 - iOS: `assets/ios/RevealCapsule.swift`
-- Web, in short: `assets/web/snippets/RevealCapsule.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/RevealCapsule.html`
 - Web, the component: `assets/web/entries/reveal-capsule/RevealCapsule.css`
 - Web, the component: `assets/web/entries/reveal-capsule/RevealCapsule.js`
+- On the web it also needs the files every page needs, listed in `SKILL.md`

@@ -13,7 +13,7 @@ A few amounts beside each other, and one of them is the point. The number stands
 | --- | --- | --- | --- | --- |
 | strong | Look | The row the figure is about, from 0 | A number | 0 |
 | title | Content | What is compared | Text | Needed |
-| rows | Content | The bars, each a name, an amount and the amount in words | A list | Needed |
+| rows | Content | The bars, each a name, an amount and the amount in words | [[name, amount, words], ...] | Needed |
 | source | Content | Where the numbers are from | Text | None |
 
 ## On each platform
@@ -61,6 +61,7 @@ Custom
 
 ## Code
 
-- Web, in short: `assets/web/snippets/BarFigures.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/BarFigures.html`
 - Web, the component: `assets/web/entries/bar-figures/BarFigures.css`
 - Web, the component: `assets/web/entries/bar-figures/BarFigures.js`
+- On the web it also needs the files every page needs, listed in `SKILL.md`

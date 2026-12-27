@@ -13,9 +13,9 @@
     return define("TopBar", {
       current: { ...other("One of the addresses", undefined, "The place you are in", "state"), startsAs: "The first link" },
       label: text("Spoken for the links"),
-      home: list("What the mark is called, and where it leads"),
+      home: list("What the mark is called, and where it leads", "[label, href]"),
       name: text("Beside the mark, where a sidebar holds the links", ""),
-      links: list("The places, each a label and an address", []),
+      links: list("The places, each a label and an address", "[[label, href], ...]", []),
       leading: part("Before the mark, such as the button that opens the sidebar"),
       search: part("A search field, which takes the free room"),
       trailing: part("One more thing at the end"),

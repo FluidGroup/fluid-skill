@@ -13,7 +13,7 @@
     return define("Questions", {
       open: number("The question that starts open, from 0", null, "state"),
       statement: other("What Statement takes", null, "The words before them"),
-      items: list("The questions, each with its answer"),
+      items: list("The questions, each with its answer", "[[question, answer], ...]"),
     }, { still: false });
   })();
 

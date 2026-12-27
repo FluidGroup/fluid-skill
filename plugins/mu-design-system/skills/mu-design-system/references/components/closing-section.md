@@ -15,7 +15,7 @@ One last sentence that fills with ink as you read it, then the same action as at
 | sentence | Content | The last thing said. It fills as it is read | Text | Needed |
 | statement | Content | The words under it | What Statement takes | None |
 | mark | Content | The app’s mark | An element | None |
-| actions | Content | Buttons under the words | A list | Empty |
+| actions | Content | Buttons under the words | [element, ...] | Empty |
 
 ## On each platform
 
@@ -62,6 +62,7 @@ Custom
 
 ## Code
 
-- Web, in short: `assets/web/snippets/ClosingSection.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/ClosingSection.html`
 - Web, the component: `assets/web/entries/closing-section/ClosingSection.css`
 - Web, the component: `assets/web/entries/closing-section/ClosingSection.js`
+- On the web it also needs the files of Statement (`references/components/statement.md`), before its own, and the files every page needs, listed in `SKILL.md`

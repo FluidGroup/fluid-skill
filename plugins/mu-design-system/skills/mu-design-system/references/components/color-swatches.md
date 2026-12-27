@@ -13,7 +13,7 @@ A few good colours, and any other. This one is a sample and changes only itself.
 | --- | --- | --- | --- | --- |
 | custom | Look | Any other colour can be picked too | true, false | true |
 | value | State | The colour that is chosen | A colour | The first |
-| options | Content | The colours to choose from, each a name, a light and a dark value | A list | Needed |
+| options | Content | The colours to choose from, each a name, a light and a dark value | [[name, light, dark], ...] | Needed |
 | label | Content | Spoken for the row | Text | Needed |
 | onChange | Event | Gets the colour of a new choice | A function | Nothing |
 
@@ -73,6 +73,7 @@ Custom
 ## Code
 
 - iOS: `assets/ios/ColorSwatches.swift`
-- Web, in short: `assets/web/snippets/ColorSwatches.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/ColorSwatches.html`
 - Web, the component: `assets/web/entries/color-swatches/ColorSwatches.css`
 - Web, the component: `assets/web/entries/color-swatches/ColorSwatches.js`
+- On the web it also needs the files every page needs, listed in `SKILL.md`

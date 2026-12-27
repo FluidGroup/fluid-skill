@@ -14,7 +14,7 @@
       size: choice(["compact", "regular", "large"], "large", "Height and label"),
       disabled: flag("Cannot be pressed"),
       value: { ...other("One of the filters", undefined, "The filter that is on", "state"), startsAs: "The first" },
-      options: list("The filters, each a label, a value and, if you like, how many it finds"),
+      options: list("The filters, each a label, a value and, if you like, how many it finds", "[[label, value, count], ...]"),
       label: text("Spoken for the whole row", ""),
       onChange: event("Gets the value of a new filter"),
     }, { speed: () => 1, still: null });

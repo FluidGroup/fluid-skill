@@ -15,10 +15,10 @@ Words on one side and the thing itself on the other. The next one changes sides.
 | side | Look | Where the picture stands | start, end | end |
 | panel | Look | A surface under the picture, or a dark one under everything | none, picture, whole | none |
 | statement | Content | The words | What Statement takes | Needed |
-| actions | Content | Buttons under the words | A list | Empty |
+| actions | Content | Buttons under the words | [element, ...] | Empty |
 | meta | Content | One small line under the buttons | Text | None |
 | picture | Content | The thing itself | An element | None |
-| views | Content | Several pictures with a switch, each a label and an element | A list | None |
+| views | Content | Several pictures with a switch, each a label and an element | [[label, element], ...] | None |
 | onView | Event | Gets the number of the picture that is shown | A function | Nothing |
 
 ## On each platform
@@ -68,6 +68,7 @@ Custom
 
 ## Code
 
-- Web, in short: `assets/web/snippets/SplitSection.html`
+- Web, the markup underneath in short, not the component: `assets/web/snippets/SplitSection.html`
 - Web, the component: `assets/web/entries/split-section/SplitSection.css`
 - Web, the component: `assets/web/entries/split-section/SplitSection.js`
+- On the web it also needs the files of Segmented control (`references/components/segmented.md`) and Statement (`references/components/statement.md`), before its own, and the files every page needs, listed in `SKILL.md`

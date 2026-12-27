@@ -17,7 +17,7 @@
       sentence: text("The last thing said. It fills as it is read"),
       statement: other("What Statement takes", null, "The words under it"),
       mark: part("The app\u2019s mark"),
-      actions: list("Buttons under the words", []),
+      actions: list("Buttons under the words", "[element, ...]", []),
     }, { read: null });
   })();
 

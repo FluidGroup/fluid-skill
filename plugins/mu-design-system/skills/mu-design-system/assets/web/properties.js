@@ -18,7 +18,8 @@
   const flag = (what, group = "state", start = false) => one("flag", group, start, what);
   const number = (what, start = null, group = "content") => one("number", group, start, what);
   const text = (what, start = NEEDED) => one("text", "content", start, what);
-  const list = (what, start = NEEDED) => one("list", "content", start, what);
+  /** `form` shows how it is written, such as "[[label, value], ...]". */
+  const list = (what, form, start = NEEDED) => one("list", "content", start, what, { form });
   /** Another component, a drawing or any element. */
   const part = (what, start = null) => one("part", "content", start, what);
   const event = (what) => one("event", "event", () => {}, what);
@@ -47,7 +48,7 @@
 
   /** The value in words, for a list of properties. */
   const say = (value) => (value === NEEDED ? "Needed" : value === null || value === "" ? "None" : typeof value === "function" ? "Nothing" : Array.isArray(value) ? "Empty" : String(value));
-  const valuesOf = ({ type, values }) => ({ choice: values?.join(", "), flag: "true, false", number: "A number", text: "Text", list: "A list", part: "An element", event: "A function" })[type] ?? type;
+  const valuesOf = ({ type, values, form }) => ({ choice: values?.join(", "), flag: "true, false", number: "A number", text: "Text", list: form, part: "An element", event: "A function" })[type] ?? type;
   /** [name, group, what it decides, values, start], look first. */
   const rows = ({ spec }) => Object.keys(groups).flatMap((group) => Object.entries(spec).filter(([, property]) => property.group === group)
     .map(([name, property]) => [name, groups[group], property.what, valuesOf(property), property.startsAs ?? say(property.start)]));

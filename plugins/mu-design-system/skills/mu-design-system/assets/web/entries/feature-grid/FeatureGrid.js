@@ -15,7 +15,7 @@
     return define("FeatureGrid", {
       kind: choice(["pictures", "tiles"], "pictures", "Pictures with a name and a line, or a sign and a name"),
       level: number("The level of its headings", 3),
-      items: list("The things, each with a title and a picture or an icon"),
+      items: list("The things, each with a title and a picture or an icon", "[{ picture, title, text }, ...] or, as tiles, [{ icon, title }, ...]"),
     });
   })();
 

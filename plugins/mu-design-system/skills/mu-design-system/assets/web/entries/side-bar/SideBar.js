@@ -13,7 +13,7 @@
       across: flag("Links side by side where there is room, for a list above what it opens", "look"),
       current: other("One of the addresses", null, "The place you are in", "state"),
       label: text("Spoken for the list"),
-      groups: list("Groups of links, each with a title. One without a title comes first"),
+      groups: list("Groups of links, each with a title. One without a title comes first", "[{ title, items: [[label, href], ...] }, ...]"),
       onSelect: event("Hears every link before it is followed"),
     });
   })();
