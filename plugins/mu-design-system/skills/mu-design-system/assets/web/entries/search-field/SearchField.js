@@ -41,7 +41,7 @@
     let now = { size, disabled };
     const draw = () => { element.className = `sfield ${now.size}${now.disabled ? " off" : ""}${still === "focused" ? " focused" : ""}`; };
     const setSize = (next) => { now.size = next; draw(); };
-    const setDisabled = (next) => { now.disabled = next; if (!still) field.toggleAttribute("disabled", next); draw(); };
+    const setDisabled = (next) => { now.disabled = next; if (!still) input.disabled = next; draw(); }; // the wrapper reads it from the field
     /** Changes the text without telling `onInput`. */
     const setValue = (next) => { if (field.isConnected) field.value = next; else input.value = next; };
     if (still) {

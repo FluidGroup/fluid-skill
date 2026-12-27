@@ -38,7 +38,7 @@
       if (open !== null) list.setAttribute("default-value", String(open));
     }
     list.dataset.arrive = "";
-    const element = el("section", "qs", el("div", "qs-inner", Statement.create({ size: "aside", ...statement }).element, list));
+    const element = el("section", "qs", el("div", "qs-inner", statement && Statement.create({ size: "aside", ...statement }).element, list));
     if (still) element.setAttribute("aria-hidden", "true");
     element.dataset.slot = "questions";
     return { element };

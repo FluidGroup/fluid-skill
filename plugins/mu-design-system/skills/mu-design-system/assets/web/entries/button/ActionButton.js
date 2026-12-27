@@ -73,15 +73,23 @@
     // The wrapper takes no room of its own; what is seen and styled is the button inside it.
     const host = still || href !== null ? element : document.createElement("ui-button");
     if (host !== element) host.append(element);
-    const setDisabled = (next) => { host.toggleAttribute(still ? "data-disabled" : "disabled", next); };
+    const linked = !still && href !== null;
+    let off = disabled;
+    const setDisabled = (next) => {
+      off = next;
+      host.toggleAttribute(still ? "data-disabled" : "disabled", next);
+      if (!linked) return;
+      // The browser knows no link that is off: without its address it leads nowhere, and it still says what it is.
+      if (next) { element.removeAttribute("href"); element.setAttribute("role", "link"); element.setAttribute("aria-disabled", "true"); }
+      else { element.href = href; element.removeAttribute("role"); element.removeAttribute("aria-disabled"); }
+    };
     setLabel(label);
     setSize(size);
     setDisabled(disabled);
     if (still) element.setAttribute("aria-hidden", "true");
     else {
-      if (href === null) element.type = "button";
-      else element.href = href;
-      if (host === element) element.addEventListener("click", onPress);
+      if (!linked) element.type = "button";
+      if (linked) element.addEventListener("click", (event) => { if (!off) onPress(event); });
       else host.addEventListener("action", (event) => { const work = onPress(event); if (typeof work?.then === "function") event.detail.waitUntil(work); });
       element.addEventListener("pointerdown", () => element.style.setProperty("--press-time", `${0.2 / speed()}s`));
     }
