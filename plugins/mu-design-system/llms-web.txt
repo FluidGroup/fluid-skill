@@ -37,11 +37,6 @@ Made of: Button
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/filter-chips/FilterChips.css
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/filter-chips/FilterChips.js
 
-### Colour swatches
-
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/color-swatches/ColorSwatches.css
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/color-swatches/ColorSwatches.js
-
 ### Top bar
 
 Made of: Search field
@@ -147,7 +142,6 @@ A page that loads everything, a sample landing page, the licence of the bundle, 
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/SegmentedControl.html
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/ActionButton.html
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/FilterChips.html
-- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/ColorSwatches.html
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/TopBar.html
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/SideBar.html
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/Card.html

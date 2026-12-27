@@ -9,7 +9,7 @@ description: >-
   Not for UI in general, or for a project with a design system of its own.
 metadata:
   source: https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa
-  page-version: "1798395170-bd25"
+  page-version: "1798397823-86e3"
 ---
 
 # MuDesignSystem
@@ -128,13 +128,12 @@ told its role.
 | Segmented control | Primitive | System: Picker | System: Connected button group | Custom: UI SDK's Segmented control | `segmented` |
 | Button | Primitive | System: Button | System: Button, FilledTonalButton, TextButton | Custom: UI SDK's Button | `button` |
 | Filter chips | Component | System + custom: Toggle | System: FilterChip | Custom: UI SDK's Toggle | `filter-chips` |
-| Colour swatches | Component | System + custom: ColorPicker | Custom | Custom: UI SDK's Radio group | `color-swatches` |
 | Top bar | Component | System: TabView, NavigationStack | System: TopAppBar, NavigationBar | Custom: native links | `top-bar` |
 | Sidebar | Component | System: NavigationSplitView | System: NavigationRail, navigation drawer | Custom: native links | `side-bar` |
 | Card | Component | Custom | System + custom: Card | Custom: a native article | `card` |
 | Table | Component | System: Table, List | Custom | Custom: a native table | `table` |
 | Code block | Component | Custom: a system Button | Custom: a Material Button | Custom: UI SDK's Button | `code-block` |
-| Colour capsules | Component | Custom | Custom | Custom: UI SDK's Radio group | `color-capsules` |
+| Colour capsules | Component | System + custom: ColorPicker | Custom | Custom: UI SDK's Radio group | `color-capsules` |
 | Dialog | Component | System: alert | System: AlertDialog | Custom: UI SDK's Alert dialog | `dialog` |
 | Hover capsule | Component | Custom: a system Button | Custom | Custom: UI SDK's definePrimitive | `reveal-capsule` |
 | Statement | Page part | Web only | Web only | Custom: native headings | `statement` |

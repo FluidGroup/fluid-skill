@@ -7,7 +7,11 @@ import SwiftUI
 ///       .init("Steel", value: .steel, paint: LinearGradient(colors: [.white, .black], startPoint: .leading, endPoint: .trailing)),
 ///     ])
 ///
-/// Custom, since iOS has no row of colours. Any colour at all is the system's `ColorPicker`.
+/// Custom, since iOS has no row of colours. With `custom`, any other colour can be picked too: the system's
+/// `ColorPicker` stands at the end of the row. When the selection is a colour itself, one binding does both:
+///
+///     ColorCapsules("Tint", selection: $tint, choices: [.init("Blue", value: .blue, paint: .blue)], custom: $tint)
+///
 /// Uses the values in DS (foundations page). Not compiled yet. Needs iOS 17 or macOS 14.
 struct ColorCapsules<Value: Hashable>: View {
   struct Choice: Identifiable {
@@ -26,13 +30,15 @@ struct ColorCapsules<Value: Hashable>: View {
   let title: LocalizedStringKey
   @Binding var selection: Value
   let choices: [Choice]
+  let custom: Binding<Color>?
   @ScaledMetric(relativeTo: .subheadline) private var scale: CGFloat = 1
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-  init(_ title: LocalizedStringKey, selection: Binding<Value>, choices: [Choice]) {
+  init(_ title: LocalizedStringKey, selection: Binding<Value>, choices: [Choice], custom: Binding<Color>? = nil) {
     self.title = title
     self._selection = selection
     self.choices = choices
+    self.custom = custom
   }
 
   private var height: CGFloat { DS.Height.regular * scale }
@@ -41,12 +47,10 @@ struct ColorCapsules<Value: Hashable>: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
-      if let chosen = choices.first(where: { $0.value == selection }) {
-        Text(chosen.name)
-          .font(DS.Fonts.strong)
-          .foregroundStyle(DS.Colors.ink)
-          .accessibilityHidden(true) // the row says it
-      }
+      Text(choices.first { $0.value == selection }?.name ?? "Your colour")
+        .font(DS.Fonts.strong)
+        .foregroundStyle(DS.Colors.ink)
+        .accessibilityHidden(true) // the row says it
 
       ScrollViewReader { proxy in
         ScrollView(.horizontal) {
@@ -66,6 +70,12 @@ struct ColorCapsules<Value: Hashable>: View {
               .buttonStyle(Press())
               .accessibilityLabel(choice.name)
               .accessibilityAddTraits(isChosen ? .isSelected : [])
+            }
+
+            if let custom {
+              ColorPicker("Choose your own colour", selection: custom, supportsOpacity: false)
+                .labelsHidden()
+                .frame(minWidth: height, minHeight: DS.Height.large * scale)
             }
           }
           // What one gives up in width the other takes, on one spring, so the row keeps its length.

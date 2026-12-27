@@ -23,7 +23,7 @@ Start from the situation. When nothing fits, use nothing, or the system's own pa
 | --- | --- | --- |
 | One of two to four views or settings that are always the same, such as All and Unread | Segmented control | More, longer or changing names: chips, or the system's menu |
 | Narrow a list to one kind, when the kinds come from what is in it, with how many there are | Filter chips | Several kinds at once: the system's menu. No part of ours does that yet |
-| The colour of a thing that comes in a few of them | Colour capsules | The colour is a setting, or may be any colour: colour swatches |
+| One colour out of a few, for a thing or as a setting | Colour capsules, with custom where any other will do too | Only light or dark: a segmented control |
 | Find something by its name | Search field | Fewer than about ten things, all in sight: nothing |
 | A question that must be answered before anything goes on | Dialog | It can be undone: do it, and offer to undo it |
 | Compare several things by the same facts | Table | One fact each: a list |

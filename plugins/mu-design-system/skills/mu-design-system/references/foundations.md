@@ -19,13 +19,12 @@ This system is for mobile apps first. An app is built from the system's own comp
 | Segmented control | System: Picker | System: Connected button group | Ours, on UI SDK's Segmented control |
 | Button | System: Button | System: Button, FilledTonalButton, TextButton | Ours, on UI SDK's Button |
 | Filter chips | System: Toggle, and ours | System: FilterChip | Ours, on UI SDK's Toggle |
-| Colour swatches | System: ColorPicker, and ours | Ours | Ours, on UI SDK's Radio group |
 | Top bar | System: TabView, NavigationStack | System: TopAppBar, NavigationBar | Ours, on native links |
 | Sidebar | System: NavigationSplitView | System: NavigationRail, navigation drawer | Ours, on native links |
 | Card | Ours | System: Card, and ours | Ours, on a native article |
 | Table | System: Table, List | Ours | Ours, on a native table |
 | Code block | Ours, on a system Button | Ours, on a Material Button | Ours, on UI SDK's Button |
-| Colour capsules | Ours | Ours | Ours, on UI SDK's Radio group |
+| Colour capsules | System: ColorPicker, and ours | Ours | Ours, on UI SDK's Radio group |
 | Dialog | System: alert | System: AlertDialog | Ours, on UI SDK's Alert dialog |
 | Hover capsule | Ours, on a system Button | Ours | Ours, on UI SDK's definePrimitive |
 

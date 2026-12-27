@@ -115,13 +115,12 @@ Every property of every component, from the components themselves. The page of e
 | Segmented control | size, equal | disabled, value | options, label |
 | Button | kind, size, shape, iconOnly, key | chosen, disabled | label, icon, count, href |
 | Filter chips | size | disabled, value | options, label |
-| Colour swatches | custom | value | options, label |
 | Top bar | – | current | label, home, name, links, leading, search, trailing |
 | Sidebar | across | current | label, groups |
 | Card | size, tone | – | content, extent, title, detail, href, heading, id |
 | Table | quiet, strong | – | heads, rows |
 | Code block | tone, wrap, whole, copy | – | text, note |
-| Colour capsules | size, named | value | options, label |
+| Colour capsules | size, named, custom | value | options, label |
 | Dialog | shape | – | title, text, icon, answers |
 | Hover capsule | – | – | label, icon |
 
