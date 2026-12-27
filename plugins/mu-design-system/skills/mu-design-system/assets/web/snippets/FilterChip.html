@@ -1,0 +1,19 @@
+<!-- import "@ui-sdk/web/toggle" -->
+<ui-toggle default-pressed>
+  <button class="fchip large" data-corner="capsule">Motion <small>7</small></button>
+</ui-toggle>
+
+<style>
+  .fchip { all: unset; display: inline-flex; align-items: center; gap: var(--s8); min-height: var(--h-large); padding: 0 var(--s16); background: var(--fill); font: var(--control); }
+  .fchip[data-pressed] { background: var(--tint-color); color: var(--on-tint-color); }
+  .fchip[data-disabled] { color: var(--soft); }
+</style>
+
+<script type="module">
+  const chip = document.querySelector("ui-toggle");
+  chip.addEventListener("pressedchange", (event) => {
+    // One is always chosen, so the chosen chip does not let go by itself.
+    if (!event.detail.value) event.preventDefault();
+    else filter("Motion");
+  });
+</script>

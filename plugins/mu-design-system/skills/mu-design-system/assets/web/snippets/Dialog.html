@@ -1,0 +1,30 @@
+<!-- import "@ui-sdk/web/alert-dialog" -->
+<ui-alert-dialog>
+  <ui-alert-dialog-trigger><button>Quit</button></ui-alert-dialog-trigger>
+  <ui-alert-dialog-backdrop class="dlg-dim" hidden></ui-alert-dialog-backdrop>
+  <ui-alert-dialog-content class="dlg dlg-over" initial-focus="[data-main]" hidden>
+    <div class="dlg-face" data-corner="22">
+      <ui-alert-dialog-title class="dlg-title">Quit Loaf?</ui-alert-dialog-title>
+      <ui-alert-dialog-description class="dlg-text">A timer is still running.</ui-alert-dialog-description>
+      <div class="dlg-answers">
+        <!-- Semantics.button("secondary" | "cancel" | "confirm", "box") -->
+        <ui-alert-dialog-close value="always">
+          <button class="action soft regular dlg-aside"><span data-corner="11">Always quit</span></button>
+        </ui-alert-dialog-close>
+        <ui-alert-dialog-close>
+          <button class="action soft regular"><span data-corner="11">Cancel</span></button>
+        </ui-alert-dialog-close>
+        <ui-alert-dialog-close value="quit">
+          <button class="action filled regular" data-main><span data-corner="11">Quit</span></button>
+        </ui-alert-dialog-close>
+      </div>
+    </div>
+  </ui-alert-dialog-content>
+</ui-alert-dialog>
+
+<script type="module">
+  const dialog = document.querySelector("ui-alert-dialog");
+  dialog.addEventListener("openchange", (event) => {
+    if (!event.detail.value) answer(event.detail.returnValue); // empty for Cancel and Escape
+  });
+</script>

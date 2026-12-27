@@ -1,0 +1,19 @@
+.swatches { pointer-events: auto; }
+.swatches .row { display: flex; flex-wrap: wrap; margin-left: calc(-1 * var(--s8)); }
+.swatches .pick {
+  all: unset; box-sizing: border-box; flex: none; display: flex; align-items: center; justify-content: center; width: var(--h-large); height: var(--h-large);
+  cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: scale var(--press-time, .2s) var(--ease-press, ease-out);
+}
+.swatches .pick:active { scale: .97; }
+.swatches .well { flex: none; display: flex; align-items: center; justify-content: center; width: var(--h-compact); height: var(--h-compact); background: var(--color-emphasis); color: var(--color-on-emphasis); }
+.swatches .pick:focus-visible .well { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.swatches .well svg { width: var(--icon-small); height: var(--icon-small); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+.swatches .pick[data-checked] .well svg, .swatches .pick.chosen .well svg, .swatches .custom .well svg { visibility: visible; }
+.swatches p { margin: 0; font: var(--small); font-variant-numeric: tabular-nums; } .swatches p span { margin-left: var(--s8); color: var(--color-text-secondary); }
+/* The browser's own colour well is an oval on iPhone, so ours is drawn and the real one lies on top, unseen. */
+.swatches .custom { position: relative; display: inline-flex; align-items: center; gap: var(--s8); min-height: var(--h-large); font: var(--control); } .swatches .custom[hidden] { display: none; }
+.swatches .custom .well { background: var(--color-control); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--outline); } .swatches .custom.chosen .well { background: var(--color-emphasis); color: var(--color-on-emphasis); }
+.swatches .custom input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; appearance: none; cursor: pointer; }
+.swatches .custom:has(input:focus-visible) .well { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (forced-colors: active) { .swatches .well { forced-color-adjust: none; } }
+@media (prefers-reduced-motion: reduce) { .swatches .pick { transition: none; } .swatches .pick:active { scale: none; } }

@@ -1,6 +1,7 @@
 {
   "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
   "paths": [
-    "./plugins/fluid-skill/skills"
+    "./plugins/fluid-skill/skills",
+    "./plugins/mu-design-system/skills"
   ]
 }

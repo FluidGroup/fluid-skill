@@ -1,0 +1,5 @@
+.code-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s16); margin-bottom: var(--s12); }
+.code-note { margin: 0; color: var(--color-text-secondary); font: var(--small); }
+.code-text { margin: 0; padding: var(--s24); max-height: 30rem; overflow: auto; background: var(--color-container); color: var(--color-text); font: .8125rem/1.65 ui-monospace, "SF Mono", Menlo, monospace; tab-size: 2; pointer-events: auto; }
+.code-text code { font: inherit; } .code-text.quiet { background: var(--color-container-inner); }
+.code-text:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }

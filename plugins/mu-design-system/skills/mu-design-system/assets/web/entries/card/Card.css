@@ -1,0 +1,12 @@
+/* The 4:3 card. What is on it is laid out at 400 x 300 and scaled with it. */
+.card { position: relative; }
+.card-title { margin: 0; font: var(--strong); } .card-detail { margin: 0; color: var(--color-text-secondary); font: var(--small); }
+.card-about { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s16); padding: var(--s12) var(--s4) 0; }
+.card-link { color: inherit; text-decoration: none; pointer-events: auto; } .card-link::after { content: ""; position: absolute; inset: 0; } .card-link:focus-visible { outline: none; }
+.card:has(> .card-about .card-link:focus-visible) > .stage { outline: 2px solid var(--color-focus); outline-offset: -6px; }
+.stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-container); }
+.stage.small { z-index: 1; pointer-events: none; } /* above the card's link, and lets the clicks through to it */
+.stage.on-surface { background: var(--color-container-inner); }
+.canvas { position: absolute; left: 0; top: 0; width: 400px; height: 300px; display: flex; align-items: center; justify-content: center; transform: scale(var(--fit, 1)); transform-origin: 0 0; }
+.scaled { flex: none; pointer-events: none; transform: scale(var(--scale, var(--fitted, 1))); }
+.stage.note { overflow: visible; min-height: min-content; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--s24); } .stage.note .card-detail { margin-top: var(--s4); }

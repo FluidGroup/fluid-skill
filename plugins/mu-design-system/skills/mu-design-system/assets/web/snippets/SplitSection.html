@@ -1,0 +1,19 @@
+<section data-slot="split-section" class="sp panel-none">
+  <div class="sp-inner side-start">
+    <!-- The words come first in the page's order, on either side. -->
+    <div class="sp-words">…statement…</div>
+    <figure class="sp-show">
+      <div class="sp-stage">…phone frame…</div>
+      <div class="sp-switch">…segmented control…</div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .sp { container-type: inline-size; }
+  .sp-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s64); align-items: center; }
+  .side-start > .sp-show { order: -1; }
+  /* The dark one: only the scheme changes, every colour has its dark twin. */
+  .panel-whole > .sp-inner { color-scheme: dark; background: var(--ground); color: var(--ink); }
+  @container (max-width: 47rem) { .sp-inner { grid-template-columns: minmax(0, 1fr); } .side-start > .sp-show { order: 0; } }
+</style>

@@ -1,0 +1,48 @@
+// The code block: a note, a button that copies, and the code. Needs tokens.js and ActionButton.
+(function (root, factory) {
+  const make = factory(root);
+  if (typeof module === "object" && module.exports) module.exports = make;
+  else root.CodeBlock = make;
+})(typeof self === "undefined" ? this : self, function (root) {
+  "use strict";
+  const { ActionButton, Semantics, Tokens } = root;
+
+  const properties = (() => {
+    const { define, choice, text } = typeof Properties === "undefined" ? require("../../properties.js") : Properties;
+    return define("CodeBlock", {
+      tone: choice(["ground", "surface"], "ground", "What it lies on"),
+      text: text("The code", ""),
+      note: text("A line above it"),
+    });
+  })();
+
+  /** `tone` is "ground" on the page and "surface" on a surface. The code scrolls once it is higher than 480 points. */
+  function create(given) {
+    const { text, note, tone } = properties.read(given);
+    const element = document.createElement("div");
+    element.className = "code-block";
+    element.dataset.slot = "code-block";
+    const head = document.createElement("div"), words = document.createElement("p"), block = document.createElement("pre"), code = document.createElement("code");
+    head.className = "code-head";
+    words.className = "code-note";
+    words.textContent = note;
+    block.className = `code-text${tone === "surface" ? " quiet" : ""}`;
+    block.tabIndex = 0; // it scrolls, so it can be reached from the keyboard
+    block.dataset.corner = String(Tokens.corner.medium[0]);
+    let back = 0;
+    const copy = ActionButton.create({ ...Semantics.button("primary"), label: "Copy", onPress: async () => {
+      try { await navigator.clipboard.writeText(code.textContent); copy.setLabel("Copied"); }
+      catch { copy.setLabel("Select the text to copy"); }
+      clearTimeout(back);
+      back = setTimeout(() => copy.setLabel("Copy"), 1600);
+    } });
+    const setText = (next) => { code.textContent = next; };
+    setText(text);
+    block.append(code);
+    head.append(words, copy.element);
+    element.append(head, block);
+    return { element, setText };
+  }
+
+  return { create, properties };
+});

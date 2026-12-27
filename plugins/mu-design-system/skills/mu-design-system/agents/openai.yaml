@@ -1,0 +1,4 @@
+interface:
+  display_name: "MuDesignSystem"
+  short_description: "Build UI with MuDesignSystem in SwiftUI, Compose and for the web"
+  default_prompt: "Use $mu-design-system to build this screen."

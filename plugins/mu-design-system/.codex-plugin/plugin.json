@@ -1,0 +1,34 @@
+{
+  "name": "mu-design-system",
+  "version": "0.1.0",
+  "description": "MuDesignSystem: colours, type, corners, motion, meanings and components for SwiftUI, Compose and the web",
+  "author": {
+    "name": "FluidGroup"
+  },
+  "repository": "https://github.com/FluidGroup/fluid-skill",
+  "keywords": [
+    "design-system",
+    "swiftui",
+    "compose",
+    "web",
+    "ui",
+    "components",
+    "design-tokens",
+    "landing-page"
+  ],
+  "skills": "./skills",
+  "interface": {
+    "displayName": "MuDesignSystem",
+    "shortDescription": "Build UI with MuDesignSystem",
+    "longDescription": "MuDesignSystem: colours, type, corners, motion, meanings and components for SwiftUI, Compose and the web. Generated from the system's own page.",
+    "developerName": "FluidGroup",
+    "category": "Development",
+    "capabilities": [
+      "Skills"
+    ],
+    "defaultPrompt": [
+      "Build this screen with $mu-design-system."
+    ],
+    "brandColor": "#141413"
+  }
+}

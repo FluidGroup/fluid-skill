@@ -1,0 +1,8 @@
+.bf { width: 100%; margin: 0; padding: var(--s32); background: var(--color-container); color: var(--color-text); container-type: inline-size; }
+.bf p { margin: 0; color: var(--color-text-secondary); font: var(--small); } .bf .bf-source { margin-top: var(--s24); }
+.bf-rows { display: grid; gap: var(--s16); margin: var(--s24) 0 0; font: var(--control); }
+.bf-row { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); gap: var(--s12); align-items: center; } .bf-row dt { color: var(--color-text-secondary); }
+.bf-row dd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(4.5rem, auto); gap: var(--s12); align-items: center; margin: 0; } .bf-text { text-align: end; font-variant-numeric: tabular-nums; }
+.bf-track { display: block; } .bf-bar { display: block; min-width: .625rem; height: .625rem; background: var(--color-comparison); }
+.bf-strong dt { color: var(--color-text); font-weight: 600; } .bf-strong .bf-bar { background: var(--color-emphasis); }
+@container (max-width: 24rem) { .bf-row { grid-template-columns: minmax(0, 1fr); gap: var(--s4); } }

@@ -1,0 +1,15 @@
+<!-- import "@ui-sdk/web/button" -->
+<div data-slot="code-block" class="code-block">
+  <div class="code-head">
+    <p>In SwiftUI</p>
+    <ui-button><button class="action filled large"><span data-corner="capsule">Copy</span></button></ui-button>
+  </div>
+  <pre class="code-text" data-corner="14" tabindex="0"><code>Button("Save", action: save)</code></pre>
+</div>
+
+<script type="module">
+  const block = document.querySelector("[data-slot=code-block]");
+  block.querySelector("ui-button").addEventListener("action", (event) => {
+    event.detail.waitUntil(navigator.clipboard.writeText(block.querySelector("pre").textContent));
+  });
+</script>
