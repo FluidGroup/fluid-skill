@@ -117,10 +117,10 @@ Every property of every component, from the components themselves. The page of e
 | Filter chips | size | disabled, value | options, label |
 | Colour swatches | custom | value | options, label |
 | Top bar | – | current | label, home, name, links, leading, search, trailing |
-| Sidebar | – | current | label, groups |
+| Sidebar | across | current | label, groups |
 | Card | size, tone | – | content, extent, title, detail, href, heading, id |
 | Table | quiet, strong | – | heads, rows |
-| Code block | tone | – | text, note |
+| Code block | tone, wrap, whole | – | text, note |
 | Dialog | shape | – | title, text, icon, answers |
 | Hover capsule | – | – | label, icon |
 

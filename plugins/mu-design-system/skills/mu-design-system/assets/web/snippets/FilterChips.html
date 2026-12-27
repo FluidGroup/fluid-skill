@@ -1,9 +1,9 @@
 <!-- import "@ui-sdk/web/toggle" -->
 <div class="fchips" role="group" aria-label="Filters">
-  <ui-toggle default-pressed>
+  <ui-toggle default-pressed data-filter="all">
     <button class="action filled large stays"><span data-corner="capsule"><span>All</span><small>12</small></span></button>
   </ui-toggle>
-  <ui-toggle>
+  <ui-toggle data-filter="motion">
     <button class="action unchosen large stays"><span data-corner="capsule"><span>Motion</span><small>5</small></span></button>
   </ui-toggle>
 </div>
@@ -19,6 +19,6 @@
   for (const chip of chips) chip.addEventListener("pressedchange", (event) => {
     if (!event.detail.value) return event.preventDefault(); // the one that is on stays on
     for (const each of chips) turn(each, each === chip);
-    filter(chip.textContent);
+    filter(chip.dataset.filter); // not its text, which holds the count too
   });
 </script>

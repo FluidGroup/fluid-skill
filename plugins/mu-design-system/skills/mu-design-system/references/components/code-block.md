@@ -13,6 +13,8 @@ Code to take away: a line that says what it is, a button that copies all of it, 
 | Property | Controls | What it decides | Values | Starts as |
 | --- | --- | --- | --- | --- |
 | tone | Look | What it lies on | ground, surface | ground |
+| wrap | Look | Long lines go on below, for text that is read | true, false | false |
+| whole | Look | As high as its text, without scrolling inside | true, false | false |
 | text | Content | The code | Text | None |
 | note | Content | A line above it | Text | Needed |
 
@@ -45,13 +47,14 @@ Custom
 ## States
 
 - **On a surface**: The block takes fill
-- **Long lines**: Scroll sideways, never wrap
+- **Long lines**: Code scrolls sideways
+- **Text to read**: wrap: long lines go on below
 
 ## What makes it work
 
 - **Copying is the main thing:** The button is filled, the strongest there is, because most people come here for the code and not to read it.
 - **It says that it worked:** Copy becomes Copied for 1.6 seconds. If the browser doesn't allow copying, it asks you to select the text.
-- **Long code stays short:** The block stops at 480 pt and scrolls inside. It can be reached and scrolled from the keyboard.
+- **Long code stays short:** The block stops at 480 pt and scrolls inside, from the keyboard too. A text that is read can wrap and take the height it needs.
 - **One colour:** The code isn't coloured. tintColor marks what can be pressed, and code can't be.
 
 ## Values

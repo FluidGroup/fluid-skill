@@ -8,8 +8,9 @@
   const el = (tag, className, ...children) => { const node = document.createElement(tag); if (className) node.className = className; node.append(...children.filter(Boolean)); return node; };
 
   const properties = (() => {
-    const { define, text, list, event, other } = typeof Properties === "undefined" ? require("../../properties.js") : Properties;
+    const { define, flag, text, list, event, other } = typeof Properties === "undefined" ? require("../../properties.js") : Properties;
     return define("SideBar", {
+      across: flag("Links side by side where there is room, for a list above what it opens", "look"),
       current: other("One of the addresses", null, "The place you are in", "state"),
       label: text("Spoken for the list"),
       groups: list("Groups of links, each with a title. One without a title comes first"),
@@ -22,9 +23,9 @@
    * the main places. `onSelect` hears every link before it is followed, with its href and the event.
    */
   function create(given) {
-    const { label, groups, current, onSelect } = properties.read(given);
+    const { label, groups, current, across, onSelect } = properties.read(given);
     const links = new Map();
-    const element = el("nav", "side", ...groups.map(({ title, items }, i) => {
+    const element = el("nav", across ? "side across" : "side", ...groups.map(({ title, items }, i) => {
       const list = el("ul", "side-list", ...items.map(([name, href]) => {
         const link = el("a", "side-link", name);
         link.href = href;

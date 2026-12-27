@@ -11,6 +11,7 @@ Every place there is, in one list that stays while the page changes. The one bes
 
 | Property | Controls | What it decides | Values | Starts as |
 | --- | --- | --- | --- | --- |
+| across | Look | Links side by side where there is room, for a list above what it opens | true, false | false |
 | current | State | The place you are in | One of the addresses | None |
 | label | Content | Spoken for the list | Text | Needed |
 | groups | Content | Groups of links, each with a title. One without a title comes first | A list | Needed |
