@@ -19,7 +19,8 @@
     {
       "name": "mu-design-system",
       "source": {
-        "source": "local",
+        "source": "git-subdir",
+        "url": "https://github.com/muukii/mu-ui.git",
         "path": "./plugins/mu-design-system"
       },
       "policy": {

@@ -17,14 +17,15 @@ Install the plugin or select individual skills.
 | [fluid-libraries](plugins/fluid-skill/skills/fluid-libraries/SKILL.md) | Use an existing FluidGroup or VergeGroup package before building a feature from scratch. |
 | [e2e-video-report](plugins/fluid-skill/skills/e2e-video-report/SKILL.md) | Drive an iOS app in the Simulator and report it like an E2E run: video, captions, pass/fail and metrics. |
 
-A second plugin holds a design system, installed on its own:
+A second plugin holds a design system, installed on its own. It is only listed here and
+lives in [muukii/mu-ui](https://github.com/muukii/mu-ui), next to its Swift package:
 
 | Skill | When to use it |
 | --- | --- |
-| [mu-design-system](plugins/mu-design-system/skills/mu-design-system/SKILL.md) | Build UI with MuDesignSystem: values, meanings and components for iOS, Android and the web. |
+| [mu-design-system](https://github.com/muukii/mu-ui/blob/main/plugins/mu-design-system/skills/mu-design-system/SKILL.md) | Build UI with MuDesignSystem: values, meanings and components for iOS, Android and the web. |
 
 It is generated from the [MuDesignSystem page](https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa).
-Corrections go to the page, not to `plugins/mu-design-system`.
+Corrections go to the page.
 
 ## Install
 
@@ -47,14 +48,14 @@ codex plugin add fluid-skill@fluid-skill
 codex plugin add mu-design-system@fluid-skill
 ```
 
-**Skills CLI** — install all ten, or omit `--skill '*'` to choose:
+**Skills CLI** — install all nine, or omit `--skill '*'` to choose:
 
 ```sh
 npx skills add FluidGroup/fluid-skill --skill '*'
+npx skills add muukii/mu-ui
 ```
 
 For clients that load a [portable plugin](https://agent-plugins.org/specification)
-directly, use [plugins/fluid-skill](plugins/fluid-skill) or
-[plugins/mu-design-system](plugins/mu-design-system) as the plugin root.
+directly, use [plugins/fluid-skill](plugins/fluid-skill) as the plugin root.
 The [UI evaluation guide](evals/ui-design/README.md) describes the repository-only
 fixtures and how to type-check the bundled Swift examples.

@@ -1,9 +1,0 @@
-.fg { width: 100%; container-type: inline-size; color: var(--color-text); }
-.fg-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s48) var(--s24); } .fg-tiles > .fg-items { gap: var(--s12); }
-.fg-stage { aspect-ratio: 1; display: flex; justify-content: center; align-items: flex-start; overflow: hidden; padding: var(--s32) var(--s16) 0; background: var(--color-container); }
-.fg-title { margin: 0; font: var(--strong); } .fg-stage + .fg-title { margin-top: var(--s16); } .fg-text { margin: var(--s4) 0 0; color: var(--color-text-secondary); font: var(--small); }
-.fg-tile { display: flex; align-items: center; gap: var(--s12); padding: var(--s8); padding-right: var(--s16); background: var(--color-container-inner); } .fg-tile .fg-title { font: var(--control); }
-.fg-sign { flex: none; display: flex; align-items: center; justify-content: center; width: var(--h-large); height: var(--h-large); background: var(--color-container); } .fg-sign svg { width: var(--icon-regular); height: var(--icon-regular); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-@container (max-width: 47rem) { .fg-items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container (max-width: 34rem) { .fg-pictures > .fg-items { grid-template-columns: minmax(0, 1fr); } .fg-pictures .fg-stage { aspect-ratio: 4 / 3; } }
-@container (max-width: 25rem) { .fg-tiles > .fg-items { grid-template-columns: minmax(0, 1fr); } }
