@@ -15,8 +15,22 @@
   const { motion } = Tokens;
   const OWN = "Your colour";
   const PLUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5V12.5M3.5 8H12.5"/></svg>';
-  /** The first plain colour in a paint, for the browser's input, which takes nothing else. */
-  const plain = (paint) => /#[0-9a-f]{6}\b/i.exec(paint)?.[0] ?? "#808080";
+  /**
+   * A paint as #rrggbb, the only thing the browser's colour input takes, as it looks inside `place` right now:
+   * names, short forms and light-dark() are worked out by the browser. A gradient gives its first #rrggbb, or grey.
+   */
+  function plain(paint, place) {
+    const probe = document.createElement("span");
+    probe.style.color = paint;
+    if (!probe.style.color) return /#[0-9a-f]{6}\b/i.exec(paint)?.[0] ?? "#808080"; // not a single colour
+    place.append(probe);
+    const seen = getComputedStyle(probe).color;
+    probe.remove();
+    const pen = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d");
+    pen.fillStyle = seen;
+    pen.fillRect(0, 0, 1, 1);
+    return `#${[...pen.getImageData(0, 0, 1, 1).data].slice(0, 3).map((part) => part.toString(16).padStart(2, "0")).join("")}`;
+  }
   /** How far each one is on its way to a capsule, 0 to 1, with the choice at `index`, which may lie between two. */
   const sharesAt = (count, index) => Array.from({ length: count }, (_, i) => Math.max(0, 1 - Math.abs(i - index)));
 
@@ -68,6 +82,8 @@
     const input = live ? document.createElement("input") : null;
     if (input) {
       input.type = "color";
+      // Just before it opens, since light and dark can have changed: it starts from the colour that is chosen.
+      input.addEventListener("click", () => { input.value = index === last ? mine : plain(options[index][1], element); });
       input.addEventListener("input", () => { mine = input.value; choose(last); onChange(mine); });
       field.append(input);
     }
@@ -101,14 +117,13 @@
       const next = Math.max(0, Math.min(from - more, Math.max(to + more - room, now)));
       if (next !== now) row.scrollTo?.({ left: next * way, behavior });
     }
-    /** The name and its note, the colour in the last circle, and what the input starts from. */
+    /** The name and its note, the colour in the last circle, and what the input is called. */
     function tell() {
-      const isMine = index === last, [name, paint, , note] = isMine ? [OWN, mine, , mine] : options[index];
+      const isMine = index === last, [name, , , note] = isMine ? [OWN, mine, , mine] : options[index];
       title.replaceChildren(name, ...(note ? [make("span", "", note)] : []));
       field.classList.toggle("chosen", isMine);
       if (isMine) faces[last].style.setProperty("--paint", mine); else { mine = null; faces[last].style.removeProperty("--paint"); }
       if (!input) return;
-      input.value = plain(paint);
       input.setAttribute("aria-label", isMine ? `${OWN}, ${mine}, chosen` : "Choose your own colour");
     }
     /** Tells the group without it answering: a value that is set makes no event. */

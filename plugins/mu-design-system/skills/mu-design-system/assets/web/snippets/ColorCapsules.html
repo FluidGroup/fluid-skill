@@ -28,12 +28,12 @@
 <script type="module">
   const [name, group, own] = [".ccaps p", ".cc-set", ".cc-own"].map((part) => document.querySelector(part));
   group.addEventListener("valuechange", (event) => {
-    own.classList.remove("chosen");
-    own.firstElementChild.style.removeProperty("--paint");
+    own?.classList.remove("chosen"); // no such circle where only these colours will do
+    own?.firstElementChild.style.removeProperty("--paint");
     name.textContent = group.querySelector(`[value="${event.detail.value}"]`).getAttribute("aria-label");
     show(event.detail.value);
   });
-  own.lastElementChild.addEventListener("input", (event) => {
+  own?.lastElementChild.addEventListener("input", (event) => {
     group.value = null; // no event of its own
     own.classList.add("chosen");
     own.firstElementChild.style.setProperty("--paint", event.target.value);
