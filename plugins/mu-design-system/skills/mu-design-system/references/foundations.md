@@ -25,6 +25,7 @@ This system is for mobile apps first. An app is built from the system's own comp
 | Card | Ours | System: Card, and ours | Ours, on a native article |
 | Table | System: Table, List | Ours | Ours, on a native table |
 | Code block | Ours, on a system Button | Ours, on a Material Button | Ours, on UI SDK's Button |
+| Colour capsules | Ours | Ours | Ours, on UI SDK's Radio group |
 | Dialog | System: alert | System: AlertDialog | Ours, on UI SDK's Alert dialog |
 | Hover capsule | Ours, on a system Button | Ours | Ours, on UI SDK's definePrimitive |
 

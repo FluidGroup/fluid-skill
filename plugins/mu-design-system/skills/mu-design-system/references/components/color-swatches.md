@@ -56,6 +56,7 @@ Custom
 - **The name is written out:** Name and value stand under the row, so the choice doesn't rest on telling two colours apart.
 - **28 pt to see, 44 pt to press:** The wells are small and calm, but their areas touch, so there are no dead gaps between them.
 - **The real picker lies unseen on top:** Browsers draw a colour input in their own ways, an oval among them. Here the well is drawn and the real input covers it, transparent.
+- **Swatches or colour capsules:** Swatches for a setting, with any other colour too. Colour capsules for the colours a thing comes in.
 
 ## Values
 
@@ -67,7 +68,7 @@ Custom
 | Tick | on-tint-color, 16 pt, line 2 pt | Foundations |
 | Presets | The seven tints of the foundations | Foundations |
 | Pressed | Shrinks to 97% | Chosen |
-| Focus ring | ink, 2 pt, 2 pt outside the well | Chosen |
+| Focus ring | Inside the edge: ink 2 pt, then ground 2 pt | Chosen |
 | Reduce Motion | No shrinking | Chosen |
 
 ## Code

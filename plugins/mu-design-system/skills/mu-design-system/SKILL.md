@@ -9,7 +9,7 @@ description: >-
   Not for UI in general, or for a project with a design system of its own.
 metadata:
   source: https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa
-  page-version: "1798391968-117f"
+  page-version: "1798394962-70f6"
 ---
 
 # MuDesignSystem
@@ -134,6 +134,7 @@ told its role.
 | Card | Component | Custom | System + custom: Card | Custom: a native article | `card` |
 | Table | Component | System: Table, List | Custom | Custom: a native table | `table` |
 | Code block | Component | Custom: a system Button | Custom: a Material Button | Custom: UI SDK's Button | `code-block` |
+| Colour capsules | Component | Custom | Custom | Custom: UI SDK's Radio group | `color-capsules` |
 | Dialog | Component | System: alert | System: AlertDialog | Custom: UI SDK's Alert dialog | `dialog` |
 | Hover capsule | Component | Custom: a system Button | Custom | Custom: UI SDK's definePrimitive | `reveal-capsule` |
 | Statement | Page part | Web only | Web only | Custom: native headings | `statement` |

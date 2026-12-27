@@ -121,6 +121,7 @@ Every property of every component, from the components themselves. The page of e
 | Card | size, tone | – | content, extent, title, detail, href, heading, id |
 | Table | quiet, strong | – | heads, rows |
 | Code block | tone, wrap, whole, copy | – | text, note |
+| Colour capsules | size, named | value | options, label |
 | Dialog | shape | – | title, text, icon, answers |
 | Hover capsule | – | – | label, icon |
 

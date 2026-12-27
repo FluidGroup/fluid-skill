@@ -71,6 +71,11 @@ Made of: Button
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/code-block/CodeBlock.css
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/code-block/CodeBlock.js
 
+### Colour capsules
+
+- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/color-capsules/ColorCapsules.css
+- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/entries/color-capsules/ColorCapsules.js
+
 ### Dialog
 
 Made of: Button
@@ -148,6 +153,7 @@ A page that loads everything, a sample landing page, the licence of the bundle, 
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/Card.html
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/DataTable.html
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/CodeBlock.html
+- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/ColorCapsules.html
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/Dialog.html
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/RevealCapsule.html
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/Statement.html

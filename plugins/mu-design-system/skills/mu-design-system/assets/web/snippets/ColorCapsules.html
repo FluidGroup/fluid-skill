@@ -1,0 +1,25 @@
+<!-- import "@ui-sdk/web/radio" -->
+<div class="ccaps regular">
+  <p aria-hidden="true">Rose</p>
+  <ui-radio-group class="cc-row" aria-label="Colour" default-value="rose">
+    <ui-radio class="cc-pick" value="navy" aria-label="Navy">
+      <i class="cc-face" data-corner="capsule" style="--paint: #1c3f7c"></i>
+    </ui-radio>
+    <ui-radio class="cc-pick" value="rose" aria-label="Rose">
+      <i class="cc-face" data-corner="capsule" style="--paint: #f2b8c4; width: calc(var(--own) * 2)"></i>
+    </ui-radio>
+    <!-- One for each colour. A paint can be a gradient too. -->
+  </ui-radio-group>
+</div>
+
+<script type="module">
+  // The script beside this file does all of it: the widths on one spring, the name, and the scrolling.
+  const colours = ColorCapsules.create({
+    label: "Colour",
+    options: [["Navy", "#1c3f7c"], ["Rose", "#f2b8c4"], ["Steel", "linear-gradient(90deg, #fafafa, #2a2a2a)"]],
+    value: "Rose",
+    onChange: (name) => show(name),
+  });
+  document.querySelector("#colour").append(colours.element);
+  DesignPlayground.continuousCorners();
+</script>

@@ -1,0 +1,14 @@
+.ccaps { --own: var(--h-regular); --gap: var(--s4); min-width: 0; max-width: 100%; pointer-events: auto; }
+.ccaps.compact { --own: var(--h-compact); } .ccaps.large { --own: var(--h-large); }
+.ccaps p { margin: 0 0 var(--s4); font: var(--strong); color: var(--color-text); } .ccaps p[hidden] { display: none; }
+/* One line. What doesn't fit runs off the edge and scrolls; the padding keeps the pressable areas from being cut. */
+.ccaps .cc-row { display: flex; gap: var(--gap); margin: calc(-1 * var(--s8)); padding: var(--s8); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.ccaps .cc-pick { all: unset; position: relative; flex: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: scale var(--press-time, .2s) var(--ease-press, ease-out); }
+.ccaps .cc-pick:active { scale: .97; }
+/* The width comes from the script: one height for a circle, two for the chosen one. The faint line keeps a pale colour from melting into the page. */
+.ccaps .cc-face { display: block; width: var(--own); height: var(--own); background: var(--paint); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 12%, transparent); }
+/* Inside the edge, since the corner cuts off what is outside, and in two tones, since the colour under it can be any. */
+.ccaps .cc-pick:focus-visible .cc-face { box-shadow: inset 0 0 0 2px var(--color-focus), inset 0 0 0 4px var(--color-background); }
+@media (pointer: coarse) { .ccaps .cc-pick::after { content: ""; position: absolute; inset: calc((var(--own) - var(--h-large)) / 2) calc(var(--gap) / -2); } }
+@media (forced-colors: active) { .ccaps .cc-face { forced-color-adjust: none; } }
+@media (prefers-reduced-motion: reduce) { .ccaps .cc-pick { transition: none; } .ccaps .cc-pick:active { scale: none; } }

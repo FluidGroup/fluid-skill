@@ -139,6 +139,7 @@ told its role.
 | Card | Component | Custom | System + custom: Card | Custom: a native article | `card` |
 | Table | Component | System: Table, List | Custom | Custom: a native table | `table` |
 | Code block | Component | Custom: a system Button | Custom: a Material Button | Custom: UI SDK's Button | `code-block` |
+| Colour capsules | Component | Custom | Custom | Custom: UI SDK's Radio group | `color-capsules` |
 | Dialog | Component | System: alert | System: AlertDialog | Custom: UI SDK's Alert dialog | `dialog` |
 | Hover capsule | Component | Custom: a system Button | Custom | Custom: UI SDK's definePrimitive | `reveal-capsule` |
 | Statement | Page part | Web only | Web only | Custom: native headings | `statement` |
@@ -245,6 +246,7 @@ coding agents. [references/making.md](https://raw.githubusercontent.com/FluidGro
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/references/components/card.md
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/references/components/table.md
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/references/components/code-block.md
+- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/references/components/color-capsules.md
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/references/components/dialog.md
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/references/components/reveal-capsule.md
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/references/components/statement.md
@@ -269,6 +271,7 @@ coding agents. [references/making.md](https://raw.githubusercontent.com/FluidGro
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/ios/Card.swift
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/ios/DataTable.swift
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/ios/CodeBlock.swift
+- https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/ios/ColorCapsules.swift
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/ios/Dialog.swift
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/ios/RevealCapsule.swift
 - https://raw.githubusercontent.com/FluidGroup/fluid-skill/main/plugins/mu-design-system/skills/mu-design-system/assets/ios/DS.swift
