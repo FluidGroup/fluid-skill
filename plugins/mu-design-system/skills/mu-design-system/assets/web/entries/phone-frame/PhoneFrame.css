@@ -1,4 +1,0 @@
-/* A picture: its points do not grow with the reader's text, as in any screenshot. */
-.ph-frame { flex: none; width: 280px; height: 580px; padding: 2px; background: var(--frame-rim); } .ph-frame * { box-sizing: border-box; }
-.ph-bezel { height: 576px; padding: 8px; background: var(--frame-body); }
-.ph-screen { height: 560px; overflow: hidden; background: var(--color-background); color: var(--color-text); }

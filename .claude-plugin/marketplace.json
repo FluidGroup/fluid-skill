@@ -36,10 +36,14 @@
     },
     {
       "name": "mu-design-system",
-      "source": "./plugins/mu-design-system",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/muukii/mu-ui.git",
+        "path": "plugins/mu-design-system"
+      },
       "description": "MuDesignSystem: colours, type, corners, motion, meanings and components for iOS, Android and the web",
       "author": {
-        "name": "FluidGroup"
+        "name": "muukii"
       },
       "category": "development",
       "keywords": [
